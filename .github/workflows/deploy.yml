@@ -15,9 +15,9 @@ jobs:
       with:
         persist-credentials: false  # Recommended to prevent using old credentials
 
-      - name: Setup mdBook
-        uses: peaceiris/actions-mdbook@v2
-        with:
-            mdbook-version: 'latest'
+    - name: Setup mdBook
+      uses: peaceiris/actions-mdbook@v2
+      with:
+          mdbook-version: 'latest'
 
-      - run: mdbook build
+    - run: mdbook build
