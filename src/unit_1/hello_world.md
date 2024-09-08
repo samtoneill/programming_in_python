@@ -35,6 +35,7 @@ So, when you hit the run button, Python ran your code and outputted it to the **
 If you would like to execute **main.py** manually without the run button. Go to the **Shell** (next to the console) and type:
 
 ```
+~test
 python main.py
 ```
 

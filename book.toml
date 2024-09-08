@@ -7,3 +7,6 @@ title = "Programming in Python"
 
 [output.html]
 default-theme = "ayu"
+
+[output.html.code.hidelines]
+python = "~"
