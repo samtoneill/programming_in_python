@@ -15,10 +15,16 @@ jobs:
       with:
         persist-credentials: false  # Recommended to prevent using old credentials
 
-    - name: Setup mdBook
-      uses: peaceiris/actions-mdbook@v2
+    - name: Setup Rust
+      uses: actions/setup-rust@v1
       with:
-        mdbook-version: 'latest'
+        rust-version: '1.73'  # Ensure this is compatible with your `mdBook`
+
+    - name: Install mdBook
+      run: cargo install mdbook
+
+    - name: Build mdBook
+      run: mdbook build
 
     - name: Deploy to GitHub Pages
       uses: peaceiris/actions-gh-pages@v4
