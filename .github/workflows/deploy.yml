@@ -15,21 +15,9 @@ jobs:
       with:
         persist-credentials: false  # Recommended to prevent using old credentials
 
-    - name: Setup Rust
-      uses: actions/setup-rust@v1
-      with:
-        rust-version: '1.73'  # Ensure this is compatible with your `mdBook`
+      - name: Setup mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+            mdbook-version: 'latest'
 
-    - name: Install mdBook
-      run: cargo install mdbook
-
-    - name: Build mdBook
-      run: mdbook build
-
-    - name: Deploy to GitHub Pages
-      uses: peaceiris/actions-gh-pages@v4
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./book
-        publish_branch: gh-pages
-        keep_files: false  # Optional: Set to true if you want to keep previous files
+      - run: mdbook build
