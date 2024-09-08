@@ -1,0 +1,9 @@
+[book]
+authors = ["samtoneilluod"]
+language = "en"
+multilingual = false
+src = "src"
+title = "Programming in Python"
+
+[output.html]
+default-theme = "ayu"
