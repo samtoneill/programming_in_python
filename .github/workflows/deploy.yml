@@ -5,6 +5,9 @@ on:
     branches:
       - main  # or the branch where your `mdBook` source is located
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
