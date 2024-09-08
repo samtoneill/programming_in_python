@@ -2,7 +2,7 @@
 
 We will be using the Python programming language in this course.
 
-Python is a commonly used beginner programming language since it is considered to be more easily readable and has a simpler syntax than other mainstream languages. **Syntax** refers to the rules of a programming language; similarly to how grammar refers to the rules of a human language.
+Python is a commonly used beginner programming language since it is considered to be more easily readable and has a simpler syntax than other mainstream languages. **Syntax** refers to the rules of a programming language; similar to how grammar refers to the rules of a human language.
 
 Python is also a relatively powerful language. It is used to support YouTube, Google, Instagram, Reddit, and other popular software programs.
 
