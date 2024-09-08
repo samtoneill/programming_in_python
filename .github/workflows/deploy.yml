@@ -12,6 +12,8 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
+      with:
+        persist-credentials: false  # Recommended to prevent using old credentials
 
     - name: Setup mdBook
       uses: peaceiris/actions-mdbook@v2
@@ -24,3 +26,4 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./book
         publish_branch: gh-pages
+        keep_files: false  # Optional: Set to true if you want to keep previous files
