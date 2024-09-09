@@ -23,7 +23,11 @@ jobs:
       with:
           mdbook-version: 'latest'
 
-    - run: mdbook build
+    - name: Build the book
+      run: mdbook build
+
+    - name: Install mdBook-repl
+      run: cargo install mdbook-repl
 
     - name: Deploy
       uses: peaceiris/actions-gh-pages@v4
