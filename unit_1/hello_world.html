@@ -173,7 +173,28 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h1>
+                        <!-- Custom REPL Style -->
+<style>
+  .repl {
+    margin-block: 2rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .repl iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .repl iframe.hide {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+<h1 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h1>
 <p>It is customary that the first program that you write in a programming language is the <a href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program">"Hello World"</a> program.</p>
 <p>So as not to break this great tradition, let's start our Python journey there!</p>
 <p>Python lets you output text to the <strong>Console</strong>, in Repl.it you will find that on the right-hand side.</p>
@@ -182,6 +203,9 @@
 <p>For a good portion of this course, we will be putting our code within this file.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the console by putting the following line into <strong>main.py</strong>.</p>
+<div class="repl" data-id="efe5ffc7-3237-48b9-a9cc-f74d02900506" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">print("Hello World!")
 </code></pre>
 <p>Once you have added this line, hit the Run button at the top of the page.</p>
@@ -217,7 +241,58 @@
 <h2 id="3-resubmitting"><a class="header" href="#3-resubmitting">3. Resubmitting</a></h2>
 <p>Once you have submitted you can resubmit changes at any time to improve your code and pass more tests. I suggest you submit it each time you have passed a test.</p>
 <h2 id="4-a-word-on-tests"><a class="header" href="#4-a-word-on-tests">4. A Word on Tests</a></h2>
-<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.</p>
+<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.<!-- Custom REPL Script --></p>
+<script>
+  document.querySelectorAll(".repl").forEach((replElement) => {
+    const iframeElement = replElement.querySelector("iframe");
+
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
+
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
+
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
+
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
+
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
+
+      if (repl.id !== id) return;
+
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
+  });
+</script>
 
                     </main>
 

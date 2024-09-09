@@ -196,7 +196,28 @@
 <p>Alternative ways to run code and do exercises are via the following online Python interpreter - <a href="https://www.onlinegdb.com/online_python_compiler">Online GDB Python Compiler</a>.</p>
 <p>It is also recommended that you make use of the fantastic <a href="https://pythontutor.com/visualize.html#mode=edit">Python Tutor</a>. This is an excellent way to view how the code runs step by step. You can also watch a number of excellent videos on their <a href="https://www.youtube.com/@python-tutor">YouTube channel</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="unit-1---getting-started"><a class="header" href="#unit-1---getting-started">Unit 1 - Getting Started</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><!-- Custom REPL Style -->
+<style>
+  .repl {
+    margin-block: 2rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .repl iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .repl iframe.hide {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+<h1 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h1>
 <p>It is customary that the first program that you write in a programming language is the <a href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program">"Hello World"</a> program.</p>
 <p>So as not to break this great tradition, let's start our Python journey there!</p>
 <p>Python lets you output text to the <strong>Console</strong>, in Repl.it you will find that on the right-hand side.</p>
@@ -205,6 +226,9 @@
 <p>For a good portion of this course, we will be putting our code within this file.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the console by putting the following line into <strong>main.py</strong>.</p>
+<div class="repl" data-id="efe5ffc7-3237-48b9-a9cc-f74d02900506" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">print("Hello World!")
 </code></pre>
 <p>Once you have added this line, hit the Run button at the top of the page.</p>
@@ -240,8 +264,80 @@
 <h2 id="3-resubmitting"><a class="header" href="#3-resubmitting">3. Resubmitting</a></h2>
 <p>Once you have submitted you can resubmit changes at any time to improve your code and pass more tests. I suggest you submit it each time you have passed a test.</p>
 <h2 id="4-a-word-on-tests"><a class="header" href="#4-a-word-on-tests">4. A Word on Tests</a></h2>
-<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="objects-types-operators-and-expressions"><a class="header" href="#objects-types-operators-and-expressions">Objects, Types, Operators, and Expressions</a></h1>
+<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.<!-- Custom REPL Script --></p>
+<script>
+  document.querySelectorAll(".repl").forEach((replElement) => {
+    const iframeElement = replElement.querySelector("iframe");
+
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
+
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
+
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
+
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
+
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
+
+      if (repl.id !== id) return;
+
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
+  });
+</script>
+<div style="break-before: page; page-break-before: always;"></div><!-- Custom REPL Style -->
+<style>
+  .repl {
+    margin-block: 2rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .repl iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .repl iframe.hide {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+<h1 id="objects-types-operators-and-expressions"><a class="header" href="#objects-types-operators-and-expressions">Objects, Types, Operators, and Expressions</a></h1>
 <p>To do anything useful in our programs, Python will need to represent data such as numbers, words and booleans. We will learn more about these in Units 2 and 3.</p>
 <p>For now we will introduce the most common 4 built-in data types.</p>
 <h2 id="1-objects-and-types"><a class="header" href="#1-objects-and-types">1. Objects and Types</a></h2>
@@ -255,11 +351,17 @@
 </tbody></table>
 </div>
 <p>A very useful function in python that we can use is <code>type()</code>. This lets us ask Python what the <strong>type</strong> of an <strong>object</strong> is.</p>
+<div class="repl" data-id="478a7d60-90fa-48b6-bd10-b84b51f9ea46" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">x = type(10)
 print(x)
 </code></pre>
 <p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
 <p>You could do this in one line like so.</p>
+<div class="repl" data-id="a29292ee-d689-420a-a0c5-bac7b2dd6109" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">print(type(10))
 </code></pre>
 <p>We will stick to using <code>x</code> as it is more readable.</p>
@@ -268,12 +370,21 @@ print(x)
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
+<div class="repl" data-id="ce187a8f-187e-414d-bdbe-123b4217aa39" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">x = type(10.3)
 print(x)
 </code></pre>
+<div class="repl" data-id="48f8691a-24b4-4485-bd66-c7eaf569e26f" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">x = type("This is a string")
 print(x)
 </code></pre>
+<div class="repl" data-id="e20645e5-d604-4449-9fcf-802246bb343a" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">x = type(True)
 print(x)
 </code></pre>
@@ -281,11 +392,17 @@ print(x)
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
 <p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
+<div class="repl" data-id="6669fbbe-696b-4b05-82d8-8947bf233f20" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">10 + 5
 </code></pre>
 <p>to create a new object <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>. Type the following <strong>expression</strong> into the <strong>console</strong>,</p>
+<div class="repl" data-id="54234337-952b-4c86-b711-8c057082760b" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">10 + 5 == 3 * 5
 </code></pre>
 <p>This will return <code>True</code>. Python knows how to test whether two numbers are equal and returns you a new <strong>object</strong> of type <code>bool</code>.</p>
@@ -294,21 +411,75 @@ print(x)
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
 <p>Try typing the following into the <strong>console</strong>:</p>
+<div class="repl" data-id="706f27e1-b745-4cbd-ab22-749b95d625e0" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
 <pre><code class="language-python">help(str)
 </code></pre>
 <p>Press q (for quit) to exit the help.</p>
 <h1 id="-task--1"><a class="header" href="#-task--1">=== TASK ===</a></h1>
 <p>Update <strong>main.py</strong> to print out the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
 <p>Make sure you have read all of the above before attempting this (especially the end of Section 1).</p>
-<pre><code class="language-python norepl">12 + 5
+<pre><code class="language-python">12 + 5
 </code></pre>
-<pre><code class="language-python norepl">5 + 3.0
+<pre><code class="language-python">5 + 3.0
 </code></pre>
-<pre><code class="language-python norepl">12 / 5
+<pre><code class="language-python">12 / 5
 </code></pre>
-<pre><code class="language-python norepl">12 + 5 == 5 * 3.0
+<pre><code class="language-python">12 + 5 == 5 * 3.0
 </code></pre>
-<hr />
+<p>***<!-- Custom REPL Script --></p>
+<script>
+  document.querySelectorAll(".repl").forEach((replElement) => {
+    const iframeElement = replElement.querySelector("iframe");
+
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
+
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
+
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
+
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
+
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
+
+      if (repl.id !== id) return;
+
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
+  });
+</script>
 
                     </main>
 
