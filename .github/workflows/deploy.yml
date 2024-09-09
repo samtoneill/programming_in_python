@@ -32,7 +32,18 @@ jobs:
         restore-keys: |
           mdbook-repl-${{ runner.os }}-
 
+    - name: Check if mdbook-repl is installed
+      id: check-mdbook-repl
+      run: |
+        if command -v mdbook-repl >/dev/null 2>&1; then
+          echo "mdbook-repl is already installed."
+          echo "mdbook-repl_installed=true" >> GITHUB_ENV
+        else
+          echo "mdbook-repl is not found."
+          echo "mdbook-repl_installed=false" >> GITHUB_ENV
+      
     - name: Install mdBook-repl
+      if: env.mdbook-repl_installed == 'false'
       run: cargo install mdbook-repl
 
     - name: Verify mdbook-repl installation
