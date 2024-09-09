@@ -88,7 +88,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item expanded "><a href="../unit_1/objects_types.html" class="active"><strong aria-hidden="true">1.2.</strong> Objects, Types, Operators and Expressions</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item expanded "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item expanded "><a href="../unit_1/objects_types.html" class="active"><strong aria-hidden="true">1.2.</strong> Objects, Types, Operators and Expressions</a></li></ol></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -187,22 +187,27 @@
 </tbody></table>
 </div>
 <p>A very useful function in python that we can use is <code>type()</code>. This lets us ask Python what the <strong>type</strong> of an <strong>object</strong> is.</p>
-<p>Type the following into the <strong>console</strong> (you will find this to the right of the instructions tab near to top right of the window):</p>
-<pre><code class="language-python">type(10)
+<pre><code class="language-python">x = type(10)
+print(x)
 </code></pre>
-<p>You will see the output:</p>
+<p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
+<p>You could do this in one line like so.</p>
+<pre><code class="language-python">print(type(10))
+</code></pre>
+<p>We will stick to using <code>x</code> as it is more readable.</p>
+<p>If you run either of these you will see the output:</p>
 <pre><code>&lt;class 'int'&gt;
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
-<pre><code class="language-python">type(10.3)
+<pre><code class="language-python">x = type(10.3)
+print(x)
 </code></pre>
-<pre><code class="language-python">type("This is a string")
+<pre><code class="language-python">x = type("This is a string")
+print(x)
 </code></pre>
-<pre><code class="language-python">type(True)
-</code></pre>
-<p>The console automatically prints out the last command. To do this in <strong>main.py</strong> you will need to use the <strong>print()</strong> function. Try the following in <strong>main.py</strong>.</p>
-<pre><code class="language-python">print(type("This is a string"))
+<pre><code class="language-python">x = type(True)
+print(x)
 </code></pre>
 <p>This first gets the type of the object, here a <code>str</code> and then passes that to the <code>print()</code> function.</p>
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
@@ -227,13 +232,13 @@
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Update <strong>main.py</strong> to print out the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
 <p>Make sure you have read all of the above before attempting this (especially the end of Section 1).</p>
-<pre><code class="language-python">12 + 5
+<pre><code class="language-python norepl">12 + 5
 </code></pre>
-<pre><code class="language-python">5 + 3.0
+<pre><code class="language-python norepl">5 + 3.0
 </code></pre>
-<pre><code class="language-python">12 / 5
+<pre><code class="language-python norepl">12 / 5
 </code></pre>
-<pre><code class="language-python">12 + 5 == 5 * 3.0
+<pre><code class="language-python norepl">12 + 5 == 5 * 3.0
 </code></pre>
 <hr />
 
