@@ -24,7 +24,7 @@ jobs:
           mdbook-version: 'latest'
 
     # comment out the next 3 steps if you wish to revert back to normal syntax highlighting and not an interactive repl
-    - name: Catch mdBook-repl installation
+    - name: Cache mdBook-repl installation
       uses: actions/cache@v4
       with:
         path: ~/.cargo/bin/mdbook-repl
