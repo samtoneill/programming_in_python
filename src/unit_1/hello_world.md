@@ -41,40 +41,15 @@ python main.py
 This will then convert your code for execution and then run it.
 
 ### 1.2 A note on TASKs
-Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Each Task will be worth a portion of your overall grade (see the lesson on **How to Use This Course**). Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.
+Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.
 
-A **TASK** will always look like the one given below. Note, this is an actual **TASK** and as it is the only one for this lesson, complete it and gain 2 lovely points!
+A **TASK** will always look like the one given below. 
 
-**TASK**s will normally appear at the bottom of a lesson, mini-program, or exercise.
+**TASK**s will normally appear at the bottom of the page
 ***
-> # === TASK ===
-> Output ```"Hello World! is cool!"``` to the **Console**
-***
+# === TASK ===
+Create a Python program that outputs ```"Hello World! is cool!"``` to the **Console**
 
-**Note** that when you hit the submit button you will be prompted as to whether you passed the input/output test. To pass this test you will need the output to exactly match ```"Hello World!"```.
 
-## 2. Submitting 
 
-When you are ready to submit you can do so via the submit button in the top right-hand corner.
 
-![Submit Button](assets/submit.png)
-
-The first time you do that you may get the following pop-up which will prompt you that you have not run the tests yet.
-
-![Run Tests Prompt](assets/run_tests_before_submit.png)
-
-Click on ***View tests*** and run the tests. If you are successful then you can submit again and you will get the following prompt.
-
-![Submit With Passed Tests](assets/submit_passed.png)
-
-If you fail the tests and try to submit you will get the following prompt. You can choose to ***Submit anyway***, please make sure you submit before the ***Due Date***
-
-![Fix Tests Prompt](assets/fix_test_before_submit.png)
-
-## 3. Resubmitting 
-
-Once you have submitted you can resubmit changes at any time to improve your code and pass more tests. I suggest you submit it each time you have passed a test.
-
-## 4. A Word on Tests
-
-You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.

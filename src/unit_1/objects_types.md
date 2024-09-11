@@ -18,7 +18,7 @@ We will look at 4 of these **data types** to start. We will cover more later in 
 
 A very useful function in python that we can use is ```type()```. This lets us ask Python what the **type** of an **object** is.
 
-```python
+```python,readonly
 x = type(10)
 print(x)
 ```
@@ -27,7 +27,7 @@ Here we are assigning the result of ``type(10)`` to the variable ``x``. Basicall
 
 You could do this in one line like so. 
 
-```python
+```python,readonly
 print(type(10))
 ```
 
@@ -42,17 +42,17 @@ This is python telling you that ```10``` is an **object** of **type** ```int```.
 
 Try it for these other **objects**.
 
-```python
+```python,readonly
 x = type(10.3)
 print(x)
 ```
 
-```python
+```python,readonly
 x = type("This is a string")
 print(x)
 ```
 
-```python 
+```python,readonly 
 x = type(True)
 print(x)
 ```
@@ -65,17 +65,21 @@ We can combine **objects** with **operators** to form **expressions**. When eval
 
 For example, we can combine the **objects** ```10``` and ```5``` with the ```+``` **operator**,
 
-```python
-10 + 5
+```python,readonly
+x = 10 + 5              # new object 15 assigned to x
+print(x)                # prints out 15
+print(type(x))          # prints out <class 'int'>
 ```
 to create a new object ```15``` of type ```int```.
 
 All built-in **data types** have **operators** that we can use to form **expressions**. 
 
-For example, we can test if two **expressions** are equal with the ```==``` comparison **operator**. Type the following **expression** into the **console**,
+For example, we can test if two **expressions** are equal with the ```==``` comparison **operator**.
 
-```python
-10 + 5 == 3 * 5
+```python,readonly
+x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
+print(x)                # prints out True
+print(type(x))          # prints out <class 'bool'>
 ```
 
 This will return ```True```. Python knows how to test whether two numbers are equal and returns you a new **object** of type ```bool```.
@@ -97,6 +101,7 @@ help(str)
 Press q (for quit) to exit the help.
 
 
+***
 # === TASK ===
 Update **main.py** to print out the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
 
@@ -114,4 +119,3 @@ Make sure you have read all of the above before attempting this (especially the 
 12 + 5 == 5 * 3.0
 ```
 
-***

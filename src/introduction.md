@@ -12,7 +12,7 @@ In this introductory course, you will be gaining a solid foundation in the Pytho
 
 ## How to use this book
 
-You should work through each of the lessons and then do the exercise at the end. 
+You should work through each of the lessons and do the TASK at the end of the lesson. 
 
 I would recommend pasting the code snippets into [Python Tutor](https://pythontutor.com/visualize.html#mode=edit). This is an excellent way to view how the code runs step by step.
 
