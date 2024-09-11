@@ -88,7 +88,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item expanded "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../unit_1/hello_world.html" class="active"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item expanded "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.2.</strong> Objects, Types, Operators and Expressions</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item expanded "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../unit_1/hello_world.html" class="active"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item expanded "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item expanded "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item expanded "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item expanded "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item expanded "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item expanded "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -203,7 +203,7 @@
 <p>For a good portion of this course, we will be putting our code within this file.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the console by putting the following line into <strong>main.py</strong>.</p>
-<div class="repl" data-id="fa2da140-9b78-4af3-a3b3-9c92cd2cebe8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1a7f32b5-8e6c-4f79-8973-d7121d083c0a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Hello World!")
@@ -219,29 +219,13 @@
 </code></pre>
 <p>This will then convert your code for execution and then run it.</p>
 <h3 id="12-a-note-on-tasks"><a class="header" href="#12-a-note-on-tasks">1.2 A note on TASKs</a></h3>
-<p>Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Each Task will be worth a portion of your overall grade (see the lesson on <strong>How to Use This Course</strong>). Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.</p>
-<p>A <strong>TASK</strong> will always look like the one given below. Note, this is an actual <strong>TASK</strong> and as it is the only one for this lesson, complete it and gain 2 lovely points!</p>
-<p><strong>TASK</strong>s will normally appear at the bottom of a lesson, mini-program, or exercise.</p>
+<p>Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.</p>
+<p>A <strong>TASK</strong> will always look like the one given below.</p>
+<p><strong>TASK</strong>s will normally appear at the bottom of the page</p>
 <hr />
-<blockquote>
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Output <code>"Hello World! is cool!"</code> to the <strong>Console</strong></p>
-</blockquote>
-<hr />
-<p><strong>Note</strong> that when you hit the submit button you will be prompted as to whether you passed the input/output test. To pass this test you will need the output to exactly match <code>"Hello World!"</code>.</p>
-<h2 id="2-submitting"><a class="header" href="#2-submitting">2. Submitting</a></h2>
-<p>When you are ready to submit you can do so via the submit button in the top right-hand corner.</p>
-<p><img src="assets/submit.png" alt="Submit Button" /></p>
-<p>The first time you do that you may get the following pop-up which will prompt you that you have not run the tests yet.</p>
-<p><img src="assets/run_tests_before_submit.png" alt="Run Tests Prompt" /></p>
-<p>Click on <em><strong>View tests</strong></em> and run the tests. If you are successful then you can submit again and you will get the following prompt.</p>
-<p><img src="assets/submit_passed.png" alt="Submit With Passed Tests" /></p>
-<p>If you fail the tests and try to submit you will get the following prompt. You can choose to <em><strong>Submit anyway</strong></em>, please make sure you submit before the <em><strong>Due Date</strong></em></p>
-<p><img src="assets/fix_test_before_submit.png" alt="Fix Tests Prompt" /></p>
-<h2 id="3-resubmitting"><a class="header" href="#3-resubmitting">3. Resubmitting</a></h2>
-<p>Once you have submitted you can resubmit changes at any time to improve your code and pass more tests. I suggest you submit it each time you have passed a test.</p>
-<h2 id="4-a-word-on-tests"><a class="header" href="#4-a-word-on-tests">4. A Word on Tests</a></h2>
-<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.<!-- Custom REPL Script --></p>
+<p>Create a Python program that outputs <code>"Hello World! is cool!"</code> to the <strong>Console</strong></p>
+<!-- Custom REPL Script -->
 <script>
   document.querySelectorAll(".repl").forEach((replElement) => {
     const iframeElement = replElement.querySelector("iframe");
@@ -302,7 +286,7 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="../unit_1/objects_types.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../unit_1/comments.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -316,7 +300,7 @@
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="../unit_1/objects_types.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../unit_1/comments.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
