@@ -4,7 +4,7 @@ It is customary that the first program that you write in a programming language 
 
 So as not to break this great tradition, let's start our Python journey there!
 
-Python lets you output text to the **Console**, in Repl.it you will find that on the right-hand side. 
+Python lets you output text to the **Terminal**.
 
 You can output a piece of text using the ```print()``` function (more on functions later in the course).
 
@@ -24,15 +24,15 @@ Once you have added this line, hit the Run button at the top of the page.
 
 ![Run Button](assets/run.png)
 
-You should then see ```Hello World!``` outputted to the **Console**.
+You should then see ```Hello World!``` outputted to the **terminal**.
 
-![Console Output](assets/console_output.png)
+![Terminal Output](assets/console_output.png)
 
 ### 1.1 Wow! What Just Happened?
 
-So, when you hit the run button, Python ran your code and outputted it to the **Console**. Without getting into the execution model, it essentially converted the code from **main.py** into something that could then be executed on a computer. 
+So, when you hit the run button, Python ran your code and outputted it to the **Terminal**. Without getting into the execution model, it essentially converted the code from **main.py** into something that could then be executed on a computer. 
 
-If you would like to execute **main.py** manually without the run button. Go to the **Shell** (next to the console) and type:
+If you would like to execute **main.py** manually without the run button. Go to the **Terminal** (next to the console) and type:
 
 ```
 python main.py
@@ -48,7 +48,7 @@ A **TASK** will always look like the one given below.
 **TASK**s will normally appear at the bottom of the page
 ***
 # === TASK ===
-Create a Python program that outputs ```"Hello World! is cool!"``` to the **Console**
+Create a Python program that outputs ```"Hello World! is cool!"``` to the **Terminal**
 
 
 
