@@ -1,4 +1,4 @@
-# Running Code and Completing Exercises
+# Executing Code and Completing Exercises
 
 If you are taking this course then you will be completing exercises and running code via Visual Studio Code. You will be shown in the labs how to do this.
 

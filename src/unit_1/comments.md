@@ -8,7 +8,7 @@ There are two types of comments
 * Single Line Comments
 * Multiline Comments
 
-  ## 1. Single Line Comments
+## 1. Single Line Comments
 
 Single line comments start with a ```#``` (hash). For example:
 ```python 
@@ -17,7 +17,7 @@ print("I am learning about comments")
 ```
 Note that the colour of the comment is different to the colour of the code.
 
-  ## 2. Multiline Comments
+## 2. Multiline Comments
 Unlike many languages, Python does not have multiline comments. If you wish to block out multiple lines you should use the ```#``` for each line For example:
 ```python 
 # This is a single-line comment (This won't run). 
