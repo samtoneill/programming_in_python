@@ -211,7 +211,7 @@ closures and decorators.</p>
 <p>I have deliberately not introduced <code>global</code> variables until now because in 99.9% of time if you are using a global variable you have designed your program badly.</p>
 <p>I am introducing them so that we will understand <code>nonlocal</code> variables in a couple of sections.</p>
 <p>Consider the following code,</p>
-<div class="repl" data-id="2f735337-b1b3-483e-a33a-0f2a0fb2478f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f16132f3-3d2f-4f48-b985-cb060b19097c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five(x):
@@ -230,7 +230,7 @@ Value of x after add_five() is 10
 </code></pre>
 <p>This is because the <code>x</code> in <code>add_five()</code> is local to the function <code>add_five()</code>. Modifying it does not change the <code>x</code> defined in the global scope (outside the function).</p>
 <p>We can alter this by adding the <code>global</code> keyword in front of <code>x</code> in the function and not passing it as a parameter as follows:</p>
-<div class="repl" data-id="7a5bd48e-3ad9-4c20-be7e-61a6ea2db746" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b1008dbf-7022-4ada-a960-960ca215291f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five():
@@ -251,7 +251,7 @@ Value of x after add_five() is 15
 <p>Now we are modifying the <code>global</code> variable <code>x</code>, it does not belong to the scope of the <code>add_five()</code> function.</p>
 <h3 id="12-nested-functions"><a class="header" href="#12-nested-functions">1.2 Nested Functions</a></h3>
 <p>Python allows you to nest a function within a function. Here is an example.</p>
-<div class="repl" data-id="53aa7326-97c7-4a4b-8f9c-0c92e2d26e30" data-readonly="false" data-lang="python">
+<div class="repl" data-id="939f7265-581d-4e83-9048-ab8b10373304" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -275,7 +275,7 @@ Hi I am in again in the outer function
 <h3 id="13-nonlocal-variables"><a class="header" href="#13-nonlocal-variables">1.3 Nonlocal variables</a></h3>
 <p>A <code>nonlocal</code> variable works very much like a global variable, but it is restricted to the scope of the outer function.</p>
 <p>Consider the following example,</p>
-<div class="repl" data-id="2a867b2e-549b-4939-b34f-5c90c703062c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8058cee9-d01e-4cfb-9e2a-a4e99e03f20f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -298,7 +298,7 @@ Hi I am in again in the outer function, the value of x is 10
 </code></pre>
 <p>as the <code>inner()</code> function has access to the <code>x</code> defined in the scope of the <code>outer()</code> function.</p>
 <p>Now consider the following example,</p>
-<div class="repl" data-id="95bb7234-4699-4027-8943-5469c210f81e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="06b01472-0ae2-45b7-86ab-cf007632fbf2" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -323,7 +323,7 @@ Hi I am in again in the outer function, the value of x is 10
 <p>Notice how once the <code>inner()</code> function had ended, the value of <code>x</code> is <code>10</code>, this is because the <code>x</code> that is defined at the beginning of <code>outer()</code> is not the same as the one that is used at the beginning of <code>inner()</code>.</p>
 <p>They are different, when we ran the code <code>x = 15</code> it defined a new <code>x</code> in the scope of <code>inner()</code>.</p>
 <p>Now consider the following:</p>
-<div class="repl" data-id="ef6a2951-895f-46a6-9739-27c86b89e810" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5946f6c8-89ad-4f59-a963-1a7116a774bf" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -351,7 +351,7 @@ Hi I am in again in the outer function, the value of x is 15
 <h4 id="131-being-more-explicit"><a class="header" href="#131-being-more-explicit">1.3.1 Being More Explicit</a></h4>
 <p>We can be more explicit by using the outer function name when declaring our <code>x</code> variable.</p>
 <p>For example,</p>
-<div class="repl" data-id="f682e414-3b51-408f-83de-c62abb185ba3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6427d60a-fa1f-4880-98b4-8d5c06549968" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -378,7 +378,7 @@ Hi I am in again in the outer function, the value of x is 10
 </code></pre>
 <p>Now it is clear that the inner function is not overwriting the value of <code>outer.x</code>, but we can still access it within the inner function.</p>
 <p>We could of course overwrite <code>outer.x</code> from within the inner function:</p>
-<div class="repl" data-id="da6caf80-c3a4-43c3-82ae-40eddf0e24bf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="de8f26e9-0dca-4591-ad9e-336f8ccd1c86" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def outer():
@@ -410,7 +410,7 @@ Hi I am in again in the outer function, the value of x is 15
 <li>Store them in data strucutres like lists and dictionaries</li>
 </ul>
 <p>For example the following assigns a function to a variable.</p>
-<div class="repl" data-id="fc1bd951-8234-4240-bfc9-71bfed92dffc" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9e8dc397-af86-46b1-97dc-8221b8ef0fb5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add(x,y):
@@ -423,7 +423,7 @@ print(my_add(5,3)) # prints 8
 print(add(5,3)) # prints 8
 </code></pre>
 <p>This example returns a function from another function.</p>
-<div class="repl" data-id="7aa7d2fe-75a0-47d0-a542-49a0bb74e7b4" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c7d16ebd-8861-4b82-aaa4-d1e11077b8fc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># this function returns a function
@@ -439,7 +439,7 @@ my_add = another_function()
 print(my_add(5,2))
 </code></pre>
 <p>Finally the following example passes a function into another function and then calls it.</p>
-<div class="repl" data-id="ab02326f-38cb-492f-803f-5efb25cda10f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="72302952-38da-489b-a641-f085a4540690" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_function(func, *args):
@@ -475,7 +475,7 @@ print_function(add, 3, 4) # prints 7
 <p><a href="https://www.programiz.com/python-programming/closure">Programiz Python Closures</a></p>
 <h4 id="141-a-simple-example"><a class="header" href="#141-a-simple-example">1.4.1 A Simple Example</a></h4>
 <p>Here is an example of a closure that returns a function that will multiply a number by a set number, e.g. <code>3</code> or <code>5</code>.</p>
-<div class="repl" data-id="7358d85a-85e4-49fa-8301-a311182c9ccb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3784eadd-66bf-41c2-b107-46290fee555a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def create_adder(n):
@@ -501,7 +501,7 @@ print(add5(add3(2)))
 </code></pre>
 <p>We can see here that <code>create_adder()</code> is a function that returns another function using the enclosing functions <code>n</code>.</p>
 <p>So <code>add3 = create_adder(3)</code> is actually creating and returning the following function.</p>
-<div class="repl" data-id="6dcc1d73-e737-41b2-9ae6-7930b31b0665" data-readonly="false" data-lang="python">
+<div class="repl" data-id="de07cecc-0a66-41a6-b624-e49c78f82b41" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add3(x):
@@ -516,7 +516,7 @@ print(add3(9))
 <p>Anything that is callable can be decorated.</p>
 <h3 id="21-decorated-function"><a class="header" href="#21-decorated-function">2.1 Decorated Function</a></h3>
 <p>Here is a simple example which takes in a function and adds some additional print statements around the function.</p>
-<div class="repl" data-id="82d1b8a1-15ee-4d9c-9ab7-f14347b39dec" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e9558b44-b241-4b02-bf74-17b89b926202" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def pretty_print(f):
@@ -550,7 +550,7 @@ Hello
 <p>It turns out that this is such a common pattern that Python has a special way of marking a function to be decorated by another function.</p>
 <p>To do this we write <code>@decorator_name</code> above the function to be decorated. <code>decorator_name</code> is the name of the function that does the decorating.</p>
 <p>For example we can amend the code above as follows:</p>
-<div class="repl" data-id="ac5c9e8f-fc1a-468b-9c9e-a8a08dcff64a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8fe51f07-d004-411b-971a-f63daab3c889" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def pretty_print(f):
@@ -582,7 +582,7 @@ Hello
 <p>We can also decorate functions that take in parameters, good job because it would be very limiting if we couldn't.</p>
 <p>Here is an excellent example modified from <a href="https://www.programiz.com/python-programming/decorator">Programiz</a>.</p>
 <p>We decorate a standard division so that if we try to divide by 0 we get infinity (division by zero is actually an error, but some calculators display infinity because of something known as limits.)</p>
-<div class="repl" data-id="6213f058-110a-48cc-bed8-eb2566e47e08" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3f772479-5db4-4770-80eb-9ed5e9d8a437" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import math
@@ -615,7 +615,7 @@ Whoops! cannot divide
 inf
 </code></pre>
 <p>The following logs (via print statements) the result of a simple <code>add()</code> function.</p>
-<div class="repl" data-id="434f6832-d3fa-4392-8e5d-24f47c00ff4e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f40cb32b-103c-4e09-832a-fb2583e8fa66" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def logger_add(func):
@@ -638,7 +638,7 @@ add(3,4)
 <p>You may notice that the parameters of <code>inner() </code> function in <code>logger_add()</code> match the parameters of the function passed in, in this case <code>add()</code>.</p>
 <p>We can get around this by using <code>*args</code> to take in a unspecified number of arguments.</p>
 <p>Here is an example.</p>
-<div class="repl" data-id="a3d70ef2-96cd-4dbe-b413-e1d2ab92b4ce" data-readonly="false" data-lang="python">
+<div class="repl" data-id="26cacbfd-5e5f-475b-91bb-326227218ef0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def logger_add(func):
@@ -669,7 +669,7 @@ add_three(3,4,5)
 # The answer is 12
 </code></pre>
 <p>You can also accepts any number of arguments and keyword arguments.</p>
-<div class="repl" data-id="ee02474d-541b-485c-af2f-c5437e6e999a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="676b874c-39de-4161-9aa3-19cfb0fcbe4f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def universal_decorator(func):
@@ -706,7 +706,7 @@ funky_func(3,4,z=10)
 <p>Note you will need to look up how to get access to a functions name. You can read the following to help - <a href="https://thispointer.com/how-to-get-a-function-name-as-a-string-in-python/">Function Name</a></p>
 <p>The follwoing examples illustrate how the logger decorator should work. Currently the decorator does nothing but return the same function.</p>
 <h2 id="example-1"><a class="header" href="#example-1">Example 1</a></h2>
-<div class="repl" data-id="3fcfd741-52e7-42d8-b102-9aa293d9a5dd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="49c4a3ef-37b1-4dec-bba8-9f321b44ca09" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def logger(func):
@@ -728,7 +728,7 @@ Calling the function...
 Ending logging...
 </code></pre>
 <h2 id="example-2"><a class="header" href="#example-2">Example 2</a></h2>
-<div class="repl" data-id="cc73e1de-b0be-4a94-bcf0-149da5b2b348" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3bf6ed0e-9cc1-4d9e-9864-4974df4a2fe8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def logger(func):
@@ -750,7 +750,7 @@ hello
 Ending logging...
 </code></pre>
 <h2 id="example-3"><a class="header" href="#example-3">Example 3</a></h2>
-<div class="repl" data-id="ec38f11e-704d-4657-85a1-3b0cf288b43c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="54eed2a0-e859-4e53-984c-dcd2c6829619" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def logger(func):

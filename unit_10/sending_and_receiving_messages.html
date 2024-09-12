@@ -199,7 +199,7 @@
 <p>Now we will start to get these classes to combine into a sort of ecosystem of objects that talk to each other.</p>
 <p>We will start with a simple example based on the Critter Zoo Program.</p>
 <p>We will first create a simple class called <code>Critter</code> which will contain instance attributes <code>name</code> and <code>no_feed</code> (number of times fed), and an instance method <code>feed()</code>.</p>
-<div class="repl" data-id="09869622-aceb-485e-8cfe-56de97f0a5a9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="279d17ad-c7d7-4daf-b072-a8929d643456" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Critter:
@@ -220,7 +220,7 @@
     self.no_feeds += 1
 </code></pre>
 <p>We will also create a class called <code>Caretaker</code> which represents a person who looks after critters.</p>
-<div class="repl" data-id="e27e48ce-46c0-4127-9e52-4a4fad0288b8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e7c1970e-f8c7-4e5d-afe4-7a3451c9afa4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Caretaker:
@@ -240,7 +240,7 @@
 <p>The key method here is <code>feed_critter()</code>, this is now a method that takes in an instance of <code>Critter</code> and then feeds the little thing by calling the instance method <code>feed()</code>.</p>
 <p>You can think about it like this, <code>feed_critter()</code> takes in a <code>Critter</code> instance and then sends a message to the <code>Critter</code> instance by invoking (calling) its method <code>feed()</code>. The <code>Critter</code> instance in turn receives the message because its method has been invoked, it will then run whatever code is in <code>feed()</code>.</p>
 <p>Here is the whole program in action to show you how it works.</p>
-<div class="repl" data-id="5fd7b929-1ebb-47d9-a4e7-5b60a14e8183" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9675a7a4-b849-4131-a30d-d4f318951b4d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Critter:
@@ -322,7 +322,7 @@ Fed: 1 times
 <p>The <code>Roomba</code> class should have an attribute <code>name</code> and an instance method called <code>squish()</code>. It should also have a non-public attribute <code>_squashed</code> which should be set to <code>False</code> when the instance is created (i.e. in the <code>__init__()</code> method).</p>
 <p>Invoking the method <code>squish()</code> should set <code>_squashed</code> to <code>True</code>.</p>
 <p>You should also override the <code>__str__()</code> method so that it prints out <code>Hi my name is NAME and I am feeling fine</code> or <code>Hi my name is NAME and I am squashed</code> depending on the value of <code>_squashed</code>.</p>
-<div class="repl" data-id="fd4f94a1-b5d3-4723-8b17-a9abc9bf6c14" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ec10b581-352e-4127-89c9-00ba283847d3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">hetti = Roomba("Hetti")
@@ -333,7 +333,7 @@ print(hetti) # Hi my name is Hetti and I am squashed
 <p>The <code>Plumber</code> class should have a <code>name</code> and an instance method called <code>squash()</code>.</p>
 <p>The <code>squash()</code> method for the <code>Plumber</code> class should accept a <code>Roomba</code> as a parameter. <code>squash()</code> should then invoke (call) the <code>Roomba</code>'s instance method <code>squish()</code>.</p>
 <p>Here is an example of how the two classes should work.</p>
-<div class="repl" data-id="e5a7bc80-1b03-4ffb-94e7-14cda23213be" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b205430c-4a28-43ba-8565-78d961b26633" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">hetti = Roomba("Hetti")
@@ -360,7 +360,7 @@ Hi my name is Bob and I am feeling fine
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can get started by copying and pasting the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="029bd11d-f111-4f47-a43d-d9fd965e9a54" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e2375b98-0056-45d9-a247-2b83968a9869" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Roomba:

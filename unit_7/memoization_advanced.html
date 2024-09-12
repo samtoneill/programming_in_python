@@ -201,7 +201,7 @@
 <p>The other is by making recursion more efficient.</p>
 <p>Sometimes a recursive algorithm is just easier to write, so looking for improvements on speed and memory are important.</p>
 <p>To demonstrate this, try the following:</p>
-<div class="repl" data-id="4cd349b9-3239-4bf5-962f-0422c6990c01" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1a71a1ab-1b56-4a04-9ce8-82c35170753a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import timeit
@@ -220,7 +220,7 @@ end_time = timeit.default_timer()
 print(end_time - start_time) # You will get about 5 seconds for this. That is slow!!!
 </code></pre>
 <p>You will get about 5 seconds for this. That is slow!!!</p>
-<div class="repl" data-id="64a74d34-a1a6-40bc-ae4a-68f6f30c27fb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fd2c6c22-337a-416c-8c27-746625016d29" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import timeit
@@ -260,7 +260,7 @@ print(end_time - start_time) # You will get a fraction of a second for this. Tha
 <h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
 <p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
 <p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
-<div class="repl" data-id="cdc49a3d-8a89-4d79-9463-f1589194eddf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c962925b-05d1-4a0a-bc1a-e252ca858b51" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import timeit
@@ -289,7 +289,7 @@ print(end_time - start_time) # You will get a fraction of a second for this. Tha
 <p><img src="assets/approaches_analysed.png" alt="Analysis Approaches" /></p>
 <p>You can clearly see here that the the recursive approach is very poor after only 36.</p>
 <p>Thus, you can use the other approaches to generate much much larger Fibonacci numbers.</p>
-<div class="repl" data-id="1935351f-dcd6-47e5-9950-4fbd2a294875" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7bd379f4-85ad-4484-887e-e630837ef05f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import timeit
@@ -386,7 +386,7 @@ if we are at the start (0,0)
   no_paths(0,0) = 1
 </code></pre>
 <p>We can now write this as a recursive function as follows:</p>
-<div class="repl" data-id="d1df0fef-11bb-40fd-8504-c2d01ffc403c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a35dbaed-58fa-4a1e-93f1-b5ca9b37f708" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def no_paths(x,y):
@@ -405,7 +405,7 @@ print(no_paths(1,2)) # prints 3
 </code></pre>
 <p>Copy and paste the following into <strong>main.py</strong> to get started.</p>
 <p>You need to fix the <code>paths_memo()</code> function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for <code>paths</code> will take a long time or never end.</p>
-<div class="repl" data-id="4d0b9d17-d932-4d22-89ac-c700fb2ad0f2" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8e295dad-1ecf-44f5-b9dd-e8c0cf9e980b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import timeit

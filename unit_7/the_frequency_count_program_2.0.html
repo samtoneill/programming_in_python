@@ -196,7 +196,7 @@
 </style>
 <h1 id="mp-the-frequency-count-program-20"><a class="header" href="#mp-the-frequency-count-program-20">MP: The Frequency Count Program 2.0</a></h1>
 <p>Consider a similar program to the Frequency Count Program 1.0.</p>
-<div class="repl" data-id="c059cccc-cf52-4a84-9d3a-394871f96aa8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6361e4b5-5100-4b88-b4b6-34c1e5b38d58" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># print the results with the dictionary sorted.
@@ -245,7 +245,7 @@ The count for 63 is: 1
 <li>Do the counting</li>
 <li>Print out to the count of the numbers to the user</li>
 </ol>
-<div class="repl" data-id="59688836-4f2b-44a7-a14d-d9ccd986dc60" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5e2bfa49-198f-40e3-af51-7c7c9dafbfd0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># print the results with the dictionary sorted.
@@ -274,7 +274,7 @@ for key, value in sorted(count_dict.items()):
 <p>This program now has three distinct parts. That is, it has been decomposed into three separate parts.</p>
 <p>We can now go further and wrap each of these parts in a function.</p>
 <h3 id="decompostion-with-functions"><a class="header" href="#decompostion-with-functions">Decompostion with Functions</a></h3>
-<div class="repl" data-id="09f29431-e2eb-4ae5-9add-43eb5c3a8845" data-readonly="false" data-lang="python">
+<div class="repl" data-id="761f37b0-b8b0-47e2-9150-d31ec5a205c8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def get_numbers():
@@ -322,7 +322,7 @@ if __name__ == '__main__':
 <h2 id="abstraction"><a class="header" href="#abstraction">Abstraction</a></h2>
 <p>This is now much more manageable and I don't care how these functions work, just that they do! You could replace any of these functions with something that has the same inputs and outputs and the <code>main()</code> program would still work.</p>
 <p>Here is an example.</p>
-<div class="repl" data-id="72a7f3ba-fee0-4c80-9030-a4ad354acc7a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0cec4548-6290-43c3-8ab8-a7356cb7d4fa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def get_numbers():
@@ -330,7 +330,7 @@ if __name__ == '__main__':
 </code></pre>
 <p>The whole program will still work even though we changed <code>get_numbers()</code>. This is because it still just returns a list of numbers. This is the essence of abstraction. Functions can be treated as black-boxes.</p>
 <p>We can even replace <code>frequency_count()</code> with dictionary comprehension using a list method and some set magic.</p>
-<div class="repl" data-id="f2b33269-b64a-4192-85b1-ed7d94cf1eb7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="43034bb5-48a4-4b8a-828c-5f2b16c063ee" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def frequency_count(num_list):

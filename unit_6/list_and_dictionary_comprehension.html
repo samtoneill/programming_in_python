@@ -202,7 +202,7 @@
 <p><strong>I suggest that you copy the code into <a href="https://pythontutor.com/">Python Tutor</a> to make sure you understand it</strong>.</p>
 <h2 id="1-list-comprehension"><a class="header" href="#1-list-comprehension">1. List Comprehension</a></h2>
 <p>We will start with the example given on <a href="https://www.w3schools.com/python/python_lists_comprehension.asp">W3schools</a>.</p>
-<div class="repl" data-id="fe3e5aeb-4880-4955-8e78-9e5b4b1d6018" data-readonly="false" data-lang="python">
+<div class="repl" data-id="881c9346-9428-4078-a73d-69a39206c937" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># filter list for words with "a" in.
@@ -216,7 +216,7 @@ for x in fruits:
 print(newlist) # prints ['apple', 'banana', 'mango']
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="fd2d435e-3b15-46b7-8230-1a66673ee2b6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9f0a2fbd-ea44-4c62-9c72-9a7322da6749" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -226,7 +226,7 @@ newlist = [x for x in fruits if "a" in x]
 print(newlist) # prints ['apple', 'banana', 'mango']
 </code></pre>
 <p>Notice that list comprehension is in the following form.</p>
-<div class="repl" data-id="55a0886f-3547-4e8c-95db-fa3f2035939b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7063d8c0-9fb8-4676-8086-f903d5713efe" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">[&lt;expression&gt; for &lt;item&gt; in &lt;iterable&gt; if &lt;condition&gt; == True]
@@ -234,7 +234,7 @@ print(newlist) # prints ['apple', 'banana', 'mango']
 <p>The return value is a new list, leaving the old list unchanged.</p>
 <h3 id="11-even-numbers"><a class="header" href="#11-even-numbers">1.1 Even Numbers</a></h3>
 <p>The following is a simple program that generates the even numbers between 1 and 100.</p>
-<div class="repl" data-id="e34726fd-2b60-4059-872d-578b868d7957" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bdb314cd-24e7-4478-a29d-d91f03194aa1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># generate even numbers between 1 and 100
@@ -245,7 +245,7 @@ for x in range(1,51):
 print(even_num_list) # prints [2,4,6, ...,98,100]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="1dfc117d-060e-4f77-8b5d-c1e7d74b3270" data-readonly="false" data-lang="python">
+<div class="repl" data-id="31141df7-c24e-4cc8-8082-58f608ec5b12" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -254,13 +254,13 @@ even_num_list = [2*x for x in range(1,51)]
 print(even_num_list) # prints [2,4,6, ...,98,100]
 </code></pre>
 <p>Here we didn't use a condition so our list comprehension was in the form.</p>
-<div class="repl" data-id="19887e96-cb98-4706-8ec8-b7d62f7fcc09" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f29544c3-a66b-4422-ba2b-77d484922439" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">[&lt;expression&gt; for &lt;item&gt; in &lt;iterable&gt;]
 </code></pre>
 <p>An alternative program that generates the even numbers uses the <code>%</code> modulus operator.</p>
-<div class="repl" data-id="5796fa98-c506-44eb-b9b4-722a347d649f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="db4f0a28-02fc-4ebd-ac40-e9e0f60f182d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># generate even numbers between 1 and 100
@@ -272,7 +272,7 @@ for x in range(1,101):
 print(even_num_list) # prints [2,4,6, ...,98,100]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="fa8b0994-d5d3-4e6f-a6a1-93a88f8f9c57" data-readonly="false" data-lang="python">
+<div class="repl" data-id="922eef16-ca06-4115-ae67-75e324cf32a1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -281,14 +281,14 @@ even_num_list = [x for x in range(1,101) if x % 2 == 0]
 print(even_num_list) # prints [2,4,6, ...,98,100]
 </code></pre>
 <p>Here we did use a condition so our list comprehension was in the form.</p>
-<div class="repl" data-id="5b3b98c0-697a-4479-8e7b-66ad41fe4f95" data-readonly="false" data-lang="python">
+<div class="repl" data-id="65ec8c34-dfc3-4971-97cc-905db48fb7f6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">[&lt;expression&gt; for &lt;item&gt; in &lt;iterable&gt; if &lt;condition&gt; == True]
 </code></pre>
 <h3 id="12-length-of-words"><a class="header" href="#12-length-of-words">1.2 Length of Words</a></h3>
 <p>The following program takes a list of words and then calculates the length of each of the words.</p>
-<div class="repl" data-id="e0379c81-5503-445c-9d00-196449599e29" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0bd34488-70fd-4d0e-a3d2-09dc85722856" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list
@@ -300,7 +300,7 @@ for w in words:
 print(len_words) # prints [6, 2, 1, 4, 11, 8]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="4b46a020-aba9-4839-a2e7-3db9a98f0b5c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9ccea1dc-2355-4efc-8c4f-8382c987a2e2" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -310,7 +310,7 @@ len_words = [len(s) for s in words]
 print(len_words) # prints [6, 2, 1, 4, 11, 8]
 </code></pre>
 <p>We can also take a sentence and use the <code>split()</code> method to generate a list of words from a string and then do the above.</p>
-<div class="repl" data-id="c1586738-c05d-4c84-95f4-4bfcbcd57038" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ed88812b-ba62-4421-a5a5-5203b68291ca" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the sentence
@@ -322,7 +322,7 @@ for w in text.split(" "):
 print(len_words) # prints [6, 2, 1, 4, 11, 8]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="4d0bd1da-f130-4df9-8189-5955129623cf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e03669bb-035a-43e5-8184-2199496f297c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -335,7 +335,7 @@ print(len_words) # prints [6, 2, 1, 4, 11, 8]
 <p>What about nested <code>for</code> loops? List comprehension has you covered.</p>
 <h3 id="21-length-of-words-in-a-list-of-sentences"><a class="header" href="#21-length-of-words-in-a-list-of-sentences">2.1 Length of Words in a List of Sentences</a></h3>
 <p>This is a program that takes a list of sentences and creates a list containing the length of each word in each sentence.</p>
-<div class="repl" data-id="d42f4177-5221-425f-9a92-629c6f9ae309" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7bf0edb3-57c2-40eb-9a0f-3e6a311b1c72" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in a list of sentences
@@ -348,7 +348,7 @@ for sentence in sentence_list:
 print(len_words) # prints [6, 2, 1, 4, 11, 8, 1, 4, 2, 7, 11, 2, 2, 4]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="a851a6b5-6d03-4cc3-a3ac-a589ca6a0ba3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4229a3e3-6635-4e42-b8b8-ac0fd06ceb8c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -358,14 +358,14 @@ len_words = [len(word) for sentence in sentence_list for word in sentence.split(
 print(len_words) # prints [6, 2, 1, 4, 11, 8, 1, 4, 2, 7, 11, 2, 2, 4]
 </code></pre>
 <p>Which is in the form:</p>
-<div class="repl" data-id="a6fbd923-452c-4cea-85ff-9ebc47a395e6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c9079856-26f7-492d-9262-14edad57a060" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">[&lt;expression&gt; for &lt;inner_list&gt; in &lt;outer_list&gt; for &lt;item&gt; in &lt;inner_list&gt;]
 </code></pre>
 <p>The output produced a single list with the length of the words.</p>
 <p>What if we want the list to contain a separate list of word lengths for each of the sentences? e.g. <code>[[6, 2, 1, 4, 11, 8], [1, 4, 2, 7], [11, 2, 2, 4]]</code></p>
-<div class="repl" data-id="d9727580-565b-4bb2-83d8-678b7c6db045" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c9b0e53-5274-4f98-b4da-6a709ab6cbdd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in a each of the sentences
@@ -380,7 +380,7 @@ for sentence in sentence_list:
 print(len_words) # prints [[6, 2, 1, 4, 11, 8], [1, 4, 2, 7], [11, 2, 2, 4]]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="a8e0b2b7-6e70-4845-be0c-6a1949d64065" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1150b067-6e05-462b-84be-3e2887bf59bc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -390,7 +390,7 @@ len_words = [[len(word) for word in sentence.split(" ")] for sentence in sentenc
 print(len_words) # prints [[6, 2, 1, 4, 11, 8], [1, 4, 2, 7], [11, 2, 2, 4]]
 </code></pre>
 <p>Which is in the form:</p>
-<div class="repl" data-id="2ae19cde-8c46-4793-8cc3-751537e09c44" data-readonly="false" data-lang="python">
+<div class="repl" data-id="36ff91c3-f4ee-4964-857d-1e9b703b8ce3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">[[&lt;expression&gt; for &lt;item&gt; in &lt;inner_list&gt;] for &lt;inner_list&gt; in &lt;outer_list&gt; if &lt;condition&gt; == True]
@@ -398,7 +398,7 @@ print(len_words) # prints [[6, 2, 1, 4, 11, 8], [1, 4, 2, 7], [11, 2, 2, 4]]
 <p>That is, produce a list from each of the inner lists of the outer list.</p>
 <h3 id="22-nested-with-a-condition"><a class="header" href="#22-nested-with-a-condition">2.2 Nested with a Condition</a></h3>
 <p>What about adding a condition so that we only store the length of the words that are less than 4.</p>
-<div class="repl" data-id="6eccb5a7-1cfa-4f91-9c74-8e869316ad90" data-readonly="false" data-lang="python">
+<div class="repl" data-id="68324519-22cb-4cf5-8b95-96fe302fdfad" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word less than 4 in a list of sentences
@@ -412,7 +412,7 @@ for sentence in sentence_list:
 print(less_than_4) # prints [2, 1, 1, 2, 2, 2]
 </code></pre>
 <p>We can rewrite this using list comprehension.</p>
-<div class="repl" data-id="6aacfec2-c566-4054-a9c1-4590917b3c61" data-readonly="false" data-lang="python">
+<div class="repl" data-id="eba4eef5-11ef-434d-a1c1-adb39271a3da" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -424,7 +424,7 @@ print(less_than_4) # prints [2, 1, 1, 2, 2, 2]
 <h2 id="3-dictionary-comprehension"><a class="header" href="#3-dictionary-comprehension">3. Dictionary Comprehension</a></h2>
 <p>We can also do comprehension using dictionaries.</p>
 <p>Consider the following example:</p>
-<div class="repl" data-id="f1e61cc8-746e-4fb3-b3db-4ae18570d457" data-readonly="false" data-lang="python">
+<div class="repl" data-id="97597678-541e-4787-83ab-5d49283d35be" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list and store it with the word
@@ -436,7 +436,7 @@ for s in words:
 print(len_words) # prints {'Python': 6, 'is': 2, 'a': 1, 'cool': 4, 'programming': 11, 'language': 8}
 </code></pre>
 <p>We can write this using dictionary comprehension as follows:</p>
-<div class="repl" data-id="2618fcb1-7167-4c4f-bf06-769fbfd4d221" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8d8084a7-ce20-440e-ad32-f6983c2fa9d6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list and store it with the word
@@ -446,14 +446,14 @@ print(len_words) # prints {'Python': 6, 'is': 2, 'a': 1, 'cool': 4, 'programming
 </code></pre>
 <p>Here for each <code>s</code> in the list <code>words</code> we store the key:value pair <code>s:len(s)</code></p>
 <p>The general form is:</p>
-<div class="repl" data-id="3abe7f1b-8463-4845-906e-63e905c6bd6e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="29e6f593-7384-42b0-a19f-b876f50b3a14" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">{&lt;key&gt;:&lt;value&gt; for &lt;item&gt; in &lt;iterable&gt; if &lt;condition&gt; == True}
 </code></pre>
 <p>The <code>return</code> value is a new dictionary, leaving the list we used to generate the dictionary unchanged.</p>
 <p>We could also change this to just store the words that are less than length 4.</p>
-<div class="repl" data-id="13cbf72f-aa58-4371-8554-e49918fe5f73" data-readonly="false" data-lang="python">
+<div class="repl" data-id="91620068-3662-4048-82f2-fc7b946e4a2c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list and store it with the word
@@ -463,7 +463,7 @@ print(less_than_four) # prints {'is': 2, 'a': 1}
 </code></pre>
 <h2 id="4-nested-dictionary-comprehension"><a class="header" href="#4-nested-dictionary-comprehension">4. Nested Dictionary Comprehension</a></h2>
 <p>What about nested for loops? Dictionary comprehension also has you covered.</p>
-<div class="repl" data-id="63e1d5b8-1841-4efc-be70-2dce927f9460" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8f4ed0ba-3bfe-4d6a-a444-a7af87a4fdf0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list of sentences and store it with the word
@@ -477,7 +477,7 @@ print(len_words)
 # prints {'Python': 6, 'is': 2, 'a': 1, 'cool': 4, 'programming': 11, 'language': 8, 'I': 1, 'love': 4, 'to': 2, 'program': 7, 'Programming': 11, 'so': 2}
 </code></pre>
 <p>We can rewrite this using dictionary comprehension.</p>
-<div class="repl" data-id="a3e54535-b67e-4d6f-8ee5-a0d4d181caac" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cd489c08-188c-4fdb-926e-9d76a1e7f874" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using dictionary comprehension
@@ -488,13 +488,13 @@ print(len_words)
 # prints {'Python': 6, 'is': 2, 'a': 1, 'cool': 4, 'programming': 11, 'language': 8, 'I': 1, 'love': 4, 'to': 2, 'program': 7, 'Programming': 11, 'so': 2}
 </code></pre>
 <p>Which is in the form:</p>
-<div class="repl" data-id="9c3bf18f-2f97-4aeb-bb7c-9d64ea367638" data-readonly="false" data-lang="python">
+<div class="repl" data-id="855773f5-c54d-49fd-991d-466db1ff1fa9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">newlist = {&lt;key&gt;:&lt;value&gt; for &lt;inner_list&gt; in &lt;outer_list&gt; for &lt;item&gt; in &lt;inner_list&gt;}
 </code></pre>
 <p>We could also compute the length of each word in the sentences that is less than 4.</p>
-<div class="repl" data-id="15f9b4fd-f93d-4a9b-b6fd-2738e30668e3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9059286b-15d0-445c-8f38-59a9bed22682" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># compute the length of each word in the list of sentences that is less that 4 and store it with the word
@@ -508,7 +508,7 @@ for sentence in sentence_list:
 print(less_than_4) # prints {'is': 2, 'a': 1, 'I': 1, 'to': 2, 'so': 2}
 </code></pre>
 <p>We can rewrite this using dictionary comprehension.</p>
-<div class="repl" data-id="d093eea1-4150-43e8-a76c-e9908da8c025" data-readonly="false" data-lang="python">
+<div class="repl" data-id="22a5fde6-753b-4c77-b8f7-7d632c6c5273" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using dictionary comprehension
@@ -518,7 +518,7 @@ less_than_4 = {word:len(word) for sentence in sentence_list for word in sentence
 print(less_than_4) # prints {'is': 2, 'a': 1, 'I': 1, 'to': 2, 'so': 2}
 </code></pre>
 <p>Which is in the form:</p>
-<div class="repl" data-id="9ef35d29-c9fa-4933-9050-a137fa95d265" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7d840e1f-29d7-4a9e-8d3d-ffe5c9435452" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">newlist = {&lt;key&gt;:&lt;value&gt; for &lt;inner_list&gt; in &lt;outer_list&gt; for &lt;item&gt; if &lt;condition&gt; == True}
@@ -527,7 +527,7 @@ print(less_than_4) # prints {'is': 2, 'a': 1, 'I': 1, 'to': 2, 'so': 2}
 <p>Note that you can do comprehension using any iterable such as a <code>range</code>, <code>list</code> or <code>dict</code>.</p>
 <h3 id="51-range"><a class="header" href="#51-range">5.1 Range</a></h3>
 <p>We already saw this at the start with the even numbers.</p>
-<div class="repl" data-id="a46b0474-f45b-40ed-a756-9ba39b9a1205" data-readonly="false" data-lang="python">
+<div class="repl" data-id="87276a6f-d1b2-4979-9d4b-4c191c818e0a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># using list comprehension
@@ -537,7 +537,7 @@ print(even_no_list)
 </code></pre>
 <h3 id="52-dictionary"><a class="header" href="#52-dictionary">5.2 Dictionary</a></h3>
 <p>We could get the list of student names from a dictionary of students.</p>
-<div class="repl" data-id="83c25e9a-de0c-47c9-8e05-8b5087424b47" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e1ffa385-993b-48c2-b6b3-10f972176218" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">student_dict = {
@@ -551,7 +551,7 @@ print(student_names) # prints ['Ada Lovelace', 'Katherine Johnson', 'Alan Turing
 </code></pre>
 <p>Note we could just get this using <code>student_dict.values()</code>.</p>
 <p>The following takes a dictionary of students and adds their email address to their data.</p>
-<div class="repl" data-id="0658b6fc-6e29-4671-b093-64a1d015689d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="78daa141-4f37-462c-a18d-c87168a148ae" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># automatically generate student emails and store them in a nested dictionary.
@@ -575,7 +575,7 @@ print(student_info_dict)
 <p>You should update the function <code>sum_div_3(n)</code> so that it returns the correct sum.</p>
 <p>For example, <code>sum_div_3(12)</code> should sum up <code>3,6,9</code> and <code>12</code> which totals to <code>30</code>.</p>
 <p>Copy and paste the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="ac2fc6ca-380b-4893-8a33-f922320cfc10" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c2fdba90-fdfb-461c-9c3c-721da7021025" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def sum_div_3(n):
