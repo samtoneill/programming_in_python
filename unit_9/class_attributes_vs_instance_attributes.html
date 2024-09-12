@@ -202,7 +202,7 @@
 <p>There are used to access the data within a given instance of the class.</p>
 <p>You will also hear them referred to as member variables or member fields, especially in other languages.</p>
 <p>For example:</p>
-<div class="repl" data-id="1e70ea7b-0d77-45d0-8c7c-ccc5724700cf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="eca80f31-55c3-413c-96fd-6d24abff0b0c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -233,7 +233,7 @@ if __name__ == "__main__":
 <p>As well as having attributes that belong to instances of the class, we can also have attributes that belong to the class.</p>
 <p>This simple example now defines a <code>no_pets</code> attribute that belongs to the class, it will track how many instances have been created, i.e. the number of pets.</p>
 <p>Notice that it is not attached using <code>self</code>.</p>
-<div class="repl" data-id="bf79e92e-7391-4d84-b0dc-a39611245b01" data-readonly="false" data-lang="python">
+<div class="repl" data-id="448d6620-c938-44b0-b9ba-cfbca0af964b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -272,7 +272,7 @@ if __name__ == "__main__":
 <p>Each time a new instance is created, the <code>__init__()</code> method (constructor) is called. This then increments the class attribute by <code>1</code> using <code>Pet.no_pets += 1</code>. Notice that instead of using <code>self</code>, we used the class name <code>Pet</code>.</p>
 <p>The example above demonstrates that you can access a class attribute via either an instance or the class itself.</p>
 <p>We can list all the attributes and methods of the class using <code>vars()</code>.</p>
-<div class="repl" data-id="616a8141-2905-4415-a548-9914cb53071c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bbec1e8d-06e9-4b86-83ee-561dbacfa77a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(vars(Pet))
@@ -287,7 +287,7 @@ if __name__ == "__main__":
 <p><em>The important thing to know about namespaces is that there is no relation between names in different namespaces; for instance, two different modules may both define a function maximize without confusion — users of the modules must prefix it with the module name."</em></p>
 <p><a href="http://docs.python.org/2/tutorial/classes.html">Python Scopes and Namespaces</a></p>
 <p>In the following example, we access the class attribute <code>no_pets</code> via the instance and the class.</p>
-<div class="repl" data-id="5992301b-c66e-4a8c-84cb-ab66dac5f51f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c366d02-2087-40b4-9605-bf90e7b8cc75" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -312,7 +312,7 @@ if __name__ == "__main__":
 <p>The instance namespace always takes precedence over the class namespace.</p>
 <p><strong>Do not do the following, it is just an example to illustrate a point</strong>.</p>
 <p>We can do the following, define a class attribute and an instance attribute with the same name, e.g. <code>name</code>.</p>
-<div class="repl" data-id="0a0a294d-e6b2-4856-8a0b-00dcd5d3380f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3e1c6b4c-c4a9-453d-96ec-aac6127291cf" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -338,7 +338,7 @@ Pet
 </code></pre>
 <p>This is because the instance <code>pet_one</code> looks at its namespace first and finds <code>name</code>, so it uses that.</p>
 <p>You can check by printing out the instance and the class namespaces.</p>
-<div class="repl" data-id="9944419c-b5a5-46b0-9948-151ef8480ea3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3d6a1d70-104c-47f1-ae11-1da249992995" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(vars(pet_one))
@@ -347,7 +347,7 @@ Pet
 <pre><code>{'name': 'Fidget'}
 </code></pre>
 <p>and,</p>
-<div class="repl" data-id="ce3ae9a6-09bb-46c6-94ba-7500c46f3477" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5ce2deba-cf0c-4c65-adc7-88ee5cb134bc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(vars(Pet))
@@ -359,7 +359,7 @@ Pet
 <p>Create a class called <code>Circle</code>.</p>
 <p>Your class should have one instance attribute named <code>radius</code>.</p>
 <p>It should also have a class attribute called <code>pi</code> set to a value of <code>3.14159</code>.</p>
-<div class="repl" data-id="44aa4f82-6d95-4646-8b92-ea468f896a19" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8c7477f1-1c28-403f-acfe-05635bb510a2" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(Circle.pi) # prints 3.14159
@@ -367,7 +367,7 @@ Pet
 <p>Also, create two methods called <code>area()</code> and <code>circumference()</code>.</p>
 <h2 id="area-method"><a class="header" href="#area-method"><code>area()</code> Method</a></h2>
 <p>You can calculate the area using <code>pi * radius**2</code>. Remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
-<div class="repl" data-id="3a56be45-a3e7-4411-8c3e-bd2571e3def8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3fa0d74d-6110-43b5-9b03-2deb7260d3d3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
@@ -380,7 +380,7 @@ print(circle_two.area())
 </code></pre>
 <h2 id="circumference-method"><a class="header" href="#circumference-method"><code>circumference()</code> Method</a></h2>
 <p>You can calculate the area using <code>2 * pi * radius</code>. Again, remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
-<div class="repl" data-id="78fec6a8-ddcf-431f-859e-11ab76cdb28c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="59bc567c-1bcc-4b94-baa2-fe369115d705" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
@@ -392,7 +392,7 @@ print(circle_two.circumference())
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can get started by copying and pasting the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="3aa2275b-6f4d-4bbb-8076-71900ad72034" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f8f65dae-e1b0-4928-acd4-c1a11c7e2d57" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Circle:

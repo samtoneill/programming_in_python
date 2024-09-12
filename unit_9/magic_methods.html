@@ -203,7 +203,7 @@
 </code></pre>
 <p>You can see that <code>int</code> has an <code>__add__()</code> method, this is the method that is actually invoked (called) when you use the <code>+</code> operator. e.g. <code>5 + 3</code>.</p>
 <p>We can even do this manually (try it in the console):</p>
-<div class="repl" data-id="90147412-89c8-4944-b2b8-4727eccf6e83" data-readonly="false" data-lang="python">
+<div class="repl" data-id="14ab0a67-6e2b-44fe-bd29-3189adb3f0d7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 5
@@ -214,7 +214,7 @@ x.__add__(3) # will return a new int object 8
 <h2 id="1-__init__-method"><a class="header" href="#1-__init__-method">1. __init__() Method</a></h2>
 <p>We have already seen this method. This is the method that gets invoked when an instance of a class is created.</p>
 <p>For example,</p>
-<div class="repl" data-id="a4b4aa25-3534-4b25-bb04-1caeb607a964" data-readonly="false" data-lang="python">
+<div class="repl" data-id="04cefedd-89af-4e95-a207-424132d6b7e7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -228,7 +228,7 @@ if __name__ == "__main__":
 <p>Here <code>Person("Sarah")</code> creates an instance of the class by passing <code>__init__()</code> the value <code>Sarah</code>, this is then bound to <code>name</code> and in turn, this is then set as the instance attribute <code>self.name</code>.</p>
 <h2 id="2-__str__-method"><a class="header" href="#2-__str__-method">2. __str__() Method</a></h2>
 <p>The <code>__str__()</code> method is the method called when we try and print an object. It returns a <code>str</code> (string).</p>
-<div class="repl" data-id="61112ada-a7fd-41f7-b68d-2612a383121e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6c057024-e1d9-4646-a13f-2674b98f69fe" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -242,13 +242,13 @@ if __name__ == "__main__":
 </code></pre>
 <p>The default printing of an object is just its name and the memory location of the object.</p>
 <p>Python knows to call the <code>__str()__</code> method, but we can do it manually:</p>
-<div class="repl" data-id="63cda18a-98d2-4ef2-8473-11a7a8c35b5d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="01554104-0f37-4479-8d7c-d20f204fb175" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(person_one.__str__()) # prints something like &lt;__main__.Person object at 0x7fdf15fe3640&gt;
 </code></pre>
 <p>We can choose to overwrite this to print something more sensible.</p>
-<div class="repl" data-id="fe28890b-eb42-466c-8ad8-07deff395cbd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7eb1a6fd-5358-409f-865b-f66c853d972c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -273,7 +273,7 @@ Name: Sarah
 <h2 id="3-__eq__-method"><a class="header" href="#3-__eq__-method">3. __eq__() Method</a></h2>
 <p>The <code>__eq__()</code> method is the method called when we use the <code>==</code> operator.</p>
 <p>We can make use of this for our <code>Person</code> class. While this is a bit odd, it demonstrates how to use it. We will say an instance of a <code>Person</code> is equal to another instance if the <code>name</code> and <code>age</code> are the same in both instances.</p>
-<div class="repl" data-id="373fd508-f2cd-417d-8a89-d50a008c6727" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c1859a93-f941-445d-9308-15985e90f411" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -303,7 +303,7 @@ if __name__ == "__main__":
 <p>Again we can make use of this for our <code>Person</code> class. Again this is a bit odd, but it demonstrates how to use it. We will say that we add an instance of a <code>Person</code>with another instance by adding the names and the ages and creating a new person.</p>
 <p>Clearly this is nonsense, but it shows how we can add two instances of the same <code>class</code> and get a new instance of a the same <code>class</code>.</p>
 <p>If we think about adding two ints, <code>1+2</code> will create a new int with value 3. This is essentially what we are doing here.</p>
-<div class="repl" data-id="94f91228-2bbe-403d-86c0-92d25e13ba41" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1588e4b4-e776-4435-8109-ed525129579b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -339,14 +339,14 @@ if __name__ == "__main__":
 <hr />
 <h2 id="__init__-method"><a class="header" href="#__init__-method"><code>__init__()</code> Method</a></h2>
 <p>You should be able to create a new point as follows.</p>
-<div class="repl" data-id="908061ea-34a4-4d43-8b4a-906283258878" data-readonly="false" data-lang="python">
+<div class="repl" data-id="778f56cb-fa79-4749-9322-626eb53ea115" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
 </code></pre>
 <h2 id="__str__-method"><a class="header" href="#__str__-method"><code>__str__()</code> Method</a></h2>
 <p>You should be able to print out a point as follows.</p>
-<div class="repl" data-id="4652ded7-1a57-4e16-b911-09f5b81cd579" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5d306046-890b-4c79-9de4-af4952fc3e1f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
@@ -360,7 +360,7 @@ y: 2
 </code></pre>
 <h2 id="__add__-method"><a class="header" href="#__add__-method"><code>__add__()</code> Method</a></h2>
 <p>You should be able to add two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
-<div class="repl" data-id="e26c1c5e-75bc-4bf3-9cb8-643456f2d6bc" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dfb47d3a-8554-4c78-bf4b-8e45043ebc54" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
@@ -376,7 +376,7 @@ y: 5
 </code></pre>
 <h2 id="__sub__-method"><a class="header" href="#__sub__-method"><code>__sub__()</code> Method</a></h2>
 <p>You should be able to subtract two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
-<div class="repl" data-id="1fba23c0-cedf-4182-9103-dd2b2ff12755" data-readonly="false" data-lang="python">
+<div class="repl" data-id="959944fb-8cdd-4384-ad3f-883b228f2e1e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
@@ -392,7 +392,7 @@ y: -1
 </code></pre>
 <h2 id="__mul__-method"><a class="header" href="#__mul__-method"><code>__mul__()</code> Method</a></h2>
 <p>You should be able to multiply two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
-<div class="repl" data-id="38a9068d-e04e-4739-b06d-a80fa55a6010" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6cf62eea-90a0-4d86-88cb-c87bebfbea74" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
@@ -408,7 +408,7 @@ y: 6
 </code></pre>
 <h2 id="__eq__-method"><a class="header" href="#__eq__-method"><code>__eq__()</code> Method</a></h2>
 <p>You should be able to test if two points are equal as follows. NOTE: This should return a new <code>bool</code> object.</p>
-<div class="repl" data-id="a5fc72ad-ee8b-4a87-bd79-eab16dceddfe" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9c994d2c-7d71-4a46-8ff0-75ff9b717c48" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
@@ -419,7 +419,7 @@ print(point_one == point_three) # prints True because x and y are the same
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="2f762e8e-aa0c-491b-a341-6ff357931021" data-readonly="false" data-lang="python">
+<div class="repl" data-id="efdf9df6-5d74-43fd-93a8-bd696d10fa48" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Point:

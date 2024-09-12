@@ -198,7 +198,7 @@
 <p>Let's imagine we were creating a simple university record system that keeps track of both students and staff.</p>
 <p>Consider the following <code>class</code> that represents a student.</p>
 <h2 id="1-student-and-staff-no-inheritance"><a class="header" href="#1-student-and-staff-no-inheritance">1. Student and Staff (No Inheritance)</a></h2>
-<div class="repl" data-id="b62c8a2f-8e5c-46a8-967f-6732472ce9d7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="acf371ec-b7ae-4431-99ad-7b4bbd9652f8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Student:
@@ -243,7 +243,7 @@ if __name__ == "__main__":
 </code></pre>
 <div style="page-break-after: always;"></div>
 <p>We could add another <code>class</code> that represents a staff member. Add this class to <strong>main.py</strong> and update the <code>main()</code> method.</p>
-<div class="repl" data-id="e6f0c28c-0036-4dee-adce-0b9ac77464af" data-readonly="false" data-lang="python">
+<div class="repl" data-id="163ef87f-f50c-480b-915a-16768634cd5a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Staff:
@@ -272,7 +272,7 @@ if __name__ == "__main__":
   def is_pensionable(self):
     return self.age &gt;= 65
 </code></pre>
-<div class="repl" data-id="b0614228-d9c2-4ab5-84b4-a4fd7494672c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cbdfe9f6-c471-48d1-b7c2-de9f9f25fa11" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def main():
@@ -308,7 +308,7 @@ if __name__ == "__main__":
 <p>The last example is exactly what is happening with the above. Both students and staff are people and they all have a name and age. In this case, they also share an email, and university ID and they have an identical method called <code>send_email()</code>. What they don't share is the national insurance number <code>NI_no</code> and the methods <code>is_minor()</code> and <code>is_pensionable()</code>.</p>
 <h2 id="2-person-class"><a class="header" href="#2-person-class">2. Person Class</a></h2>
 <p>We will create what is called a base (parent) class that will have all the shared characteristics (attributes) and behaviour (methods). We can then use this to define derived (child) classes that inherit all of these.</p>
-<div class="repl" data-id="57db7678-49c1-4084-9531-098a42667317" data-readonly="false" data-lang="python">
+<div class="repl" data-id="be4945cb-703a-4f1c-aa54-30fda2194711" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -334,7 +334,7 @@ if __name__ == "__main__":
 </code></pre>
 <div style="page-break-after: always;"></div>
 <p>Now we have a person class, the only difference is that it does not have either of the methods <code>is_minor()</code> or <code>is_pensionable()</code> and does not have <code>NI_no</code>.</p>
-<div class="repl" data-id="5dea40f6-7a96-4bae-a2cc-bd435b0a49b6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cd76df8c-a56e-4b31-9688-d793080169ec" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">person_one = Person("Bradley", "Davis", 25, 87654321)
@@ -345,7 +345,7 @@ if __name__ == "__main__":
 <h2 id="3-updating-student-and-staff-with-inheritance"><a class="header" href="#3-updating-student-and-staff-with-inheritance">3. Updating Student and Staff (with Inheritance)</a></h2>
 <p>Now that we have our <code>Parent</code> class, we can now use this to further define newly derived (child) classes.</p>
 <p>Here are the updated <code>Student</code> and <code>Staff</code> classes that inherit from <code>Person</code>.</p>
-<div class="repl" data-id="ea02844a-8112-4c6c-89b0-791d29c8a7bf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="52d868f3-c4f0-425b-917a-dbd39075d6b1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Student(Person):
@@ -374,7 +374,7 @@ class Staff(Person):
 <p>Also, notice the use of <code>super()</code>. This is a special method that gives the derived (child) class access to the base (parent) class methods. Here we call the base (parent) constructor <code>__int__()</code> from within the derived (child) classes constructor <code>__init__()</code>.</p>
 <div style="page-break-after: always;"></div>
 <p>Here is the whole code.</p>
-<div class="repl" data-id="827aef8a-3627-444d-9959-69727f5ba4b0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="20257198-b7a7-42e9-86d0-48c3b7b419bb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -452,7 +452,7 @@ if __name__ == "__main__":
 </div>
 <h2 id="4-object-class"><a class="header" href="#4-object-class">4. <code>object</code> Class</a></h2>
 <p>It also turns out that all classes inherit from Python's base class <code>object</code>. To see this we can write this explicitly. Instead of <code>class Person:</code> we can write <code>class Person(object)</code>. <code>object</code> has a bunch of things that all classes inherit and can be overridden like <code>__init__()</code>.</p>
-<div class="repl" data-id="a9b098d0-c4aa-45a9-98ec-99a85f68a438" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e55075d7-d18d-4398-b4c3-5c4f0fa316c9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person(object):
@@ -492,7 +492,7 @@ if __name__ == "__main__":
 </div>
 <h3 id="52-implementaion"><a class="header" href="#52-implementaion">5.2 Implementaion</a></h3>
 <p>Here is our new code that implements this class hierarchy. Copy and paste this into <strong>main.py</strong> to see it working.</p>
-<div class="repl" data-id="2abc8377-a04c-4ec4-923a-d4052f41a855" data-readonly="false" data-lang="python">
+<div class="repl" data-id="246a4732-4e9c-4542-8cc9-40f4875368f7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -569,7 +569,7 @@ if __name__ == "__main__":
 <p>Notice that when we call <code>super().__init__()</code> in the <code>Dog</code> and <code>Duck</code> constructor (<code>__init__()</code>) we hardcode the <code>no_legs</code> to <code>4</code> and <code>2</code>, respectively.</p>
 <p>Why bother asking the person creating the instance of <code>Dog</code> or <code>Duck</code> the number of legs when you know the answer?</p>
 <p>Here is the code.</p>
-<div class="repl" data-id="273a2c2f-9fd1-4ac0-b7b0-7e56fa3dca9e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d46e3d73-b2c3-49f7-bf71-a2efacd265cc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Animal:
@@ -643,7 +643,7 @@ Quack
 </tbody></table>
 </div>
 <h3 id="equilateral-triangle-example"><a class="header" href="#equilateral-triangle-example">Equilateral Triangle Example</a></h3>
-<div class="repl" data-id="aba53562-1336-4333-ab1b-df953180cfd5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="965d894a-7489-4844-84bb-a0b3dee6d5bd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">tri = EquilateralTriangle(1)
@@ -657,7 +657,7 @@ Area: 0.43
 Perimeter: 3
 </code></pre>
 <h3 id="square-example"><a class="header" href="#square-example">Square Example</a></h3>
-<div class="repl" data-id="5d4a5a59-dcbb-4a88-81b1-1c95d3ea6cf0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="436cd780-1fa6-47b9-aa64-122148644e85" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">square = Square(1)
@@ -671,7 +671,7 @@ Area: 1.0
 Perimeter: 4
 </code></pre>
 <h3 id="pentagon-example"><a class="header" href="#pentagon-example">Pentagon Example</a></h3>
-<div class="repl" data-id="a4553636-ed5e-458f-904c-a3cf5a10373a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="83df9701-a035-4667-a386-0e053931e6a6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">pent = Pentagon(1)
@@ -687,7 +687,7 @@ Perimeter: 5
 <p>You can generate more examples using <a href="https://www.calculatorsoup.com/calculators/geometry-plane/polygon.php">Calculator Soup - Regular Polygon Calculator</a>.</p>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can get started by copying and pasting the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="48f0fcc3-483a-4d26-aac2-6dd5249bf78f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="42df241d-e698-433d-a44f-4f06186a8652" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import math

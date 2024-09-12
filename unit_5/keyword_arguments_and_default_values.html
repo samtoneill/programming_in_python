@@ -197,7 +197,7 @@
 <h1 id="keyword-arguments-and-default-values"><a class="header" href="#keyword-arguments-and-default-values">Keyword Arguments and Default Values</a></h1>
 <h2 id="1-parameters-and-arguments"><a class="header" href="#1-parameters-and-arguments">1. Parameters and Arguments</a></h2>
 <p>To date, our functions have just had parameters such as:</p>
-<div class="repl" data-id="45319150-5384-470b-be53-575371ade6d2" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c2a9297f-289f-4eb0-b6ea-d4d9c3232564" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_name_age(name, age):
@@ -210,7 +210,7 @@
 <p>Python provides another way of defining the parameters of a function called <strong>keyword arguments</strong>.</p>
 <p>You can think of these as optional arguments, you will though need to give them a default value.</p>
 <p>Let's look at an example from Guttag, J.V. (2021).</p>
-<div class="repl" data-id="127456ab-a468-49cc-9e25-1ffadf75a2dd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1243b557-a431-4845-a1b2-616dfa59ed5d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_name(first_name, last_name, reverse = False):
@@ -221,20 +221,20 @@
 </code></pre>
 <p><code>print_name()</code> is now a function whereby the third parameter is a <strong>keyword argument</strong> with a default value of <code>False</code>.</p>
 <p>This means we can leave out the <strong>keyword argument</strong>. We can just call using the two positional parameters <code>first_name</code> and <code>last_name</code>. Inside the function <code>reverse</code> will take on the default value of <code>False</code>.</p>
-<div class="repl" data-id="62de0896-f21a-4d83-a535-c5ebeadc5e06" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d4c83de6-4513-42e8-a71a-001a0d7ebd69" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print_name("Jimi", "Hendrix")  # prints out Jimi, Hendrix
 </code></pre>
 <p>We can also choose to call the function and overwrite the value of the <strong>keyword argument</strong>, for example we can tell the function to set <code>reverse</code> to <code>False</code>.</p>
-<div class="repl" data-id="1962d842-31e8-41c9-9341-9552d5247c49" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dbcd1598-40c0-4a48-8b4c-62e547ae06ba" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print_name("Jimi", "Hendrix", reverse = True)  # prints out Hendrix, Jimi
 </code></pre>
 <p>which prints out <code>Hendrix, Jimi</code> because reverse is <code>True</code>.</p>
 <p>There is also nothing stopping you setting <code>reverse</code> to <code>False</code>, this is perfectly legal, but not necessary.</p>
-<div class="repl" data-id="b36e0c0c-353e-44e7-a5b5-50859bb55605" data-readonly="false" data-lang="python">
+<div class="repl" data-id="64779709-6e76-45b2-8a1d-7053179d8a5d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print_name("Jimi", "Hendrix", reverse = False)  # prints out Jimi, Hendrix
@@ -242,7 +242,7 @@
 <h3 id="21-order-matters"><a class="header" href="#21-order-matters">2.1 Order matters.</a></h3>
 <p>You can't put <strong>keyword arguments</strong> before positional parameters.</p>
 <p>The following is illegal in Python:</p>
-<div class="repl" data-id="3d46cb39-77f5-4edd-bf16-9dfe1e170444" data-readonly="false" data-lang="python">
+<div class="repl" data-id="22e75066-1a02-41c7-8cfe-85e93332878e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_name(reverse = False, first_name, last_name):
@@ -255,7 +255,7 @@
 <p>Let's say you want a <code>price()</code> function that calculates discounted price.</p>
 <p>This has an obvious default, that is, no discount.</p>
 <p>Here is a function that reflects this. Note that discount is a percentage between <code>0</code> and <code>100</code>.</p>
-<div class="repl" data-id="dde0f7f3-2188-4747-9880-1e8af22106c1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="47406003-baf5-4465-a607-ba238b520d3c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def calculate_price(price, discount=0):
@@ -267,7 +267,7 @@ if __name__ == "__main__":
     print(calculate_price(30, discount=50)) # will just return 15. 50% discount on the price
 </code></pre>
 <p>We could extend this to add an optional tax argument.</p>
-<div class="repl" data-id="8ecb2d57-6c39-4fca-ac76-90ba6858fb81" data-readonly="false" data-lang="python">
+<div class="repl" data-id="37a1cf43-ca39-45eb-b0c8-f8d0080f31fc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def calculate_price(price, discount=0, tax=20):
@@ -283,7 +283,7 @@ if __name__ == "__main__":
 </code></pre>
 <h2 id="3-a-few-more-keyword-arguments"><a class="header" href="#3-a-few-more-keyword-arguments">3. A Few More Keyword Arguments</a></h2>
 <p>Just to complete the picture. Here is a function with two <strong>keyword arguments</strong>. You can have any number of <strong>keyword arguments</strong>.</p>
-<div class="repl" data-id="9d3839b6-1a63-4eeb-951b-035667743478" data-readonly="false" data-lang="python">
+<div class="repl" data-id="346aa03f-a9ed-4972-a912-822822e3d559" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_person(first_name, last_name, reverse=True, age=None):
@@ -296,12 +296,12 @@ if __name__ == "__main__":
         print(f"Aged {age}.")
 </code></pre>
 <p>We can call this function a number of different ways.</p>
-<div class="repl" data-id="9b13d860-df21-446e-9f9c-c29fa3b20531" data-readonly="false" data-lang="python">
+<div class="repl" data-id="467b9a8a-d872-4939-bdc4-1d28cad0c6a6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Jimi", "Hendrix") # Prints Jimi, Hendrix
 </code></pre>
-<div class="repl" data-id="b42db357-b192-4ed3-99a4-86e549b3d6b3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4f00b149-17e3-40a9-9d8f-23649ea58d9c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Jimi", "Hendrix", age = 27) 
@@ -309,7 +309,7 @@ if __name__ == "__main__":
 # Jimi, Hendrix
 # Aged 27.
 </code></pre>
-<div class="repl" data-id="d3517ae7-82d9-41ca-b801-eb9ddaecbf76" data-readonly="false" data-lang="python">
+<div class="repl" data-id="964b78c0-4645-4575-982a-736204fdea47" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Jimi", "Hendrix", age = 27, reverse = True) 
@@ -321,7 +321,7 @@ if __name__ == "__main__":
 <p>This is deliberate, once you have given the positional arguments, you can give the <strong>keyword arguments</strong> in any order.</p>
 <h2 id="4-mutable-keyword-arguments-do-not-use"><a class="header" href="#4-mutable-keyword-arguments-do-not-use">4. Mutable Keyword Arguments (DO NOT USE)</a></h2>
 <p>Consider the following code:</p>
-<div class="repl" data-id="ad5cad08-f1d0-4687-9360-65eaf9ab5adf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="616c33cd-7779-42b2-8b87-dc6dfaaf150b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def test_keyword_mutability(list_one=[]):
@@ -342,7 +342,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>This wasn't the intention, this is because the keyword argument <code>list_one=[]</code> is mutable and Python stores it the when the function is defined, not when it is called.</p>
 <p>We can correct this by doing the following:</p>
-<div class="repl" data-id="80a1e1c3-fb29-48e0-85dd-8e4d26d9ba49" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dd478e4b-1e0e-4144-a856-2b5895ca12fc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def test_keyword_mutability(list_one=None):
@@ -384,7 +384,7 @@ if __name__ == "__main__":
 7
 </code></pre>
 <p>Copy the following into <code>main.py</code> to get started.</p>
-<div class="repl" data-id="33456899-a885-4dca-818d-032e3c4c38b1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2d96348d-5375-4f47-bc01-3a3ef66ee99c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_list():

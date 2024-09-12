@@ -197,7 +197,7 @@
 <h1 id="constructors-and-attributes"><a class="header" href="#constructors-and-attributes">Constructors and Attributes</a></h1>
 <h2 id="1-constructors"><a class="header" href="#1-constructors">1. Constructors</a></h2>
 <p>Constructors are a special method that you can define that is called when you first create an instance of a class. In Python it is given the name <code>__init__()</code> (for initialise the object), again we put the word <code>self</code> as the first parameter.</p>
-<div class="repl" data-id="8d6a3f74-ebf0-4366-9e95-89034c9225aa" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5ef5b8a1-5035-4592-96b8-cedbfd4fd195" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -231,7 +231,7 @@ Hi, I am an instance of pet
 <p>It is key to note the use of <code>self</code>. In both <code>__init__()</code> and <code>talk()</code> it is the first parameter. You don't have to call it <code>self</code>, but it is convention.</p>
 <p><code>self</code> gives us access to the data for the given instance. That is <code>self.name</code> contains different data for the instance <code>pet_one</code> and the instance <code>pet_two</code>.</p>
 <p>The <code>class</code> now looks as follows:</p>
-<div class="repl" data-id="79c095b9-841a-42c5-8f43-ae1b7e032886" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cd88b740-5682-41b4-83c7-ef15d4aee40a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -261,7 +261,7 @@ Hi, my name is Fidget
 Hi, my name is Rex
 </code></pre>
 <p>We can extend this so that our pets have an age.</p>
-<div class="repl" data-id="4793bfaf-97a9-4077-b4a5-f31367d8d57f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b024ef95-9596-4c77-9248-58380cdd403f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -287,7 +287,7 @@ Hi, my name is Rex and I am 5 years old.
 <h3 id="22-keyword-attributes"><a class="header" href="#22-keyword-attributes">2.2 Keyword Attributes</a></h3>
 <p>We can also add attributes that have a default value by using a keyword argument in our constructor <code>__init__()</code>.</p>
 <p>Here we add an attribute for the number of legs a <code>Pet</code> has. We will assume a <code>Pet</code> has <code>4</code> legs unless overridden.</p>
-<div class="repl" data-id="d180db74-9ace-4c28-a95f-c728566ead3b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d74bc3e3-8fbf-4190-88c2-b6003d3dd6f5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -316,7 +316,7 @@ I have 2 legs.
 </code></pre>
 <h3 id="23-accessing-attributes"><a class="header" href="#23-accessing-attributes">2.3 Accessing Attributes</a></h3>
 <p>We can also access the name and age via the class instance (object).</p>
-<div class="repl" data-id="11f97fcd-cb10-42c0-94c2-d5181b5db93e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a4beea5d-030d-47a5-8b51-41482f75e94b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(pet_one.name) # prints Fidget
@@ -325,7 +325,7 @@ print(pet_one.age)  # prints 12
 <h3 id="24-editing-attributes"><a class="header" href="#24-editing-attributes">2.4 Editing Attributes</a></h3>
 <p>All attributes are public in Python and can be changed. We will talk about how to make something private later (in Python it is more obfuscated and not really private).</p>
 <p>Here we amend the <code>age</code> attribute of <code>pet_one</code>.</p>
-<div class="repl" data-id="13d16ddb-1f85-4536-86dd-d0ef5c54a570" data-readonly="false" data-lang="python">
+<div class="repl" data-id="36ef1b60-befb-4047-a800-58fa68b01b01" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -365,7 +365,7 @@ Hi, my name is Fidget and I am 13 years old.
 <p>When called, <code>description()</code> should return the description.</p>
 <p>Here is an example of how <code>Book</code> should work.</p>
 <h3 id="example-1"><a class="header" href="#example-1">Example 1</a></h3>
-<div class="repl" data-id="43d53008-76a6-49fd-846d-9063001748bc" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ae7cc852-a9f3-42cd-81cf-2c91f337dda1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99)
@@ -377,7 +377,7 @@ Author: George Orwell
 Price: £6.99
 </code></pre>
 <h3 id="example-2"><a class="header" href="#example-2">Example 2</a></h3>
-<div class="repl" data-id="b9c5f556-e889-4694-824a-f9fb35bd2879" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d24a29a2-3934-4245-9856-f9f6dc1e487f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328)
@@ -390,7 +390,7 @@ Price: £6.99
 No. of Pages: 328
 </code></pre>
 <h3 id="example-3"><a class="header" href="#example-3">Example 3</a></h3>
-<div class="repl" data-id="8dd2a820-45f8-4893-9e11-b2de6b803945" data-readonly="false" data-lang="python">
+<div class="repl" data-id="67afa0ec-63a3-4ed9-bed3-7ff337f697df" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, year=1949)
@@ -403,7 +403,7 @@ Price: £6.99
 Year Published: 1949
 </code></pre>
 <h3 id="example-4"><a class="header" href="#example-4">Example 4</a></h3>
-<div class="repl" data-id="6518f717-08c3-4d45-a21e-74f6a659538e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="10f6dbf2-5b23-4193-93ec-0d678f70db45" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328, year=1949)

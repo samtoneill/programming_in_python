@@ -204,7 +204,7 @@
 <p>Notice that when we call <code>super().__init__()</code> in the <code>Dog</code> and <code>Duck</code> constructor (<code>__init__()</code>) we hardcode the <code>no_legs</code> to <code>4</code> and <code>2</code>, respectively.</p>
 <p>Why bother asking the person creating the instance of <code>Dog</code> or <code>Duck</code> the number of legs when you know the answer?</p>
 <p>Here is the code.</p>
-<div class="repl" data-id="1de213ee-d3d4-4a8f-978f-57a715503728" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c9787696-31f9-4dbc-9eb3-6a08edd14c3b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Animal:
@@ -260,7 +260,7 @@ Quack
 <p>Currently, this does not override the <code>talk()</code> method in either <code>Duck</code> or <code>Dog</code>, let's rewrite this so the <code>talk()</code> method now prints out <code>"Woof"</code> and <code>"Quack"</code>, respectively. We will remove the <code>bark()</code> and <code>quack()</code> methods.</p>
 <p>We will also create a list of animals that contain both <code>Dog</code> instances and <code>Duck</code> instances, iterate over this list and call the <code>talk()</code> method. This is polymorphism!</p>
 <p>Why? It is because we know that <code>Dog</code> and <code>Duck</code> inherit from <code>Animal</code>, so we know they have a <code>talk()</code> method. However, we have overridden the method in both derived (child) classes which gives us different behaviour using the same method name, i.e. <code>talk()</code>.</p>
-<div class="repl" data-id="d9c996de-34a0-45df-a753-18f0196f811f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="668a2c15-b32e-44db-986e-ca48fa521c34" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Animal:
@@ -305,7 +305,7 @@ if __name__ == "__main__":
     animal.talk()
 </code></pre>
 <p>The last two lines,</p>
-<div class="repl" data-id="aa5dd089-c0c3-4309-9039-acf37ea69693" data-readonly="false" data-lang="python">
+<div class="repl" data-id="50b94c1c-7aa6-4cc6-9a54-d97b7a84d90b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">for animal in animal_list:
@@ -318,7 +318,7 @@ Quack
 </code></pre>
 <h2 id="2-student-and-staff-example"><a class="header" href="#2-student-and-staff-example">2. Student and Staff Example</a></h2>
 <p>Based on our previous lesson we had the following code to represent a <code>Staff</code> and a <code>Student</code> class which inherit from a <code>Person</code> class.</p>
-<div class="repl" data-id="2c08c1b3-ec38-4101-a848-61caf78abb69" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fb924605-9277-493b-9275-bb0516a12571" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -390,7 +390,7 @@ if __name__ == "__main__":
 <p>Also when we print the instances, e.g. <code>print(student_one)</code> and <code>print(staff_one)</code>, this is invoking the <code>__str__()</code> method defined in <code>Person</code>.</p>
 <h3 id="21-using-polymorphism"><a class="header" href="#21-using-polymorphism">2.1 Using Polymorphism</a></h3>
 <p>However, because <code>__str__()</code> is defined in <code>Person</code>, when invoked for <code>Staff</code>, it won't print out the national insurance number. We can choose to override this method.</p>
-<div class="repl" data-id="2eb12cf3-3c5b-43ef-88ed-8e571446e23d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="10cac8f9-0a01-4332-b02b-9fd24820de67" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Staff(Person):
@@ -418,7 +418,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>Now when we do <code>print(staff_one)</code> it will include the national insurance number. Nice.</p>
 <p>Except, we are repeating the code. We can again use <code>super()</code> to simplify this. This time <code>super()</code> will be used to call the instance method <code>__str__()</code>.</p>
-<div class="repl" data-id="b84b4866-b523-42a3-8ec4-7f689232dbc7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a03f4e1e-f712-4ef5-8779-08f4bc728829" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Staff(Person):
@@ -442,7 +442,7 @@ if __name__ == "__main__":
     return self.age &gt;= 65
 </code></pre>
 <p>We can override any method defined in the base (parent) class. Let's also override the <code>send_email()</code> method for the <code>Staff</code> class.</p>
-<div class="repl" data-id="66972938-434f-486a-a362-92b1451f7709" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c34c3cad-1612-4458-b291-ac37a57e669e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Staff(Person):
@@ -471,7 +471,7 @@ if __name__ == "__main__":
     print(f"Staff ID: {self.id}")
 </code></pre>
 <p>Our final code looks like this.</p>
-<div class="repl" data-id="6422ca5b-a7fe-48d7-9adb-9597b7dea710" data-readonly="false" data-lang="python">
+<div class="repl" data-id="de4eb28e-0095-447f-9cfe-b8a82d06b099" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:
@@ -554,7 +554,7 @@ if __name__ == "__main__":
     main()
 </code></pre>
 <p>The following lines in the above code demonstrate polymorphism.</p>
-<div class="repl" data-id="1e694a09-bfb8-4904-a088-af650cc96894" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bd91bc64-ccd6-4088-a19e-7237c5cd8df6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># polymorphism, we do not know where the __str__() method is implemented, we just know it is.
@@ -571,7 +571,7 @@ if __name__ == "__main__":
 <p>We can demonstrate this with our earlier animal example.</p>
 <p>Here we make <code>Animal</code> an abstract class by inheriting the <code>ABC</code> class (Abstract Base Class).</p>
 <p>We can then mark methods as abstract using the decorator <code>@abstractmethod</code>, this forces any derived class such as <code>Dog</code> to override this method.</p>
-<div class="repl" data-id="9eeb01ed-17ed-4eca-96e4-1b2a14f70358" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4bfc2b22-be24-4049-829d-77166c7b3901" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">from abc import ABC, abstractmethod
@@ -639,7 +639,7 @@ TypeError: Can't instantiate abstract class Duck with abstract method talk
 </div>
 <p>HINT: Remember you will need to use <code>self</code> to access the instance attributes.</p>
 <p>If done correctly you should be able to run this code.</p>
-<div class="repl" data-id="894438e7-cc96-4c23-bb9a-30c4315232e6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b79c5812-6dd3-487e-80f1-02bd947e9b74" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">right_tri = RightTriangle(1,1, "Red")

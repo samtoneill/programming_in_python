@@ -226,7 +226,7 @@
 <p><a href="https://docs.python.org/3/tutorial/classes.html">Python Docs - Classes</a></p>
 <p>Here is an example that represents a student that uses a single leading underscore to indicate that <code>_first_name</code>, <code>_surname</code> and <code>_id</code> are private and should not be accessed or edited outside the class. We leave <code>age</code> and <code>email</code> as public as we want to access these from outside the class.</p>
 <p>We also include a public method (no leading underscore) that returns the full name of the student.</p>
-<div class="repl" data-id="1c6a4f9d-4d0b-478f-ab3c-0c8c4622b4e1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="da13676e-261c-434c-80cb-1701211a0c3b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Student:
@@ -262,7 +262,7 @@ if __name__ == "__main__":
 <p>We can create a getter and setter method that manages a non-public (private) attribute <code>_price</code>.</p>
 <p>We can access <code>_price</code> via the method <code>get_price()</code> and we can set the <code>_price</code> via the method <code>set_price()</code>.</p>
 <p><code>set_price()</code> takes in a single parameter <code>value</code> (remember <code>self</code> is just the instance reference) and checks the <code>value</code> to see if it is less than <code>1</code>, if it is it raises a <code>ValueError</code>.</p>
-<div class="repl" data-id="2f942c41-a7cc-4dca-a1ce-679fd28d65df" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7a720da5-4b52-4cc3-931c-8769df20c3d1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class FoodItem:
@@ -308,7 +308,7 @@ ValueError: Cannot set a negative price
 </code></pre>
 <p>This demonstrates the nature of encapsulation, we control the private variables through the public getters and setters. This means that if we change things in the future. People interacting with our class can still just call <code>get_price()</code> and <code>set_price()</code>.</p>
 <p>For example, we decide to lower our limit on the price to <code>0</code>. We update our <code>set_price()</code> method as follows:</p>
-<div class="repl" data-id="ba532c8b-4f59-4b7a-a911-4a32b989f7eb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6d014cdc-8566-49c1-82d0-d0b36be570ae" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># setter
@@ -332,7 +332,7 @@ Getting value...
 <h2 id="4-properties"><a class="header" href="#4-properties">4. Properties</a></h2>
 <p>Python allows us to do something much neater using properties.</p>
 <p>Here we can create a <code>property</code> with our getter and setter methods that act like an attribute.</p>
-<div class="repl" data-id="af1df338-7504-48a1-8099-14f467070e37" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9f06b7e4-c973-4983-9f28-9de6ababb1de" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class FoodItem:
@@ -375,7 +375,7 @@ if __name__ == "__main__":
 <p>We call our getter and setter the same as the attribute. For example, our private attribute is <code>_price</code>, so our getter and setter are both called <code>price</code>. We also put <code>@property</code> above the getter and <code>@price.setter</code> above the setter.</p>
 <p>Make sure you look at the code in <code>if __name__ == "__main__"</code> as we can now access our getters and setters using <code>.price</code> as if they are attributes! e.g. <code>food_one.price = 10.99</code>. As far as the person using the class is concerned, they just use them as attributes with no idea of the internal working.</p>
 <p>The beauty of this is that you can internally change your properties (getter/setter methods) and not affect the code that uses them. They still access them with the attribute name, e.g. <code>.price</code>.</p>
-<div class="repl" data-id="6270f2e1-5793-4c5f-a86b-97a13f715178" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8808a582-d1d8-478a-b432-ccd8f02d2510" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class FoodItem:
@@ -408,7 +408,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>What is really cool is that you can use the <code>+=</code> and <code>-=</code> operators.</p>
 <p>Try this out:</p>
-<div class="repl" data-id="766d7399-6d4f-4fcc-90ac-9f6e97fe1e4f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="141ff754-0d3a-4a1c-bbe4-8e6059cea09d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">if __name__ == "__main__":
@@ -437,7 +437,7 @@ Traceback (most recent call last):
 ValueError: Cannot set a negative price
 </code></pre>
 <p>We can also create properties that don't directly manage a single attribute. For example,</p>
-<div class="repl" data-id="9f56a596-6bdd-4ff5-8a31-b901259c805d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="265c6260-1b6e-4162-8cca-d35fa5508b24" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Student:
@@ -480,7 +480,7 @@ if __name__ == "__main__":
 <p>Your constructor should take in the initial position of <code>x</code> and of <code>y</code> and upper limits for <code>x</code> and <code>y</code> and then use properties to manage <code>x</code> and <code>y</code> so that they cannot be set above these limits. Note you will need a property (getter/setter) for both <code>x</code> and <code>y</code>.</p>
 <p>If an attempt to assign a value above the limit is made then it should raise a <code>ValueError</code>.</p>
 <p>Use the following examples as a reference. Note the message of the ValueError in both.</p>
-<div class="repl" data-id="2902d0b6-cd85-40f7-9489-26e7cb578b7a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="40aaf278-49ab-467c-af82-545854b39d49" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">p = Position(0,0,10,10) # x=0, y=0, upper limits of 10 and 10
@@ -491,7 +491,7 @@ p.y += 3
 print(f"x={p.x} and y={p.y}") # prints x=2 and y=3
 p.x = 11 # raises ValueError: x cannot be bigger than 10
 </code></pre>
-<div class="repl" data-id="82836eea-b008-4531-a28e-890b97abd72b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e416c57b-85f9-4ae0-83b5-533da518097c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">p = Position(0,0,10,15) # x=0, y=0, 
@@ -504,7 +504,7 @@ p.y += 13 # raises ValueError: y cannot be bigger than 15
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="22b99fa6-6112-4484-b01c-a1f9d9ad2b0c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ca15e97a-7664-4d50-9e44-89b2e6f0888b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Position:

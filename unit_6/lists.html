@@ -198,14 +198,14 @@
 <p>Lists are by far the most used data structure in Python, so we will spend a bit more time on them.</p>
 <p>The <code>list</code> type in Python is used to store multiple items (objects) in  a single variable.</p>
 <p>We have already seen them in use, but here is a quick example:</p>
-<div class="repl" data-id="0f3534d0-a50a-463d-b58c-bdb785ab23fb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8daa33cf-2e89-40dd-86c7-3b6b193cb1e7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
 </code></pre>
 <p>This is a list of strings which has 5 items. If you need convincing that this is a list type, then you can use <code>type(car_list)</code> to check the type.</p>
 <p>Lists are hetrogeneous, which is a fancy way of saying we can store different data types. They can also store duplicates e.g.</p>
-<div class="repl" data-id="5ea5b090-536b-457c-a766-59ce19eee8cd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8fff9099-d513-493b-9d70-04fc070d7aa1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", 1, False, "Ford", "Ford", False, 3.14]
@@ -214,7 +214,7 @@
 <h2 id="1-list-items"><a class="header" href="#1-list-items">1. List Items</a></h2>
 <p>Each object in the list is called an item (element). We will use the previous example to demonstrate simple operations on lists.</p>
 <p>If you want to follow along then type this into the Python interactive shell.</p>
-<div class="repl" data-id="18e7524b-9df8-45e5-9379-e49291edf176" data-readonly="false" data-lang="python">
+<div class="repl" data-id="46177576-b8cc-4a53-bcd2-736bcbffca6e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -222,20 +222,20 @@
 <h3 id="11-access-list-items"><a class="header" href="#11-access-list-items">1.1 Access List Items</a></h3>
 <p>You can access a list item by it's index. Python indexing starts at <code>0</code>, so to get the first item of a list you would use.</p>
 <p>For example we can print the first item using,</p>
-<div class="repl" data-id="c97bf491-5328-4928-a9ab-ff6b0b79509a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="de167c98-0661-4cbf-b283-69b350633754" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list[0]) # prints out Volvo
 </code></pre>
 <p>or the third item by using:</p>
-<div class="repl" data-id="b54ddf34-b781-49eb-b3a9-f515d1272582" data-readonly="false" data-lang="python">
+<div class="repl" data-id="50141f2d-b493-48b5-b6f7-8bab278bfaeb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list[2] # prints out Honda
 </code></pre>
 <p>Notice how the <code>car_list</code> has <code>5</code> items. So it's indexing goes from <code>0-4</code>.</p>
 <p>If you try typing,</p>
-<div class="repl" data-id="2f4b1185-aef4-44bb-82e1-1be22283c2af" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fae372f8-e12b-4b6e-a0b7-4733f9511ad9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list[5] # IndexError
@@ -243,33 +243,33 @@
 <p>you will get an <code>IndexError</code> because your list index if not in the valid range <code>0-4</code>.</p>
 <h4 id="111-slicing"><a class="header" href="#111-slicing">1.1.1 Slicing</a></h4>
 <p>You can also access slices (portions) of a list. For example we can access items 1,2,3 using:</p>
-<div class="repl" data-id="fb79dce9-894c-44cc-acde-f6fc38528e04" data-readonly="false" data-lang="python">
+<div class="repl" data-id="51f231a8-b717-4c4d-86bb-ce082003a1d8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list[1:4]) # prints ["Volvo", "Audi", "Honda"]
 </code></pre>
 <h4 id="112-negative-indices"><a class="header" href="#112-negative-indices">1.1.2 Negative Indices</a></h4>
 <p>You can also access from the back of the list. To get the last item use <code>-1</code>.</p>
-<div class="repl" data-id="e3d93bad-c201-4991-bad2-9181e1565949" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2adf63f5-4935-4e97-b6c5-c1e4d3f38c6d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list[-1]) # prints ["Mercedes"]
 </code></pre>
 <p>You can also get slices such as the last three items.</p>
-<div class="repl" data-id="2a5ba388-f4e7-4436-9f26-0d12c34054d4" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8d081c8c-dedb-48fd-9c70-78a638c758cd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list[-4,-1]) # prints ["Honda", "Ford", "Mercedes"]
 </code></pre>
 <h3 id="12-changing-list-items"><a class="header" href="#12-changing-list-items">1.2 Changing List Items</a></h3>
 <p>You change a list item using indexing as follows:</p>
-<div class="repl" data-id="7d6d14bb-5a38-4a0e-b429-cb8bfc1ff7fb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="87a21551-ba8d-47a7-9493-12dfc473b1cb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list[2] = "Ferrari"
 </code></pre>
 <p>If we print out the list,</p>
-<div class="repl" data-id="13054e31-63f6-4c12-87b6-2c479d3725d6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9c8020f5-2103-47d8-b653-a3f727182537" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list) # prints ["Volvo", "Audi", "Ferrari", "Ford", "Mercedes"]
@@ -280,14 +280,14 @@
 <p>Methods are very much like functions, they take in arguments and return something. Hey, they even look like them!</p>
 <p>The key difference is a method is attached to an object and you call the method using dot notation.</p>
 <p>To add to the end of the list use <code>append()</code> method. Note that it is called using a <code>.</code>:</p>
-<div class="repl" data-id="b3fad32c-5f30-44a2-a7b1-3b0e664b5f93" data-readonly="false" data-lang="python">
+<div class="repl" data-id="69c22766-d07a-4785-a4f0-aaf9d53313fb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list.append("Skoda") # ["Volvo", "Audi", "Ferrari", "Ford", "Mercedes", "Skoda"]
 </code></pre>
 <p>Here the <code>str</code> <code>"Skoda"</code> is added to the end of the list.</p>
 <p>To insert an item somewhere use the <code>insert()</code> method, you supply the index as the first parameter and the item as the second.</p>
-<div class="repl" data-id="1961df4c-c3d7-43bb-854c-41fbdd91ed9f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="91eda7e1-a95f-4d8a-969b-1f2e2a791d97" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list.insert(2, "Porsche") # insert "Porsche" at index 2, i.e. 3rd item 
@@ -295,14 +295,14 @@
 </code></pre>
 <h3 id="14-extending-and-joining-lists"><a class="header" href="#14-extending-and-joining-lists">1.4 Extending and Joining Lists</a></h3>
 <p>To extend the list by multiple items you can use either the <code>extend()</code> method or the <code>+</code> operator.</p>
-<div class="repl" data-id="388f9cd3-095e-4b39-b634-09c3503da4bf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6823f215-1326-4829-8bc1-6bad94b5fce1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = ["a", "b" , "c"]
 list_two = [1, 2, 3]
 list_one.extend(list_two) # list_one now contains ["a", "b", "c", 1, 2, 3]
 </code></pre>
-<div class="repl" data-id="5b53e509-f0d7-4ec3-b9a0-1d7ea4388c7f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a6496642-8044-45f0-ad25-7d825868a012" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = ["a", "b" , "c"]
@@ -311,7 +311,7 @@ list_three = list_one + list_two # list_three contains ["a", "b", "c", 1, 2, 3]
 </code></pre>
 <p>Note the difference, the <code>extend()</code> method extends the list it is operating on (e.g. <code>list_one</code>). The <code>+</code> operator creates a new list by joining the lists, we stored this in <code>list_three</code>.</p>
 <p>We can use the <code>+</code> operator to join many lists.</p>
-<div class="repl" data-id="f7c0a5ef-4218-4f46-b3b8-a42d0671adcf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3331490e-169e-4a23-ade3-9a3ba09cef3a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = ["a", "b" , "c"]
@@ -321,7 +321,7 @@ list_four = list_one + list_two + list_three # list4 contains ["a", "b", "c", 1,
 </code></pre>
 <h3 id="15-remove-list-items"><a class="header" href="#15-remove-list-items">1.5 Remove List Items</a></h3>
 <p>Again working on the car example:</p>
-<div class="repl" data-id="4d84d962-32c3-4f23-9068-8a52648de176" data-readonly="false" data-lang="python">
+<div class="repl" data-id="261aff2b-12ec-400b-a57e-1b77c969e269" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -329,19 +329,19 @@ list_four = list_one + list_two + list_three # list4 contains ["a", "b", "c", 1,
 <p>You can remove a list item using either <code>remove()</code> or <code>pop()</code> methods, or the <code>del</code> keyword.</p>
 <hr />
 <p><code>remove()</code> lets you remove an item by specifying the value of the item, .e.g.</p>
-<div class="repl" data-id="f351eac6-ba42-4da8-a42b-5e2957888335" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4bfb9ec7-babe-49dd-bf9a-f14ffb1569ae" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list.remove("Audi") # removes the second item of the list
 </code></pre>
 <p>If you try to remove an object that isn't in the list you will get a <code>ValueError</code>. For example</p>
-<div class="repl" data-id="89874775-57bb-4e06-86a4-ca32b99ec507" data-readonly="false" data-lang="python">
+<div class="repl" data-id="969aaaf8-4c62-4f93-8fcc-1dfe2774724a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list.remove("Ferrari") # ValueError: list.remove(x): x not in list
 </code></pre>
 <p>Note that this returns <code>None</code>. This is demonstrated by this code snippet.</p>
-<div class="repl" data-id="36bd32c3-12af-4837-8c27-8059a59c3dc7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="80bffd23-0ad9-4756-998a-c936fd230ca7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -352,13 +352,13 @@ print(item_removed) # prints None
 <p>Here we stored the <code>return</code> value  of <code>remove()</code> in <code>item_removed</code> which was <code>None</code>.</p>
 <hr />
 <p><code>pop()</code> lets you remove an item by index, e.g.</p>
-<div class="repl" data-id="9c45bd11-10cc-4783-adcf-67351c211d89" data-readonly="false" data-lang="python">
+<div class="repl" data-id="42cbe5c1-be97-479b-b25e-f673c48264d8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list.pop(1) # removes the second item of the list
 </code></pre>
 <p>Note that this returns the item that is removed from the list. This is demonstrated by this code snippet.</p>
-<div class="repl" data-id="1e1f3576-ef7a-48dc-b2d4-d980cc1f5e75" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0ad055ed-8365-4e58-a408-ded2f32431f9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -368,13 +368,13 @@ print(item_removed) # prints Audi
 </code></pre>
 <hr />
 <p>The <code>del</code> keyword also lets you remove by index, e.g.</p>
-<div class="repl" data-id="682c7951-5fac-40e8-828c-707845f41488" data-readonly="false" data-lang="python">
+<div class="repl" data-id="69666eab-612c-43d3-88ef-b8a55426db9a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">del car_list[1] # removes the second item of the list
 </code></pre>
 <p>We can also remove slices.</p>
-<div class="repl" data-id="99d0730a-4b36-49ef-b936-a3975dd07649" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cdbfde4e-ee2d-402c-9072-676f08ba5dd0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -384,7 +384,7 @@ print(car_list) # prints ["Volvo", "Ford", "Mercedes"]
 <h3 id="16-note-on-in-place-methods"><a class="header" href="#16-note-on-in-place-methods">1.6 Note on In-place Methods</a></h3>
 <p>All the methods we have seen operating on a list are known as an in-place method as they update the list directly. We will discuss this more in the next lesson.</p>
 <p>Also be careful with understanding what a method returns. If you tried the following,</p>
-<div class="repl" data-id="96d86cb2-e575-4f5d-9a19-19bd6005e03b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="99a8ae80-8867-4526-9a5f-07a0fce5603b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_list.append("Renault")) # prints None
@@ -407,7 +407,7 @@ print(car_list) # prints ["Volvo", "Ford", "Mercedes"]
 </tbody></table>
 </div>
 <p>For example we can sort the list as follows:</p>
-<div class="repl" data-id="573b4f4b-8add-4909-8bb5-1fc24e6b9cbc" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bee8ee75-2529-4f7e-88d4-1e6b32835cd6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -418,7 +418,7 @@ print(car_list) # prints ['Audi', 'Ford', 'Honda', 'Mercedes', 'Volvo']
 </code></pre>
 <h2 id="3-looping-through-a-list"><a class="header" href="#3-looping-through-a-list">3. Looping Through a List</a></h2>
 <p>You can loop through a list using a <code>for</code> loop.</p>
-<div class="repl" data-id="3d612fed-ddcd-422b-9bb9-5c6e51a2b9f6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f2531722-8148-42d9-8eb7-ea3ba9d25baa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -434,7 +434,7 @@ for car in car_list:
 # Mercedes
 </code></pre>
 <p>We can also loop through a list using a <code>while</code> loop.</p>
-<div class="repl" data-id="bb754f16-480a-42ae-ba95-eedfdd576016" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8e55bbff-8f22-4fd1-b554-585449682799" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Volvo", "Audi", "Honda", "Ford", "Mercedes"]
@@ -454,7 +454,7 @@ while i &lt; len(car_list):
 <h3 id="31-list-of-lists"><a class="header" href="#31-list-of-lists">3.1. List of lists</a></h3>
 <p>We can also have lists of lists. These are very common and you will need to now how to iterate (loop) over them</p>
 <p>Here is an example that just iterates over the list and prints out each of the sublists.</p>
-<div class="repl" data-id="3c13cce5-0cf0-4a32-b99f-fa0112918591" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b8e0b9a1-233b-4a1e-8bd5-800a7f55803b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [[4,2,6], [3,8,3], [5,4,7]]
@@ -467,7 +467,7 @@ for sub_list in list_one:
 # [5,4,7]
 </code></pre>
 <p>As each of the sublists is a list, we can iterate over each of these.</p>
-<div class="repl" data-id="2e2393c1-a4d1-40f5-9ac6-12a95ecbc2ec" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2ce66a05-6ea3-418d-9458-5f583ed23656" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [[4, 2, 6], [3, 8, 3], [5, 4, 7]]
@@ -486,7 +486,7 @@ for sub_list in list_one:
 # 7
 </code></pre>
 <p>We can even write a simple program that gives us back a list of the total of each sublist. Here we create an empty list called <code>sum_list</code> and then we compute the total of each sublist and store it in the <code>sum_list</code>.</p>
-<div class="repl" data-id="64050aaa-4e5e-4fab-8b7f-c109ec41c3d0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c54daa92-b2d9-43e7-a33d-bcfdebafaa3c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [[4, 2, 6], [3, 8, 3], [5, 4, 7]]
@@ -505,7 +505,7 @@ print(sum_list)  # prints [12,14,16]
 <h3 id="32-zipping-two-lists"><a class="header" href="#32-zipping-two-lists">3.2. Zipping Two Lists</a></h3>
 <p>Zipping lists together is a very useful thing to do when we want to combine lists together and loop over them.</p>
 <p>The zip operation is demonstrated by the following code snippet. Note both must be the same length.</p>
-<div class="repl" data-id="c46cc295-2b5d-4f6f-93e4-5f484b8c9f4d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ad3b1caf-4b8a-473a-817e-7e8e768876a1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [1,2,3]
@@ -524,19 +524,19 @@ for x,y in zip(list_one, list_two):
 <p>Create two functions.</p>
 <p>Your first function should be called <code>longest_word</code> which takes in a list of a list of strings and returns the longest word in any of the lists. In the case of equal length words, return the first word you encounter.</p>
 <p>For example:</p>
-<div class="repl" data-id="94ea3914-95ed-4292-b2f1-4c2675c15e63" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a9f996a3-891d-4f57-b480-476cc280a8be" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">longest_word([["Hello", "World"], ["You", "say", "you", "want", "a", "revolution"], ["It's", "fine", "to", "celebrate", "success", "but", "it", "is", "more", "important", "to", "heed", "the", "lessons", "of", "failure"]]) # return revolution
 </code></pre>
 <p>The second should be called <code>num_characters</code> which takes in a list of a list of strings and returns the total number of characters in all of the strings in the list lists.</p>
-<div class="repl" data-id="52e033ab-46a0-4ccd-b0f1-0c31acac52bd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cb9c0e58-463f-45e5-b242-1eef390cd18d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">num_characters([["Hello", "World"], ["You", "say", "you", "want", "a", "revolution"], ["It's", "fine", "to", "celebrate", "success", "but", "it", "is", "more", "important", "to", "heed", "the", "lessons", "of", "failure"]]) # return 105
 </code></pre>
 <p>Copy the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="2da7baa2-6ef4-4443-85a4-af7635029b13" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1a1ca224-9475-433d-8224-eb3ad08a6074" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def longest_word(string_list):

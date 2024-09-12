@@ -203,7 +203,7 @@
 <p>Copying a list is a bit stickier than you might imagine!</p>
 <p>Lists are stored using some things called references.</p>
 <p>The variable (name) stores the list location in memory.</p>
-<div class="repl" data-id="5cb3658c-3b03-42ed-9f05-1d4a186937c6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9b006e3a-4155-4fa3-8e3a-e6c2f8cd7242" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list1 = [1,2,3]
@@ -215,14 +215,14 @@ print(f"List 1 = {list1}") # prints [1,2,3,4]
 print(f"List 2 = {list2}") # prints [1,2,3,4]
 </code></pre>
 <p>The above copies the reference to the list object. We can check this by using the <code>id()</code> function.</p>
-<div class="repl" data-id="e64d72cc-6187-4c78-abe8-692789ed0611" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1e8483a5-1251-49d0-bc3c-087d4f839aaa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">id(list1) # something like 140416978254080
 id(list2) # will be the same id as above 140416978254080
 </code></pre>
 <p>To copy a list we use the <code>copy()</code> method.</p>
-<div class="repl" data-id="486c8df6-3c12-4831-9a75-9a34a9ae6219" data-readonly="false" data-lang="python">
+<div class="repl" data-id="051918bd-40a0-42c2-87ff-f10a7fb18193" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list1 = [1,2,3]
@@ -235,7 +235,7 @@ print(f"List 2 = {list2}") # prints [1,2,3,4]
 </code></pre>
 <p>Now you will see that <code>list1</code> is not updated when you append to <code>list2</code>.</p>
 <p>Again we can check this with:</p>
-<div class="repl" data-id="6023f45e-5898-417d-8353-ae38fbdc70f8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d7474001-1e27-4db6-a053-7fb9b6efb099" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">id(list1) # something like 140416978254080
@@ -245,7 +245,7 @@ id(list2) # will be a different id e.g. 140404308187456
 <p>There is a caveat. When we have a list of lists, the <code>copy()</code> method will create copies of the lists, but not new copies of the items in the list.</p>
 <p>Again, I strongly suggest that you copy this into <a href="https://pythontutor.com/">Python Tutor</a> and visually understand what is happening.</p>
 <p>For example,</p>
-<div class="repl" data-id="7c8ec6c9-2244-4152-82c2-0ea09998815d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ade6e523-4462-4211-b4d3-1b34742298a3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">demo_list = [[1],2,3]
@@ -268,7 +268,7 @@ print(id(copy_list[2]))
 </code></pre>
 <p>Because the item at index 0 is actually a list and is mutable (see the next section). Changing the items in this list will be reflected in both the orginal list and the copy of the list.</p>
 <p>For example,</p>
-<div class="repl" data-id="6b23d804-f265-4451-99c1-b09c202167d1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d190cdf0-06c9-435e-9a2e-4b45adce5f56" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">demo_list = [[1],2,3]
@@ -281,7 +281,7 @@ print(copy_list) # prints [["Sam"],2,3]
 </code></pre>
 <p>Yikes, this updated both lists! Be careful.</p>
 <p>To fix this you can use the <code>deepcopy()</code> function. You will need to import the copy module.</p>
-<div class="repl" data-id="a748d127-cb51-4448-be48-4d75bea0f202" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fa625804-0f50-49f2-adee-28acb18e8480" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import copy
@@ -301,7 +301,7 @@ print(copy_list) # prints [[1],2,3]
 <h3 id="21-immutable-types"><a class="header" href="#21-immutable-types">2.1. Immutable Types</a></h3>
 <p>An immutable type is something that once created cannot be changed. Immutable types you have seen in Python are <code>str</code>, <code>float</code>, <code>int</code> and <code>bool</code>.</p>
 <p>Consider the following example which uses <code>int</code>. Here we also use the <code>is</code> keyword to see if <code>x</code> and <code>y</code> are the same object in memory.</p>
-<div class="repl" data-id="16abc46e-2770-4ee3-976c-ec559684d12d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="903ac354-2fa4-4267-9105-d3ee6dbfd6ae" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 1
@@ -319,7 +319,7 @@ print(x is y) # prints False. They are now different objects in memory
 <h3 id="22-mutable-types"><a class="header" href="#22-mutable-types">2.2. Mutable Types</a></h3>
 <p>Lists are mutable. If we do something similar to the above we get a very different result.</p>
 <p>Consider the following example which uses <code>list</code>. Here we also use the <code>is</code> keyword to see if <code>list_one</code> and <code>list_two</code> are the same object in memory.</p>
-<div class="repl" data-id="449c77e1-ccdb-4061-a042-f562afd8dbe5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f9da0e60-7a0c-453c-b111-769ddfb8425b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [1,2,3]
@@ -334,7 +334,7 @@ print(list_one is list_two) # prints True. They are the same object in memory
 <p>When we call the append method, we add <code>4</code> to the end of the list <code>[1,2,3]</code>. Both <code>list_one</code> and <code>list_two</code> still point to the same list which is now <code>[1,2,3,4]</code>. Hence <code>print(list_one is list_two)</code> prints <code>True</code>.</p>
 <p>We can stop this from happening by using a copy.</p>
 <p>Here we assign <code>list_two</code> to a copy of the object <code>[1,2,3]</code> in memory. This now means that <code>list_one</code> points to one object <code>[1,2,3]</code> and <code>list_two</code> points to a separate object <code>[1,2,3]</code>.</p>
-<div class="repl" data-id="63c0d398-59fe-42b7-9639-f581df837ad9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d4769c85-afef-4a18-8a7b-e91a90fc5b36" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list_one = [1,2,3]
@@ -355,7 +355,7 @@ print(list_one is list_two) # prints False. They are now different objects in me
 <p>In the example below <code>x</code> will be attached to whatever is passed into the function <code>add_one()</code>. If you pass in an immutable object, as soon as you try to update the object it will create a new object to reflect the changes.</p>
 <p>Remember immutable objects can't be changed.</p>
 <p>The following example illustrates this. We pass in a number that is attached to <code>num</code> and then add <code>1</code>. Because we are trying to change an immutable object, we have to create a new object. However, we don't return anything and reassign, so the original variable <code>num_one</code> is not changed.</p>
-<div class="repl" data-id="97f3c2d4-b979-48ca-a98c-b0f702fc9d4c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="35f03c1c-8534-4fa6-b47f-e7fef35148a5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_one(num):
@@ -367,7 +367,7 @@ add_one(num_one)
 print(num_one) # prints 1
 </code></pre>
 <p>We can reflect the changes by returning the result and reassigning it to <code>num_one</code>.</p>
-<div class="repl" data-id="f7d9f58e-aac2-4b67-a5b6-c2a3b15225b3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5e2dd5a2-7a11-41b6-b011-32491aa934e8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_one(num):
@@ -383,7 +383,7 @@ print(num_one) # prints 2
 <p>Try running the code snippets in <a href="https://pythontutor.com/">Python Tutor</a> to get a better understanding of the following.</p>
 <p>When you pass a mutable object to a function and change it you are updating the original object. That is, doing something to the object passed to the function doesn't create a new copy, it operates on the same object!</p>
 <p>Here is a simple example that adds <code>4</code> to the end of a list.</p>
-<div class="repl" data-id="8bc56e85-da05-48a9-a3a8-ba0438bd7ca9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d0b389bb-c2af-48c3-8124-9742287ead49" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def func_one(items):
@@ -398,7 +398,7 @@ print(list_one) # prints [1,2,3,4] - this has been updated by the function call
 <p>The object attached to variable <code>list_one</code> is first passed to <code>func_one()</code> and the variable <code>items</code> is attached to the object.</p>
 <p>The function then adds <code>4</code> to the end of the list using the <code>append()</code> method. What happens here is both <code>list_one</code> and <code>items</code> point to the mutable list. When it is updated, both are updated as they point to the same object.</p>
 <p>Below are some more examples that illustrate passing a list to a function.</p>
-<div class="repl" data-id="6522f6df-a047-40c2-8900-01490a3bd221" data-readonly="false" data-lang="python">
+<div class="repl" data-id="be4c5ce2-771d-4c06-b96e-7b5c5df10b92" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def func_one(items):
@@ -443,7 +443,7 @@ print(list_two)  # prints [1,2,3,4] - the new object created by the function cal
 <p>The function should remove the second item, add "Banana" to the list and then sort the list.</p>
 <p>The function should return the modified list without affecting the original list.</p>
 <p>An example of how the function should work is given below.</p>
-<div class="repl" data-id="9b991a06-5ad3-4690-b30f-841d2a732d86" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4fcb14d1-4af1-4a89-afb6-e70598294c02" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">fruit_list = ["Pear", "Orange", "Peach", "Apple"]
@@ -453,7 +453,7 @@ print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
 print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
 </code></pre>
 <p>Copy the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="f9e658e9-4ca3-4e4f-9480-da4e1e45aca6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cc2a4d01-2f85-4917-b433-73ee6b262b7e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def change_list(my_list):
