@@ -1,0 +1,530 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>decomposition_and_abstraction - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="../unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment.md</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.2.</strong> Numbers.md</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings.md</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.4.</strong> Casting.md</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program.md</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li><li class="chapter-item "><a href="../unit_3.html"><strong aria-hidden="true">3.</strong> Unit 3 - Branching and Decisions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_3/if_..._else_statement.html"><strong aria-hidden="true">3.1.</strong> If ... Else Statement</a></li><li class="chapter-item "><a href="../unit_3/mp_the_really_rubbish_password_program.html"><strong aria-hidden="true">3.2.</strong> MP The Really Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_3/elif_statement_.html"><strong aria-hidden="true">3.3.</strong> Elif Statement </a></li><li class="chapter-item "><a href="../unit_3/nested_if_statements.html"><strong aria-hidden="true">3.4.</strong> Nested if Statements</a></li><li class="chapter-item "><a href="../unit_3/the_mood_face_program.html"><strong aria-hidden="true">3.5.</strong> The Mood Face Program</a></li><li class="chapter-item "><a href="../unit_3/booleans.html"><strong aria-hidden="true">3.6.</strong> Booleans</a></li></ol></li><li class="chapter-item "><a href="../unit_4.html"><strong aria-hidden="true">4.</strong> Unit 4 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_4/while_loops.html"><strong aria-hidden="true">4.1.</strong> While Loops</a></li><li class="chapter-item "><a href="../unit_4/the_number_guessing_game.html"><strong aria-hidden="true">4.2.</strong> The Number Guessing Game</a></li><li class="chapter-item "><a href="../unit_4/the_less_rubbish_password_program.html"><strong aria-hidden="true">4.3.</strong> The Less Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_4/ranges_and_lists.html"><strong aria-hidden="true">4.4.</strong> Ranges and Lists</a></li><li class="chapter-item "><a href="../unit_4/for_loops.html"><strong aria-hidden="true">4.5.</strong> For Loops</a></li><li class="chapter-item "><a href="../unit_4/break_and_continue.html"><strong aria-hidden="true">4.6.</strong> Break and Continue</a></li><li class="chapter-item "><a href="../unit_4/the_sum_numbers_program.html"><strong aria-hidden="true">4.7.</strong> The Sum Numbers Program</a></li><li class="chapter-item "><a href="../unit_4/the_check_valid_input_program.html"><strong aria-hidden="true">4.8.</strong> The Check Valid Input Program</a></li></ol></li><li class="chapter-item "><a href="../unit_5.html"><strong aria-hidden="true">5.</strong> Unit 5 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_5/passing_unit_tests.html"><strong aria-hidden="true">5.1.</strong> Passing Unit Tests</a></li><li class="chapter-item "><a href="../unit_5/functions.html"><strong aria-hidden="true">5.2.</strong> Functions</a></li><li class="chapter-item "><a href="../unit_5/more_about_functions.html"><strong aria-hidden="true">5.3.</strong> More About Functions</a></li><li class="chapter-item "><a href="../unit_5/the_maximum_of_a_list_program.html"><strong aria-hidden="true">5.4.</strong> The Maximum of a List Program</a></li><li class="chapter-item "><a href="../unit_5/scope.html"><strong aria-hidden="true">5.5.</strong> Scope</a></li><li class="chapter-item "><a href="../unit_5/keyword_arguments_and_default_values.html"><strong aria-hidden="true">5.6.</strong> Keyword Arguments and Default Values</a></li><li class="chapter-item "><a href="../unit_5/specification_and_docstrings.html"><strong aria-hidden="true">5.7.</strong> Specification and Docstrings</a></li><li class="chapter-item "><a href="../unit_5/the_receive_and_return_program.html"><strong aria-hidden="true">5.8.</strong> The Receive and Return Program</a></li><li class="chapter-item "><a href="../unit_5/passing_by_assignment.html"><strong aria-hidden="true">5.9.</strong> Passing by Assignment</a></li></ol></li><li class="chapter-item "><a href="../unit_6.html"><strong aria-hidden="true">6.</strong> Unit 6 - The Frequency Count Program</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_6/lists.html"><strong aria-hidden="true">6.1.</strong> Lists</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_program.html"><strong aria-hidden="true">6.2.</strong> The High Scores Program</a></li><li class="chapter-item "><a href="../unit_6/more_on_lists.html"><strong aria-hidden="true">6.3.</strong> More on Lists</a></li><li class="chapter-item "><a href="../unit_6/tuples.html"><strong aria-hidden="true">6.4.</strong> Tuples</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_2.0_program.html"><strong aria-hidden="true">6.5.</strong> The High Scores 2 Program</a></li><li class="chapter-item "><a href="../unit_6/sets.html"><strong aria-hidden="true">6.6.</strong> Sets</a></li><li class="chapter-item "><a href="../unit_6/dictionaries.html"><strong aria-hidden="true">6.7.</strong> Dictionaries</a></li><li class="chapter-item "><a href="../unit_6/the_geek_translator_program.html"><strong aria-hidden="true">6.8.</strong> The Geek Translator Program</a></li><li class="chapter-item "><a href="../unit_6/the_frequency_count_program.html"><strong aria-hidden="true">6.9.</strong> The Frequency Count Program</a></li><li class="chapter-item "><a href="../unit_6/list_and_dictionary_comprehension.html"><strong aria-hidden="true">6.10.</strong> List and Dictionary Comprehension</a></li></ol></li><li class="chapter-item "><a href="../unit_7.html"><strong aria-hidden="true">7.</strong> Unit 7 - Decomposition, Abstraction, Recursion and Lambda (Advanced)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_7/decomposition_and_abstraction.html" class="active"><strong aria-hidden="true">7.1.</strong> Decomposition and Abstraction</a></li><li class="chapter-item "><a href="../unit_7/the_frequency_count_program_2.0.html"><strong aria-hidden="true">7.2.</strong> The Frequency Count Program 2</a></li><li class="chapter-item "><a href="../unit_7/args_and_kwargs.html"><strong aria-hidden="true">7.3.</strong> args and kwargs</a></li><li class="chapter-item "><a href="../unit_7/closures_and_decorators.html"><strong aria-hidden="true">7.4.</strong> Closures and Decorators</a></li><li class="chapter-item "><a href="../unit_7/recursion_101.html"><strong aria-hidden="true">7.5.</strong> Recursion 101</a></li><li class="chapter-item "><a href="../unit_7/memoization_advanced.html"><strong aria-hidden="true">7.6.</strong> Memoization (Advanced)</a></li><li class="chapter-item "><a href="../unit_7/lambda_functions,_map_and_filter.html"><strong aria-hidden="true">7.7.</strong> Lambda Functions, Map and Filter</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_7.html"><strong aria-hidden="true">8.</strong> Unit 8 - Modules and Files</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_7/args_and_kwargs.html"><strong aria-hidden="true">8.1.</strong> args_and_kwargs</a></li><li class="chapter-item "><a href="../unit_7/closures_and_decorators.html"><strong aria-hidden="true">8.2.</strong> closures_and_decorators</a></li><li class="chapter-item expanded "><a href="../unit_7/decomposition_and_abstraction.html" class="active"><strong aria-hidden="true">8.3.</strong> decomposition_and_abstraction</a></li><li class="chapter-item "><a href="../unit_7/lambda_functions,_map_and_filter.html"><strong aria-hidden="true">8.4.</strong> lambda_functions,_map_and_filter</a></li><li class="chapter-item "><a href="../unit_7/memoization_advanced.html"><strong aria-hidden="true">8.5.</strong> memoization_advanced</a></li><li class="chapter-item "><a href="../unit_7/recursion_101.html"><strong aria-hidden="true">8.6.</strong> recursion_101</a></li><li class="chapter-item "><a href="../unit_7/the_frequency_count_program_2.0.html"><strong aria-hidden="true">8.7.</strong> the_frequency_count_program_2</a></li></ol></li><li class="chapter-item "><a href="../unit_9.html"><strong aria-hidden="true">9.</strong> Unit 9 - Object Oriented Programming 1 (OOP)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_9/classes,_methods_and_objects.html"><strong aria-hidden="true">9.1.</strong> Classes, Methods and Objects</a></li><li class="chapter-item "><a href="../unit_9/constructors_and_attributes.html"><strong aria-hidden="true">9.2.</strong> Constructors and Attributes</a></li><li class="chapter-item "><a href="../unit_9/magic_methods.html"><strong aria-hidden="true">9.3.</strong> Magic Methods</a></li><li class="chapter-item "><a href="../unit_9/class_attributes_vs_instance_attributes.html"><strong aria-hidden="true">9.4.</strong> Class Attributes vs Instance Attributes</a></li><li class="chapter-item "><a href="../unit_9/instance_methods_vs_static_methods.html"><strong aria-hidden="true">9.5.</strong> Instance Methods vs Static Methods</a></li><li class="chapter-item "><a href="../unit_9/the_critter_program.html"><strong aria-hidden="true">9.6.</strong> The Critter Program</a></li><li class="chapter-item "><a href="../unit_9/encapsulation.html"><strong aria-hidden="true">9.7.</strong> Encapsulation</a></li><li class="chapter-item "><a href="../unit_9/the_critter_caretaker_program.html"><strong aria-hidden="true">9.8.</strong> The Critter Caretaker Program</a></li><li class="chapter-item "><a href="../unit_9/the_critter_zoo_program.html"><strong aria-hidden="true">9.9.</strong> The Critter Zoo Program</a></li></ol></li><li class="chapter-item "><a href="../unit_10.html"><strong aria-hidden="true">10.</strong> Unit 10 - Object Oriented Programming 2 (OOP)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_10/sending_and_receiving_messages.html"><strong aria-hidden="true">10.1.</strong> Sending and Receiving Messages</a></li><li class="chapter-item "><a href="../unit_10/composition_and_aggregation.html"><strong aria-hidden="true">10.2.</strong> Composition and Aggregation</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_1.0.html"><strong aria-hidden="true">10.3.</strong> The Playing Cards Program 1</a></li><li class="chapter-item "><a href="../unit_10/inheritance.html"><strong aria-hidden="true">10.4.</strong> Inheritance</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_2.0.html"><strong aria-hidden="true">10.5.</strong> The Playing Cards Program 2</a></li><li class="chapter-item "><a href="../unit_10/method_overriding_and_polymorphism.html"><strong aria-hidden="true">10.6.</strong> Method Overriding and Polymorphism</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_3.0.html"><strong aria-hidden="true">10.7.</strong> The Playing Cards Program 3</a></li><li class="chapter-item "><a href="../unit_10/modules_and_classes.html"><strong aria-hidden="true">10.8.</strong> Modules and Classes</a></li><li class="chapter-item "><a href="../unit_10/the_blackjack_game.html"><strong aria-hidden="true">10.9.</strong> The Blackjack Game</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <!-- Custom REPL Style -->
+<style>
+  .repl {
+    margin-block: 2rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .repl iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .repl iframe.hide {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+<h1 id="decomposition-and-abstraction"><a class="header" href="#decomposition-and-abstraction">Decomposition and Abstraction</a></h1>
+<p>As well as this lesson, I also highly recommend you read the following - <a href="https://cs.stanford.edu/people/nick/py/python-style-decomposition.html">https://cs.stanford.edu/people/nick/py/python-style-decomposition.html</a></p>
+<hr />
+<p>The following definitions are given in [1] (see References).</p>
+<p><strong>Decompostion</strong> creates struture. It allows us to break a problem into parts that are reasonably self-contained and that may be reused in different settings.</p>
+<p>An analogy for this is a car. There are a number of different parts to a car that can be maintained separately. If the car breaks, we probably only have to fix one small part. The car is decomposed into many smaller parts.</p>
+<p><strong>Abstraction</strong> hides detail. It allows us to use a piece of code as if it were a black-box - that is, something whose interior details we cannot see, don't need to see and shouldn't even want to see.</p>
+<p>An analogy for this is also a car, this time though we don't care how the car works. We just need to know how to drive it, e.g. use a steering wheel, clutch, accelerator and brake.</p>
+<h2 id="1-decomposition-with-functions"><a class="header" href="#1-decomposition-with-functions">1. Decomposition with Functions</a></h2>
+<p>We will see other ways to decompose a program with modules and classes, but for now we will consider functions.</p>
+<p>Take the following program.</p>
+<div class="repl" data-id="d009b50e-0af7-41cd-8747-4961c1e94090" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python"># program to format a list of strings
+name_list = ["sam", "JOE", "Emily", "richard"]
+new_name_list = []
+# first change the name to lower case, then change the first character to upper
+for name in name_list:
+    lower_name = name.lower()
+    formatted_name = f"{lower_name[0].upper()}{lower_name[1:]}"
+    new_name_list.append(formatted_name)
+# print names
+for name, new_name in zip(name_list, new_name_list):
+    print(f"The formatted name for {name} is {new_name}.")
+# prints...
+# The formatted name for sam is Sam.
+# The formatted name for JOE is Joe.
+# The formatted name for Emily is Emily.
+# The formatted name for richard is Richard.
+</code></pre>
+<p>This is actually a series of jobs that get done.</p>
+<ol>
+<li>convert the list of strings to a list of lower case strings</li>
+<li>convert the list of lower case strings to a list with the inital capitalised</li>
+<li>print the formatted strings</li>
+</ol>
+<p>We can write this as a decomposed program using functions.</p>
+<div class="repl" data-id="c410b38e-e2d0-439d-86ad-0283dbfe2eff" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def string_list_to_lower(items):
+    lower_items = []
+    for s in items:
+        lower_items.append(s.lower())
+    return lower_items
+
+def string_list_capitalise_initial(items):
+    lower_items = []
+    for s in items:
+        lower_items.append(f"{s[0].upper()}{s[1:]}")
+    return lower_items
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# convert the list of strings to a list of lower case strings
+lower_name_list = string_list_to_lower(name_list)
+# convert the list of lower case strings to a list with the inital capitalised
+formatted_list = string_list_capitalise_initial(lower_name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+</code></pre>
+<p>Now each of the functions is a smaller self-contained part, that could be reused in a different setting.</p>
+<p>Note that this is actually a <strong>larger program</strong>, decomposition doesn't necessarily mean that the program is smaller.</p>
+<p>It does though help with maintainability and seperation of concerns.</p>
+<p>Here is a version where the formatting is done in one function, but the function now does 2 things.</p>
+<div class="repl" data-id="5150a131-9c28-4e29-98c9-bf06b31b0d63" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def format_list(items):
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:].lower()}")
+    return formatted_items
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# format_strings
+formatted_list = format_list(name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+</code></pre>
+<p>And just for fun, here it is using list comprehension...</p>
+<div class="repl" data-id="1a471fb6-b8ff-4429-bdcd-3dfbcdbc36e6" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def format_list(items):
+    return [f"{s[0].upper()}{s[1:].lower()}" for s in items]
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# format_strings
+formatted_list = format_list(name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+</code></pre>
+<p>If you inspect all the main programs that use functions, you will see they are about 3-4 lines long and that it is easy to see which bit does what.</p>
+<p>Easier to test and easier to debug!</p>
+<h2 id="2-abstraction-with-functions"><a class="header" href="#2-abstraction-with-functions">2. Abstraction with Functions</a></h2>
+<p>Again, we will see other ways to abstract a program with modules and classes, but for now we will consider functions.</p>
+<p>The essence of abstraction is that you only need know what a function does, but not how it works.</p>
+<p>Take for example the following function.</p>
+<div class="repl" data-id="a78dc1fb-190c-4dee-836a-5bec968fb9cf" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def string_list_capitalise_initial(items):
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:]}")
+    return formatted_items
+</code></pre>
+<p>I don't really care how it works, I care that I understand what it does and how to use it. Here it is written with a docstring.</p>
+<div class="repl" data-id="504e1568-f406-4013-8f3f-851a45d45d0c" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def string_list_capitalise_initial(items):
+    """ Takes a list of strings and Capitalises the first character.
+    e.g. ["test", "case"] -&gt; ["Test" "Case"]
+       ["heLLo", "WorLD"] -&gt; ["HeLLo", "WorLD"]
+    
+    Parameters
+    ----------
+    items: list
+      list of strings.
+    
+    Returns
+    -------
+    list:
+      list of transformed strings.
+    """
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:]}")
+    return formatted_items
+</code></pre>
+<p>In many cases this sort of docstring might be left out depending on the programmer; however it is clear <strong>what it does</strong> and <strong>how to use it</strong>. It is also important that the function name and parameters makes sense!</p>
+<p>The real point it I can use this function without looking at it's internal workings, it is a black-box!</p>
+<p>Ideally a function should <strong>do one thing only</strong>. This makes them easier to test and reuse. It’s hard to define a length restriction but going over 15 lines should make you pause and reflect.</p>
+<p>This is an example of something called the single-responsibility principle (SRP).</p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Rewrite the code below so that it uses the functions specified in the remainder of the TASK.</p>
+<div class="repl" data-id="35a2a742-863a-4d89-90ea-d722e28e0ba2" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python"># main program
+# list of strings
+str_list = ["ABBA", "snake", "Peep", "this", "kayak"]
+pal_list = []
+for s in str_list:
+  lower_s = s.lower()
+  if len(lower_s) &gt; 1:
+    is_pal = True
+    start_index = 0
+    end_index = len(lower_s) - 1
+    while start_index &lt;= end_index and is_pal:
+      if not lower_s[start_index] == lower_s[end_index]:
+        is_pal = False
+      start_index += 1
+      end_index -= 1
+
+    if is_pal:
+      pal_list.append(s)
+
+print(pal_list) # prints ['ABBA', 'Peep', 'kayak']
+</code></pre>
+<p>You will note that there are specifications written for each of the functions.</p>
+<p>When decomposed properly, your main program should just be 3 lines long.</p>
+<p>Copy the following into <strong>main.py</strong> to get started. You can always delete the docstrings to make it easier to read your code.</p>
+<div class="repl" data-id="c081ba81-9749-40f7-b392-f2300b714db6" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def is_palindrome(s):
+  """ Tests if a string is a palindrome, ignore upper/lower case
+
+  e.g. ABBA returns True
+  AbBa returns True
+  snake returns False
+
+  Parameters
+  ----------
+  s: str
+    String to test as palindrome
+
+  Returns
+  -------
+  bool:
+    Return True if s in a palindrome; False otherwise.
+  """
+  pass
+
+def filter_palindromes(items):
+  """ Filters a list for palindromes.
+
+  e.g. ["ABBA", "snake", "Peep", "this"] returns ["ABBA", "Peep"]
+
+  Parameters
+  ----------
+  items: list
+    List of strings.
+
+  Returns
+  -------
+  list:
+    Filtered list of palindromes
+  """
+  pass
+
+if __name__ == "__main__":
+  # main program when decomposed
+  str_list = ["ABBA", "snake", "Peep", "this"]
+  pal_list = filter_palindromes(str_list)
+  print(pal_list) # prints ['ABBA', 'Peep']
+</code></pre>
+<p>HINT: You should be calling the <code>is_palindrome()</code> function from inside the <code>filter_palindromes()</code> function.</p>
+<hr />
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p>[1] Guttag, J.V. (2021) Introduction to Computation and Programming Using Python, third edition: With Application to Computational Modeling. The MIT Press.</p>
+<p>[2] https://cs.stanford.edu/people/nick/py/python-style-decomposition.html<!-- Custom REPL Script --></p>
+<script>
+  document.querySelectorAll(".repl").forEach((replElement) => {
+    const iframeElement = replElement.querySelector("iframe");
+
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
+
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
+
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
+
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
+
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
+
+      if (repl.id !== id) return;
+
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
+  });
+</script>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_7.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_7/the_frequency_count_program_2.0.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_7.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_7/the_frequency_count_program_2.0.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

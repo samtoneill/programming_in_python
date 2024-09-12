@@ -1,0 +1,562 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>More About Functions - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item "><a href="../unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="../unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment.md</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.2.</strong> Numbers.md</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings.md</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.4.</strong> Casting.md</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program.md</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li><li class="chapter-item "><a href="../unit_3.html"><strong aria-hidden="true">3.</strong> Unit 3 - Branching and Decisions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_3/if_..._else_statement.html"><strong aria-hidden="true">3.1.</strong> If ... Else Statement</a></li><li class="chapter-item "><a href="../unit_3/mp_the_really_rubbish_password_program.html"><strong aria-hidden="true">3.2.</strong> MP The Really Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_3/elif_statement_.html"><strong aria-hidden="true">3.3.</strong> Elif Statement </a></li><li class="chapter-item "><a href="../unit_3/nested_if_statements.html"><strong aria-hidden="true">3.4.</strong> Nested if Statements</a></li><li class="chapter-item "><a href="../unit_3/the_mood_face_program.html"><strong aria-hidden="true">3.5.</strong> The Mood Face Program</a></li><li class="chapter-item "><a href="../unit_3/booleans.html"><strong aria-hidden="true">3.6.</strong> Booleans</a></li></ol></li><li class="chapter-item "><a href="../unit_4.html"><strong aria-hidden="true">4.</strong> Unit 4 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_4/while_loops.html"><strong aria-hidden="true">4.1.</strong> While Loops</a></li><li class="chapter-item "><a href="../unit_4/the_number_guessing_game.html"><strong aria-hidden="true">4.2.</strong> The Number Guessing Game</a></li><li class="chapter-item "><a href="../unit_4/the_less_rubbish_password_program.html"><strong aria-hidden="true">4.3.</strong> The Less Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_4/ranges_and_lists.html"><strong aria-hidden="true">4.4.</strong> Ranges and Lists</a></li><li class="chapter-item "><a href="../unit_4/for_loops.html"><strong aria-hidden="true">4.5.</strong> For Loops</a></li><li class="chapter-item "><a href="../unit_4/break_and_continue.html"><strong aria-hidden="true">4.6.</strong> Break and Continue</a></li><li class="chapter-item "><a href="../unit_4/the_sum_numbers_program.html"><strong aria-hidden="true">4.7.</strong> The Sum Numbers Program</a></li><li class="chapter-item "><a href="../unit_4/the_check_valid_input_program.html"><strong aria-hidden="true">4.8.</strong> The Check Valid Input Program</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_5.html"><strong aria-hidden="true">5.</strong> Unit 5 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_5/passing_unit_tests.html"><strong aria-hidden="true">5.1.</strong> Passing Unit Tests</a></li><li class="chapter-item "><a href="../unit_5/functions.html"><strong aria-hidden="true">5.2.</strong> Functions</a></li><li class="chapter-item expanded "><a href="../unit_5/more_about_functions.html" class="active"><strong aria-hidden="true">5.3.</strong> More About Functions</a></li><li class="chapter-item "><a href="../unit_5/the_maximum_of_a_list_program.html"><strong aria-hidden="true">5.4.</strong> The Maximum of a List Program</a></li><li class="chapter-item "><a href="../unit_5/scope.html"><strong aria-hidden="true">5.5.</strong> Scope</a></li><li class="chapter-item "><a href="../unit_5/keyword_arguments_and_default_values.html"><strong aria-hidden="true">5.6.</strong> Keyword Arguments and Default Values</a></li><li class="chapter-item "><a href="../unit_5/specification_and_docstrings.html"><strong aria-hidden="true">5.7.</strong> Specification and Docstrings</a></li><li class="chapter-item "><a href="../unit_5/the_receive_and_return_program.html"><strong aria-hidden="true">5.8.</strong> The Receive and Return Program</a></li><li class="chapter-item "><a href="../unit_5/passing_by_assignment.html"><strong aria-hidden="true">5.9.</strong> Passing by Assignment</a></li></ol></li><li class="chapter-item "><a href="../unit_6.html"><strong aria-hidden="true">6.</strong> Unit 6 - The Frequency Count Program</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_6/lists.html"><strong aria-hidden="true">6.1.</strong> Lists</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_program.html"><strong aria-hidden="true">6.2.</strong> The High Scores Program</a></li><li class="chapter-item "><a href="../unit_6/more_on_lists.html"><strong aria-hidden="true">6.3.</strong> More on Lists</a></li><li class="chapter-item "><a href="../unit_6/tuples.html"><strong aria-hidden="true">6.4.</strong> Tuples</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_2.0_program.html"><strong aria-hidden="true">6.5.</strong> The High Scores 2 Program</a></li><li class="chapter-item "><a href="../unit_6/sets.html"><strong aria-hidden="true">6.6.</strong> Sets</a></li><li class="chapter-item "><a href="../unit_6/dictionaries.html"><strong aria-hidden="true">6.7.</strong> Dictionaries</a></li><li class="chapter-item "><a href="../unit_6/the_geek_translator_program.html"><strong aria-hidden="true">6.8.</strong> The Geek Translator Program</a></li><li class="chapter-item "><a href="../unit_6/the_frequency_count_program.html"><strong aria-hidden="true">6.9.</strong> The Frequency Count Program</a></li><li class="chapter-item "><a href="../unit_6/list_and_dictionary_comprehension.html"><strong aria-hidden="true">6.10.</strong> List and Dictionary Comprehension</a></li></ol></li><li class="chapter-item "><a href="../unit_7.html"><strong aria-hidden="true">7.</strong> Unit 7 - Decomposition, Abstraction, Recursion and Lambda (Advanced)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_7/decomposition_and_abstraction.html"><strong aria-hidden="true">7.1.</strong> Decomposition and Abstraction</a></li><li class="chapter-item "><a href="../unit_7/the_frequency_count_program_2.0.html"><strong aria-hidden="true">7.2.</strong> The Frequency Count Program 2</a></li><li class="chapter-item "><a href="../unit_7/args_and_kwargs.html"><strong aria-hidden="true">7.3.</strong> args and kwargs</a></li><li class="chapter-item "><a href="../unit_7/closures_and_decorators.html"><strong aria-hidden="true">7.4.</strong> Closures and Decorators</a></li><li class="chapter-item "><a href="../unit_7/recursion_101.html"><strong aria-hidden="true">7.5.</strong> Recursion 101</a></li><li class="chapter-item "><a href="../unit_7/memoization_advanced.html"><strong aria-hidden="true">7.6.</strong> Memoization (Advanced)</a></li><li class="chapter-item "><a href="../unit_7/lambda_functions,_map_and_filter.html"><strong aria-hidden="true">7.7.</strong> Lambda Functions, Map and Filter</a></li></ol></li><li class="chapter-item "><a href="../unit_7.html"><strong aria-hidden="true">8.</strong> Unit 8 - Modules and Files</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_7/args_and_kwargs.html"><strong aria-hidden="true">8.1.</strong> args_and_kwargs</a></li><li class="chapter-item "><a href="../unit_7/closures_and_decorators.html"><strong aria-hidden="true">8.2.</strong> closures_and_decorators</a></li><li class="chapter-item "><a href="../unit_7/decomposition_and_abstraction.html"><strong aria-hidden="true">8.3.</strong> decomposition_and_abstraction</a></li><li class="chapter-item "><a href="../unit_7/lambda_functions,_map_and_filter.html"><strong aria-hidden="true">8.4.</strong> lambda_functions,_map_and_filter</a></li><li class="chapter-item "><a href="../unit_7/memoization_advanced.html"><strong aria-hidden="true">8.5.</strong> memoization_advanced</a></li><li class="chapter-item "><a href="../unit_7/recursion_101.html"><strong aria-hidden="true">8.6.</strong> recursion_101</a></li><li class="chapter-item "><a href="../unit_7/the_frequency_count_program_2.0.html"><strong aria-hidden="true">8.7.</strong> the_frequency_count_program_2</a></li></ol></li><li class="chapter-item "><a href="../unit_9.html"><strong aria-hidden="true">9.</strong> Unit 9 - Object Oriented Programming 1 (OOP)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_9/classes,_methods_and_objects.html"><strong aria-hidden="true">9.1.</strong> Classes, Methods and Objects</a></li><li class="chapter-item "><a href="../unit_9/constructors_and_attributes.html"><strong aria-hidden="true">9.2.</strong> Constructors and Attributes</a></li><li class="chapter-item "><a href="../unit_9/magic_methods.html"><strong aria-hidden="true">9.3.</strong> Magic Methods</a></li><li class="chapter-item "><a href="../unit_9/class_attributes_vs_instance_attributes.html"><strong aria-hidden="true">9.4.</strong> Class Attributes vs Instance Attributes</a></li><li class="chapter-item "><a href="../unit_9/instance_methods_vs_static_methods.html"><strong aria-hidden="true">9.5.</strong> Instance Methods vs Static Methods</a></li><li class="chapter-item "><a href="../unit_9/the_critter_program.html"><strong aria-hidden="true">9.6.</strong> The Critter Program</a></li><li class="chapter-item "><a href="../unit_9/encapsulation.html"><strong aria-hidden="true">9.7.</strong> Encapsulation</a></li><li class="chapter-item "><a href="../unit_9/the_critter_caretaker_program.html"><strong aria-hidden="true">9.8.</strong> The Critter Caretaker Program</a></li><li class="chapter-item "><a href="../unit_9/the_critter_zoo_program.html"><strong aria-hidden="true">9.9.</strong> The Critter Zoo Program</a></li></ol></li><li class="chapter-item "><a href="../unit_10.html"><strong aria-hidden="true">10.</strong> Unit 10 - Object Oriented Programming 2 (OOP)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_10/sending_and_receiving_messages.html"><strong aria-hidden="true">10.1.</strong> Sending and Receiving Messages</a></li><li class="chapter-item "><a href="../unit_10/composition_and_aggregation.html"><strong aria-hidden="true">10.2.</strong> Composition and Aggregation</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_1.0.html"><strong aria-hidden="true">10.3.</strong> The Playing Cards Program 1</a></li><li class="chapter-item "><a href="../unit_10/inheritance.html"><strong aria-hidden="true">10.4.</strong> Inheritance</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_2.0.html"><strong aria-hidden="true">10.5.</strong> The Playing Cards Program 2</a></li><li class="chapter-item "><a href="../unit_10/method_overriding_and_polymorphism.html"><strong aria-hidden="true">10.6.</strong> Method Overriding and Polymorphism</a></li><li class="chapter-item "><a href="../unit_10/the_playing_cards_program_3.0.html"><strong aria-hidden="true">10.7.</strong> The Playing Cards Program 3</a></li><li class="chapter-item "><a href="../unit_10/modules_and_classes.html"><strong aria-hidden="true">10.8.</strong> Modules and Classes</a></li><li class="chapter-item "><a href="../unit_10/the_blackjack_game.html"><strong aria-hidden="true">10.9.</strong> The Blackjack Game</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <!-- Custom REPL Style -->
+<style>
+  .repl {
+    margin-block: 2rem;
+    position: relative;
+    isolation: isolate;
+  }
+  .repl iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .repl iframe.hide {
+    top: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+<h1 id="more-about-functions"><a class="header" href="#more-about-functions">More About Functions</a></h1>
+<p><em><strong>HINT: I would copy and past examples into main.py to make sure you understand them.</strong></em></p>
+<p><em><strong>This is one of the most important lessons on functions. Please make sure you understand all 3 of the following.</strong></em></p>
+<p>In this lesson we will cover the following:</p>
+<ul>
+<li>Different types of functions</li>
+<li>Parameters vs arguments</li>
+<li>Function composition</li>
+</ul>
+<p>All of these are important concepts and will help you understand later material.</p>
+<h2 id="1-types-of-function"><a class="header" href="#1-types-of-function">1. Types of Function</a></h2>
+<h3 id="11-function-with-multiple-parameters"><a class="header" href="#11-function-with-multiple-parameters">1.1 Function with Multiple Parameters</a></h3>
+<p>We are not limited to just one parameter, we can have as many as we like. The following two functions take two parameters.</p>
+<p>The first returns the sum of the two inputs.</p>
+<div class="repl" data-id="7e3d8338-60fd-4ca8-a637-54ce934adae5" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def add(x, y):
+    return x + y
+
+if __name__ == "__main__":
+    result = add(3, 13)
+    print(result) # prints 16
+</code></pre>
+<p>The seconds returns the maximum of the two inputs.</p>
+<div class="repl" data-id="a2168e86-7f1f-47fc-a956-1dfbf64dc753" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def maximum(x, y):
+    if x &gt; y:
+        return x
+    else:
+        return y
+
+if __name__ == "__main__":
+    result = maximum(3, 5)
+    print(result) # prints 5
+</code></pre>
+<p>You will note that this function has two uses of <code>return</code> for the two possible cases.</p>
+<h3 id="12-function-with-no-return-value"><a class="header" href="#12-function-with-no-return-value">1.2. Function with No Return Value</a></h3>
+<p>Here we define a function with a single parameter <code>name</code> (the input of the function).</p>
+<div class="repl" data-id="d8b9ee82-09cd-4169-b738-73915a61e971" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def print_hello(name):
+    print(f"Hello {name}")
+</code></pre>
+<p>This is interesting as it takes an input <code>name</code> and does something with the input. However, it <strong>does not</strong> have a <code>return</code> statement.</p>
+<p>Be careful though, this function does return something, it returns the <code>None</code> keyword which represents no value.</p>
+<p>Copy this bit of code into <strong>main.py</strong> and you will see this for yourself</p>
+<div class="repl" data-id="3b9f6978-f6be-45bc-bc3f-06f92ba35efc" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def print_hello(name):
+    print(f"Hello {name}")
+
+if __name__ == "__main__":
+    # call the function and bind the return value to a
+    a = print_hello("Jimi")
+    print(a)
+</code></pre>
+<p>You will notice that it outputs,</p>
+<pre><code>Hello Jimi
+None
+</code></pre>
+<p>because <code>a</code> stores the return value of <code>print_hello()</code> which is <code>None</code>.</p>
+<h3 id="13-function-with-no-input-and-no-return-value"><a class="header" href="#13-function-with-no-input-and-no-return-value">1.3. Function with No Input and No Return Value</a></h3>
+<p>The final function has no input and no <code>return</code> statement. Its sole purpose is to print two lines.</p>
+<div class="repl" data-id="e3fc6781-566a-4923-9210-840336791b99" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def print_hello_world():
+    print("Hello World")
+    print("Welcome to another day on planet earth!")
+
+if __name__ == "__main__":
+    print_hello_world()
+    print_hello_world()
+</code></pre>
+<p>The code above will output,</p>
+<pre><code>Hello World
+Welcome to another day on planet earth!
+Hello World
+Welcome to another day on planet earth!
+</code></pre>
+<p>as the function is called twice.</p>
+<h3 id="14-some-familiar-functions"><a class="header" href="#14-some-familiar-functions">1.4. Some Familiar Functions</a></h3>
+<p>You have already met a bunch of Python functions.</p>
+<div class="table-wrapper"><table><thead><tr><th>Function</th><th>Input</th><th>Returns</th><th>Purpose</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>print()</code></td><td><code>str</code> to output to the console.</td><td><code>None</code></td><td>Prints the input to the console.</td><td><code>print("Hello World")</code></td></tr>
+<tr><td><code>input()</code></td><td><code>str</code> to output to the console.</td><td><code>str</code> entered by the user.</td><td>Prints the input to the console and returns what the user inputted as a string</td><td><code>input("Please enter your name:\n")</code></td></tr>
+<tr><td><code>int()</code></td><td><code>str</code> representation of a whole number, e.g.<code>"5"</code></td><td><code>int</code> conversion of input. e.g. <code>5</code></td><td>Converts a <code>str</code> to an <code>int</code> if possible. If not throws <code>ValueError</code></td><td><code>int("5")</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="15-the-notimplementederror"><a class="header" href="#15-the-notimplementederror">1.5 The NotImplementedError</a></h3>
+<p>Sometimes it is convenient to define a function, but not write the code yet. This is especially useful when planning a program. It is also useful to make sure that if this function is called it doesn't result in a silent bug.</p>
+<p>To stop this, we can define a function that raises a <code>NotImplementedError</code>. This as the name suggests means that you have not implemented the function.</p>
+<p>Here we set up a program for computing the total and length of a list. The <code>length()</code> function has not been implemented and raises a <code>NotImplementedError</code>.</p>
+<div class="repl" data-id="5b856962-4813-4ac2-b2f2-08fb945737d7" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def total(num_list):
+    """ compute the total of the numbers in the list"""
+    tot = 0
+    for x in num_list:
+        tot += x
+    return tot
+
+def length(num_list):
+    """ count the number of numbers in the list"""
+    raise NotImplementedError("The length function has not been implemented yet!")
+
+if __name__ == "__main__":
+    num_list = [4,3,5,7,4]
+    print(f"The total of the list is {total(num_list)}") # This line will run
+    print(f"The number of numbers in the list is {length(num_list)}") # This line will fail
+</code></pre>
+<p>If you try this in <strong>main.py</strong> you will get the output.</p>
+<pre><code>The total of the list is 23
+Traceback (most recent call last):
+  File "main.py", line 14, in &lt;module&gt;
+    print(f"The number of numbers in the list is {length(num_list)}") # This line will fail
+  File "main.py", line 10, in length
+    raise NotImplementedError("The length function has not been implemented yet!")
+NotImplementedError: The length function has not been implemented yet!
+</code></pre>
+<p>This is because when we call the <code>length()</code> function it raises the <code>NotImplementedError</code> with the message <code>The length function has not been implemented yet!</code>.</p>
+<p>Note thought that Python actually ran the code before it and printed out the list total.</p>
+<h3 id="16-the-pass-statement"><a class="header" href="#16-the-pass-statement">1.6 The Pass Statement</a></h3>
+<p>Another way to do this is by using the <code>pass</code> statement. When a programmer doesn't know what to write or is creating a skeleton program they will sometimes put <code>pass</code>. <code>pass</code> will mean the code is valid and can therefore be run.</p>
+<div class="repl" data-id="54e5d857-302b-4904-94d3-bc515a13106e" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def total(num_list):
+    """ compute the total of the numbers in the list"""
+    tot = 0
+    for x in num_list:
+        tot += x
+    return tot
+
+def length(num_list):
+    """ count the number of numbers in the list"""
+    pass
+
+if __name__ == "__main__":
+    num_list = [4,3,5,7,4]
+    print(f"The total of the list is {total(num_list)}") # This line will run
+    print(f"The number of numbers in the list is {length(num_list)}") # This line will run but prints - The number of numbers in the list is None
+</code></pre>
+<p>The <code>length()</code> function has a pass statement and will now return <code>None</code>.</p>
+<p>Try this in <strong>main.py</strong></p>
+<h2 id="2-parameters-vs-arguments"><a class="header" href="#2-parameters-vs-arguments">2. Parameters vs Arguments</a></h2>
+<p>It is important to understand the difference between the parameters of a function and arguments. These words are often confused or used interchangeably.</p>
+<h4 id="parameters"><a class="header" href="#parameters">Parameters</a></h4>
+<p>Parameters are the names that are in the function definition in between the parentheses <code>()</code>.</p>
+<h4 id="arguments"><a class="header" href="#arguments">Arguments</a></h4>
+<p>Arguments are the names that are used in the function call.</p>
+<p>The following image shows both the function definition and the function call.</p>
+<p><img src="assets/function_def_params_args.png" alt="Parameters vs Arguments" /></p>
+<h2 id="3-function-composition"><a class="header" href="#3-function-composition">3. Function Composition</a></h2>
+<p>Function composition is the act of applying a function to the result of another function.</p>
+<p>The name is taken from the mathematical concept of function composition.</p>
+<p>Consider the following code.</p>
+<div class="repl" data-id="c68d31e0-30c6-4bca-ab89-56b4d10d92fa" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def add5(x):
+    return x + 5
+
+def mul2(x):
+    return 2*x
+
+if __name__ == "__main__":
+    x = 10      # binds 10 to x
+    x = add5(x) # binds 15 to x, i.e. 10 + 5 = 15
+    x = mul2(x) # binds 30 to x, i.e. 2*15 = 30
+    print(x)    # prints 30
+</code></pre>
+<p>We can write this using function composition, note that we evaluate the innermost function first. So work inner to outer.</p>
+<p>The example below first evaluates <code>add5()</code> and then evaluates <code>mul2()</code> with the result of <code>add5()</code>.</p>
+<div class="repl" data-id="b64e2800-ea45-4cfc-a896-f56851193e26" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">x = 10 # binds 10 to x
+x = mul2(add5(x)) # first computes add5(10) = 15, then computes 2*15 = 30 and binds to x
+print(x) # prints 30
+</code></pre>
+<p>We can go further and compose three functions. Now we pass the result of the first two to the <code>print()</code> function.</p>
+<div class="repl" data-id="157f9871-ca84-4534-b3f5-e44a671aefc8" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">x = 10
+print(mul2(add5(x))) # first computes add5(10) = 15, then computes 2*15 = 30 and then prints 30
+</code></pre>
+<p>You could even just do the following.</p>
+<div class="repl" data-id="2ec17658-b2b9-4613-8815-7280cfee2295" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">print(mul2(add5(10))) # does the whole lot in one line!
+</code></pre>
+<p>OK great, we did it in one line!</p>
+<p><strong>However</strong>, take a look at the readability of the code. The examples which use function composition here are not exactly very readable, in fact, it obfuscates things.</p>
+<p>The first example is clear. Assign <code>10</code> to <code>x</code>, then add <code>5</code> to <code>x</code>, then multiply <code>x</code> by <code>2</code> and finally print <code>x</code>.</p>
+<p>There are many examples of complex programs that we can write in python with one-liners. This is fine if it is just for your eyes only.</p>
+<p>I would suggest for readability you avoid it unless it is necessary or makes sense and is readable.</p>
+<h3 id="31-function-composition-isnt-commutative"><a class="header" href="#31-function-composition-isnt-commutative">3.1 Function Composition Isn't Commutative</a></h3>
+<p>It is also important to know that function composition isn't commutative, that is just a fancy way of saying that if you change the order of evaluation it doesn't have the same result.</p>
+<p>For example,</p>
+<div class="repl" data-id="9ed163f1-ff3c-4318-a21b-fdb02aea0cd8" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">3 * 5 == 5 * 3 # True, because multiplication doesn't care about the order (commutative)
+3 / 5 == 5 / 3 # False, division cares about the order (not commutative)
+</code></pre>
+<p>The following example shows the <code>add5()</code> and <code>mul2()</code> functions composed in the two possible ways give two different results.</p>
+<div class="repl" data-id="d8864d65-dae4-4218-a3d5-a2ee0757a3ed" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def add5(x):
+    return x + 5
+
+def mul2(x):
+    return 2*x
+
+if __name__ == "__main__":
+    x = 10
+    y = mul2(add5(x))
+    z = add5(mul2(x))
+    print(y)  # prints 30
+    print(z)  # prints 25
+</code></pre>
+<p>You can try this in <strong>main.py</strong> and see that <code>y</code> and <code>z</code> are different values because the order of composition was changed.</p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Copy the following into <strong>main.py</strong>. You will need to remove the <code>raise NotImplementedError</code> and replace it with your own code. Make sure you read the whole of task.</p>
+<div class="repl" data-id="017f764f-5fd8-4de5-8249-4c56be70ef6e" data-readonly="false" data-lang="python">
+  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
+</div>
+<pre><code class="language-python">def reverse(str_to_reverse):
+    raise NotImplementedError("You have not implemented the reverse function")
+
+def get_character(string_one, i):
+    raise NotImplementedError("You have not implemented the get_character function")
+
+if __name__ == "__main__":
+    print(reverse("This is a string")) # prints "gnirts a si sihT"
+    print(reverse("Hello World")) # prints "dlroW olleH"
+    print(get_character("This is a string", 3)) # prints "i"
+    print(get_character("Hello World", 5)) # prints "o"
+</code></pre>
+<p>The first function is called <code>reverse()</code> and has a single parameter, a string. The function should output the reverse of the string.</p>
+<p>You should do this using a loop. There is a simple way to do this in Python, but it is good practice to write your own <code>reverse()</code> method.</p>
+<p>The second function is called <code>get_character()</code> and has a string and a number as parameters. It should return the ith character of the string.</p>
+<p>The table below gives the return values of the functions for different calls.</p>
+<div class="table-wrapper"><table><thead><tr><th>Function call</th><th>Expected return value</th></tr></thead><tbody>
+<tr><td><code>reverse("This is a string")</code></td><td><code>"gnirts a si sihT"</code></td></tr>
+<tr><td><code>reverse("Hello World")</code></td><td><code>"dlroW olleH"</code></td></tr>
+<tr><td><code>get_character("This is a string", 3)</code></td><td><code>"i"</code></td></tr>
+<tr><td><code>get_character("Hello World", 5)</code></td><td><code>"o"</code></td></tr>
+</tbody></table>
+</div>
+<p><strong>I suggest you test the above work correctly in the console, you should not rely on the tests as the feedback may not be useful.</strong>
+*** <!-- Custom REPL Script --></p>
+<script>
+  document.querySelectorAll(".repl").forEach((replElement) => {
+    const iframeElement = replElement.querySelector("iframe");
+
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
+
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
+
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
+
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
+
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
+
+      if (repl.id !== id) return;
+
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
+  });
+</script>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_5/functions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_5/the_maximum_of_a_list_program.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_5/functions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_5/the_maximum_of_a_list_program.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
