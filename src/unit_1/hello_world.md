@@ -20,7 +20,9 @@ For now, we can output a piece of text to the console by putting the following l
 print("Hello World!")
 ```
 
-Once you have added this line, hit the Run button at the top of the page.
+***Note the code above is runnable by clicking the little play button on the right side of the code snippet (if you can't see it on you computer hover over the code snippet with your mouse). This is for ease of use within the book, but for bigger bits of code you should really run them properly in an IDE or online Python interpreter.***
+
+Once you have added this line, hit the Run button at the top of Visual Studio Code.
 
 ![Run Button](assets/run.png)
 
