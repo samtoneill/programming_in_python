@@ -45,7 +45,7 @@
     - [Specification and Docstrings](./unit_5/specification_and_docstrings.md)
     - [The Receive and Return Program](./unit_5/the_receive_and_return_program.md)
     - [Passing by Assignment](./unit_5/passing_by_assignment.md)
-- [Unit 6 - The Frequency Count Program](./unit_6/unit_6.md)
+- [Unit 6 - Lists, Tuples, Sets, and Dictionaries](./unit_6/unit_6.md)
     - [Lists](./unit_6/lists.md)
     - [The High Scores Program](./unit_6/the_high_scores_program.md)
     - [More on Lists](./unit_6/more_on_lists.md)
