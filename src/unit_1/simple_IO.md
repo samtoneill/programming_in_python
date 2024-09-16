@@ -62,8 +62,10 @@ x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 ```
 
-
 ***
+
+<blockquote>
+
 # === TASK ===
 Create a simple program that asks the user for a number and then prints out 10 times that number
 
@@ -81,10 +83,6 @@ Please enter a whole number:
 10x10 = 100
 ```
 
-***
-
-***Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.***
-
 HINT: You will need to cast the input to an ``int``.
-***
 
+</blockquote>

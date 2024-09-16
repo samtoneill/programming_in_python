@@ -64,7 +64,11 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 TypeError: unsupported operand type(s) for /: 'int' and 'str'
 ```
+
 ***
+
+<blockquote>
+
 # === TASK ===
 
 1. Run the code in **main.py**. You will see a ```SyntaxError``` on line 5 because of some missing ```""``` around the string.
@@ -89,11 +93,7 @@ print(int1 / int2)
 ```
 Fix the code so that we print `10.0`
 
-***
-
-Make sure to check the tests to see that you have passed them!
-
-You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.
+</blockquote>
 
 # References
 

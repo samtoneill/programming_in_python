@@ -43,18 +43,21 @@ This is python telling you that ```10``` is an **object** of **type** ```int```.
 Try it for these other **objects**.
 
 ```python,readonly
-x = type(10.3)
+x = 10.3
 print(x)
+print(type(x))
 ```
 
 ```python,readonly
-x = type("This is a string")
+x = "This is a string"
 print(x)
+print(type(x))
 ```
 
-```python,readonly 
-x = type(True)
+```python,readonly
+x = True
 print(x)
+print(type(x))
 ```
 
 This first gets the type of the object, here a ``str`` and then passes that to the ``print()`` function.
@@ -102,6 +105,9 @@ Press q (for quit) to exit the help.
 
 
 ***
+
+<blockquote>
+
 # === TASK ===
 Update **main.py** to print out the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
 
@@ -119,3 +125,4 @@ Make sure you have read all of the above before attempting this (especially the 
 12 + 5 == 5 * 3.0
 ```
 
+</blockquote>

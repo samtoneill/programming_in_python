@@ -87,6 +87,8 @@ print("Hello World!")
 ```
 
 ***
+<blockquote>
+
 # === TASK ===
 
 Copy and paste the following code into **main.py**.
@@ -104,7 +106,10 @@ print("with Comments")
 1. Print ```Single line comments start with #``` to the console.
 2. Highlight lines 5-7 and use ```Ctrl``` + ```/``` to comment out the lines.
 
-Make sure to check the tests to see that you have passed them!
+Your final output should look like this.
 
-You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.
-***
+```
+Single line comments start with #
+```
+
+</blockquote>
