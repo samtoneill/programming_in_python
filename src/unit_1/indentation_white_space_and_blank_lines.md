@@ -31,4 +31,4 @@ This is due to the whitespace at the beginning of the line.
 
 Fix this.
 
-***NOTE: You will also see that the code has a red squiggly line. This is highlighting an error!***
+***NOTE: You may also see that the code has a red squiggly line. This is highlighting an error!***

@@ -4,9 +4,10 @@ To do anything useful in our programs, Python will need to represent data such a
 
 For now we will introduce the most common 4 built-in data types.
 ## 1. Objects and Types
-In Python, we will work with **objects**. Every **object** has a **type** that tells the program what can be done with the **object**. Python has a number of built-in **data types** which Python uses internally to represent data.
 
-We will look at 4 of these **data types** to start. We will cover more later in the course as we progress.
+In Python, everything you work with is an **object**. An object can be a number, a word, or any other type of data. Each object has a specific **type**, which tells Python what kind of data it is and what operations can be done with it.
+
+Python has several built-in **data types**, which it uses to represent data internally. We'll start by looking at four common ones:
 
 | Data Type | Description |
 | --- | --- |
@@ -16,7 +17,7 @@ We will look at 4 of these **data types** to start. We will cover more later in 
 | ```bool```   | The values `True` or `False`. Used to make decisions, more in Unit 3|
 
 
-A very useful function in python that we can use is ```type()```. This lets us ask Python what the **type** of an **object** is.
+A very useful function in python that we can use is ```type()```. The `type()` function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.
 
 ```python,readonly
 x = type(10)
@@ -88,8 +89,6 @@ print(type(x))          # prints out <class 'bool'>
 This will return ```True```. Python knows how to test whether two numbers are equal and returns you a new **object** of type ```bool```.
 
 We will cover operators for numbers, strings, and bools in their respective lessons in this unit.
-
-***
 
 ## 3. Help Function
 

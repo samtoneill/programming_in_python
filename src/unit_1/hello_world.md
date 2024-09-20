@@ -8,9 +8,9 @@ Python lets you output text to the **Terminal**.
 
 You can output a piece of text using the ```print()``` function (more on functions later in the course).
 
-Normally our python program will have a **main.py** source file or "script" which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
+Normally we will write out python programs in a source file (script) named **main.py** which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
 
-For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of **main.py**.
+For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of naming it **main.py**.
 
 ## 1. Hello World!
 
@@ -30,7 +30,7 @@ You should then see ```Hello World!``` outputted to the **terminal**.
 
 ### 1.1 Wow! What Just Happened?
 
-So, when you hit the run button, Python ran your code and outputted it to the **Terminal**. Without getting into the execution model, it essentially converted the code from **main.py** into something that could then be executed on a computer. 
+When you hit the "Run" button, Python reads your code from `main.py` and immediately executes it, showing the result in the terminal. Python is an interpreted language, which means that you don’t need to compile your code before running it.
 
 If you would like to execute **main.py** manually without the run button. Go to the **Terminal** and type:
 
@@ -40,8 +40,8 @@ python main.py
 
 This will then convert your code for execution and then run it.
 
-### 1.2 A note on TASKs
-Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.
+### 1.2 Tasks
+Throughout this course, you'll encounter tasks that you should complete. These are practical exercises designed to reinforce the concepts you've just learned. Some tasks will be more challenging than others, so focus on completing the easier ones before tackling the harder ones.
 
 A **TASK** will always look like the one given below. 
 
@@ -50,7 +50,8 @@ A **TASK** will always look like the one given below.
 ***
 
 # === TASK ===
-Create a Python program that outputs ```"Hello World! is cool!"``` to the **Terminal**
+Create a Python program that outputs `"Hello World! is cool!"` to the **Terminal** using the `print()` function.
+
 
 
 
