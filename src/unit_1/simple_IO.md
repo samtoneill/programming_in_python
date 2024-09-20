@@ -64,8 +64,6 @@ print(f"{x} + 5 = {x+5}")
 
 ***
 
-<blockquote>
-
 # === TASK ===
 Create a simple program that asks the user for a number and then prints out 10 times that number
 
@@ -85,4 +83,3 @@ Please enter a whole number:
 
 HINT: You will need to cast the input to an ``int``.
 
-</blockquote>

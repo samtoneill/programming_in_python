@@ -49,14 +49,10 @@ A **TASK** will always look like the one given below.
 
 **TASK**s will normally appear at the bottom of the page
 
-
-
-<blockquote>
+***
 
 # === TASK ===
 Create a Python program that outputs ```"Hello World! is cool!"``` to the **Terminal**
-
-</blockquote>
 
 
 

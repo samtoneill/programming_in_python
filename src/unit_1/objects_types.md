@@ -106,8 +106,6 @@ Press q (for quit) to exit the help.
 
 ***
 
-<blockquote>
-
 # === TASK ===
 Update **main.py** to print out the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
 
@@ -124,5 +122,3 @@ Make sure you have read all of the above before attempting this (especially the 
 ```python,norepl
 12 + 5 == 5 * 3.0
 ```
-
-</blockquote>

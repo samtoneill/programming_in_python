@@ -67,8 +67,6 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 
 ***
 
-<blockquote>
-
 # === TASK ===
 
 1. Run the code in **main.py**. You will see a ```SyntaxError``` on line 5 because of some missing ```""``` around the string.
@@ -92,8 +90,6 @@ int2 = "10"
 print(int1 / int2)
 ```
 Fix the code so that we print `10.0`
-
-</blockquote>
 
 # References
 

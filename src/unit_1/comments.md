@@ -27,9 +27,10 @@ print("I am learning about comments")
 If you highlight a block of code and press ```Ctrl``` + ```/``` it will turn each of the lines into a comment. 
 
 ***Note - it is possible to use multiline strings that are triple-quoted to do something like multiline commenting; however, these are actually docstrings (more about this later on). DO NOT DO THIS!***
-  ## 3. A Note on Using Comments
+
+## 3. A Note on Using Comments
   
-  There is a lot of debate about when to comment. Some are personal preferences and you will find that every programmer probably does it differently. My basic advice is this.
+There is a lot of debate about when to comment. Some are personal preferences and you will find that every programmer probably does it differently. My basic advice is this.
   
 ### 3.1 Comment When it is Useful.
 
@@ -87,7 +88,6 @@ print("Hello World!")
 ```
 
 ***
-<blockquote>
 
 # === TASK ===
 
@@ -111,5 +111,3 @@ Your final output should look like this.
 ```
 Single line comments start with #
 ```
-
-</blockquote>

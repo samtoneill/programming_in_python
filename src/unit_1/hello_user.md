@@ -7,7 +7,9 @@ It then says hello back to the user.
 
 You will need to paste this into **main.py** to pass the tests. 
 
-You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snipped will be copied.
+You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snippet will be copied.
+
+***Please note that you can't run snippets that try to take input, you will have to paste these into a Python interpreter.***
 
 ```python
 name = input("Hello, what is your name?\n")
