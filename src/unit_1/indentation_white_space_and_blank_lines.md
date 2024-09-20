@@ -13,7 +13,7 @@ For now, all you need to know is:
 
 Copy and paste this code into **main.py**.
 
-```python
+```python,readonly
 # This line is not indented properly. Fix this
   print("Indentation matters in Python")
 

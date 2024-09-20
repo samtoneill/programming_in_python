@@ -11,7 +11,7 @@
     - [Indentation, WhiteSpace and Blank Lines](./unit_1/indentation_white_space_and_blank_lines.md)
     - [Hello User](./unit_1/hello_user.md)
     - [Simple IO](./unit_1/simple_IO.md)
-- [Unit 2 - The Basics Elements of Python](./unit_2/unit_2.md)
+<!-- - [Unit 2 - The Basics Elements of Python](./unit_2/unit_2.md)
     - [Variables and Assignment](./unit_2/variables_and_assignment.md)
     - [Numbers](./unit_2/numbers.md)
     - [Strings](./unit_2/strings.md)
@@ -90,4 +90,4 @@
     - [Method Overriding and Polymorphism](./unit_10/method_overriding_and_polymorphism.md)
     - [The Playing Cards Program 3](./unit_10/the_playing_cards_program_3.0.md)
     - [Modules and Classes](./unit_10/modules_and_classes.md)
-    - [The Blackjack Game](./unit_10/the_blackjack_game.md)
+    - [The Blackjack Game](./unit_10/the_blackjack_game.md) -->

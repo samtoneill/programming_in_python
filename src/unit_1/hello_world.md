@@ -8,15 +8,15 @@ Python lets you output text to the **Terminal**.
 
 You can output a piece of text using the ```print()``` function (more on functions later in the course).
 
-Normally our python program will have a **main.py** source file or "script" which is where we will write our code. You will see this on the left side in the **Files** area
+Normally our python program will have a **main.py** source file or "script" which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
 
-For a good portion of this course, we will be putting our code within this file.
+For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of **main.py**.
 
 ## 1. Hello World!
 
-For now, we can output a piece of text to the console by putting the following line into **main.py**. 
+For now, we can output a piece of text to the terminal by putting the following line into **main.py**. 
 
-```python
+```python,readonly
 print("Hello World!")
 ```
 
@@ -28,13 +28,11 @@ Once you have added this line, hit the Run button at the top of Visual Studio Co
 
 You should then see ```Hello World!``` outputted to the **terminal**.
 
-![Terminal Output](assets/console_output.png)
-
 ### 1.1 Wow! What Just Happened?
 
 So, when you hit the run button, Python ran your code and outputted it to the **Terminal**. Without getting into the execution model, it essentially converted the code from **main.py** into something that could then be executed on a computer. 
 
-If you would like to execute **main.py** manually without the run button. Go to the **Terminal** (next to the console) and type:
+If you would like to execute **main.py** manually without the run button. Go to the **Terminal** and type:
 
 ```
 python main.py
@@ -47,7 +45,7 @@ Throughout this course, you will see TASKs (like the one below). These are tasks
 
 A **TASK** will always look like the one given below. 
 
-**TASK**s will normally appear at the bottom of the page
+**TASKs** will normally appear at the bottom of the page
 
 ***
 

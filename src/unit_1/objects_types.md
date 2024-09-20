@@ -95,14 +95,13 @@ We will cover operators for numbers, strings, and bools in their respective less
 
 The ``help()`` function gets information about an object (it can also be used for other things.)
 
-Try typing the following into the **console**:
+Try typing the following into the **main.py** and running:
 
-```python
+```python,readonly
 help(str)
 ```
 
-Press q (for quit) to exit the help.
-
+You can also type **python** into the terminal to enter the [Python Interative Shell](https://www.python.org/shell/) and then type ``help(str)`` and press Enter.
 
 ***
 

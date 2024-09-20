@@ -11,7 +11,7 @@ There are two types of comments
 ## 1. Single Line Comments
 
 Single line comments start with a ```#``` (hash). For example:
-```python 
+```python,readonly
 # This is a single-line comment (This won't run). The line below will.
 print("I am learning about comments")
 ```
@@ -19,7 +19,7 @@ Note that the colour of the comment is different to the colour of the code.
 
 ## 2. Multiline Comments
 Unlike many languages, Python does not have multiline comments. If you wish to block out multiple lines you should use the ```#``` for each line For example:
-```python 
+```python,readonly
 # This is a single-line comment (This won't run). 
 # This is also a single-line comment
 print("I am learning about comments")
@@ -36,7 +36,7 @@ There is a lot of debate about when to comment. Some are personal preferences an
 
 For example, the following is not useful:
 
-```python
+```python,readonly
 # This line prints out Hello World!
 print("Hello World!")
 ```
@@ -49,14 +49,14 @@ Commenting when it is not obvious what a piece of code does is useful!
 
 Your comments reflect on you, someone reading it may make a judgement about you based on your comments. For example, don't do the following:
 
-```python
+```python,readonly
 # This code sucks!
 print("Hello World!")
 ```
 
 or 
 
-```python
+```python,readonly
 # Workaround for Tyrion being a traitor and going off with that dragon lady!
 print("Hello World!")
 ```
@@ -67,21 +67,21 @@ Try to keep your comments to the point and if they are long, break them up into 
 
 For example,
 
-```python
+```python,readonly
 # The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
 print("Hello World!")
 ```
 
 would be better as
 
-```python
+```python,readonly
 # Prints Hello World!
 print("Hello World!")
 ```
 
 or:
 
-```python
+```python,readonly
 # The following is a comment that has the following job.
 # To tell the person reading the source code that this prints Hello World!
 print("Hello World!")
@@ -93,7 +93,7 @@ print("Hello World!")
 
 Copy and paste the following code into **main.py**.
 
-```python
+```python,readonly
 # This is a single line comment in Python
 
 print("Replace this line with TASK 1")

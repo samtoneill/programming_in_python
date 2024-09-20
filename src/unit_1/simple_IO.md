@@ -1,14 +1,14 @@
 # Simple I/O (Input/Output)
 
-For most of this course, we will work with the **console**. For your programs to be of more use, we need to have a way for the user to interact with them.
+For most of this course, we will work with the **terminal**. For your programs to be of more use, we need to have a way for the user to interact with them.
 
 ## 1. User Input
 
-You can ask the user for input via the console using the ``input()`` function.
+You can ask the user for input via the terminal using the ``input()`` function.
 
 For example,
 
-```python
+```python,norepl
 input("Please enter something:\n")
 ```
 
@@ -20,7 +20,7 @@ The user can then enter something. Try this in **main.py**
 
 The above code does not store the input that the user enters. To do this you need to assign it to a **variable**. Update **main.py** as follows:
 
-```python
+```python,norepl
 input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 ```
@@ -31,7 +31,7 @@ You can think of ``input_string`` as a box that stores the input from the user. 
 
 The line,
 
-```python
+```python,readonly
 print(f"You entered - {input_string}")
 ```
 
@@ -43,7 +43,7 @@ We will discuss **variables** and **f-strings** a lot more in the next unit.
 
 Whenever you get input from the user, it will be of type ``str``. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an ``int`` using the ``int()`` function.
 
-```python
+```python,norepl
 input_string = input("Please enter a number:\n")
 x = int(input_string)
 print(f"{x} + 5 = {x+5}")
@@ -57,7 +57,7 @@ What happens if you don't enter a number? Copy the code into **main.py** and hav
 
 NOTE: We could have done the casting in one line.
 
-```python
+```python,norepl
 x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 ```
@@ -80,6 +80,8 @@ Please enter a whole number:
 10
 10x10 = 100
 ```
+
+I have seen students try to solve this with an ``if`` statement (we haven't even introduced this yet!). Please don't do this, your program should handle any number and print out the result of multiplying it by ``10``. The two examples above are just two particular cases.
 
 HINT: You will need to cast the input to an ``int``.
 
