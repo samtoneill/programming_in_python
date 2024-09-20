@@ -226,11 +226,11 @@
 <p>So as not to break this great tradition, let's start our Python journey there!</p>
 <p>Python lets you output text to the <strong>Terminal</strong>.</p>
 <p>You can output a piece of text using the <code>print()</code> function (more on functions later in the course).</p>
-<p>Normally our python program will have a <strong>main.py</strong> source file or "script" which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the <strong>.py</strong> extension.</p>
-<p>For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of <strong>main.py</strong>.</p>
+<p>Normally we will write out python programs in a source file (script) named <strong>main.py</strong> which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the <strong>.py</strong> extension.</p>
+<p>For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of naming it <strong>main.py</strong>.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the terminal by putting the following line into <strong>main.py</strong>.</p>
-<div class="repl" data-id="9b153755-363f-4cc0-b4bd-d25c0da8aa4a" data-readonly="true" data-lang="python">
+<div class="repl" data-id="71786818-cc32-4938-b95c-819ec701fbaa" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Hello World!")
@@ -240,18 +240,18 @@
 <p><img src="unit_1/assets/run.png" alt="Run Button" /></p>
 <p>You should then see <code>Hello World!</code> outputted to the <strong>terminal</strong>.</p>
 <h3 id="11-wow-what-just-happened"><a class="header" href="#11-wow-what-just-happened">1.1 Wow! What Just Happened?</a></h3>
-<p>So, when you hit the run button, Python ran your code and outputted it to the <strong>Terminal</strong>. Without getting into the execution model, it essentially converted the code from <strong>main.py</strong> into something that could then be executed on a computer.</p>
+<p>When you hit the "Run" button, Python reads your code from <code>main.py</code> and immediately executes it, showing the result in the terminal. Python is an interpreted language, which means that you don’t need to compile your code before running it.</p>
 <p>If you would like to execute <strong>main.py</strong> manually without the run button. Go to the <strong>Terminal</strong> and type:</p>
 <pre><code>python main.py
 </code></pre>
 <p>This will then convert your code for execution and then run it.</p>
-<h3 id="12-a-note-on-tasks"><a class="header" href="#12-a-note-on-tasks">1.2 A note on TASKs</a></h3>
-<p>Throughout this course, you will see TASKs (like the one below). These are tasks that you should complete. Note that some tasks will invariably be harder than others, so my advice is to make sure you complete the simple ones, even if you are struggling with a harder task.</p>
+<h3 id="12-tasks"><a class="header" href="#12-tasks">1.2 Tasks</a></h3>
+<p>Throughout this course, you'll encounter tasks that you should complete. These are practical exercises designed to reinforce the concepts you've just learned. Some tasks will be more challenging than others, so focus on completing the easier ones before tackling the harder ones.</p>
 <p>A <strong>TASK</strong> will always look like the one given below.</p>
 <p><strong>TASKs</strong> will normally appear at the bottom of the page</p>
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Create a Python program that outputs <code>"Hello World! is cool!"</code> to the <strong>Terminal</strong></p>
+<p>Create a Python program that outputs <code>"Hello World! is cool!"</code> to the <strong>Terminal</strong> using the <code>print()</code> function.</p>
 <!-- Custom REPL Script -->
 <script>
   document.querySelectorAll(".repl").forEach((replElement) => {
@@ -326,78 +326,75 @@
   }
 </style>
 <h1 id="comments"><a class="header" href="#comments">Comments</a></h1>
-<p>In programming languages sometimes it is important to provide comments in your code for either yourself or other people who are going to read your source code.</p>
-<p>Comments are not interpreted by Python and therefore do not affect the running of your code.</p>
-<p>There are two types of comments</p>
+<p>In programming, it is important to provide comments in your code to explain what you're doing. This is helpful for both yourself and others who might read your code later.</p>
+<p>Comments are not interpreted by Python, so they don't affect how your code runs. Python supports two types of comments:</p>
 <ul>
 <li>Single Line Comments</li>
-<li>Multiline Comments</li>
+<li>Multiple Single-Line Comments</li>
 </ul>
 <h2 id="1-single-line-comments"><a class="header" href="#1-single-line-comments">1. Single Line Comments</a></h2>
-<p>Single line comments start with a <code>#</code> (hash). For example:</p>
-<div class="repl" data-id="3219f2a0-1686-480e-9eb5-b8ea5a2c7c20" data-readonly="true" data-lang="python">
+<p>Single-line comments start with a <code>#</code> (hash symbol). Everything following the <code>#</code> on that line will be ignored by Python. For example:</p>
+<div class="repl" data-id="50b11a96-3b9a-41e4-86b9-6a0475ed318b" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
-<pre><code class="language-python"># This is a single-line comment (This won't run). The line below will.
+<pre><code class="language-python"># This is a single-line comment (This won't run).
 print("I am learning about comments")
 </code></pre>
-<p>Note that the colour of the comment is different to the colour of the code.</p>
-<h2 id="2-multiline-comments"><a class="header" href="#2-multiline-comments">2. Multiline Comments</a></h2>
-<p>Unlike many languages, Python does not have multiline comments. If you wish to block out multiple lines you should use the <code>#</code> for each line For example:</p>
-<div class="repl" data-id="c540a1bb-8701-4de9-9933-374556722856" data-readonly="true" data-lang="python">
+<p>Notice that comments are usually shown in a different color in your code editor.</p>
+<h2 id="2-multiple-single-line-comments"><a class="header" href="#2-multiple-single-line-comments">2. Multiple Single-Line Comments</a></h2>
+<p>Python doesn't have a specific syntax for multiline comments. Instead, to comment out multiple lines, you need to place a <code>#</code> at the start of each line. For example:</p>
+<div class="repl" data-id="e08f9eb5-d3c4-4f30-870f-9400a148ffda" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
-<pre><code class="language-python"># This is a single-line comment (This won't run). 
-# This is also a single-line comment
+<pre><code class="language-python"># This is a single-line comment.
+# This is also a single-line comment.
 print("I am learning about comments")
 </code></pre>
-<p>If you highlight a block of code and press <code>Ctrl</code> + <code>/</code> it will turn each of the lines into a comment.</p>
-<p><em><strong>Note - it is possible to use multiline strings that are triple-quoted to do something like multiline commenting; however, these are actually docstrings (more about this later on). DO NOT DO THIS!</strong></em></p>
+<p>If you highlight multiple lines of code and press <code>Ctrl + /</code> (or <code>Cmd + /</code> on macOS), the editor will automatically add a <code>#</code> at the start of each line, turning them into comments.</p>
+<p>Note: While you might see triple quotes (<code>'''</code> or <code>"""</code>) used for what looks like multiline comments, these are actually docstrings used to document functions or classes. They should not be used for regular comments.</p>
 <h2 id="3-a-note-on-using-comments"><a class="header" href="#3-a-note-on-using-comments">3. A Note on Using Comments</a></h2>
-<p>There is a lot of debate about when to comment. Some are personal preferences and you will find that every programmer probably does it differently. My basic advice is this.</p>
-<h3 id="31-comment-when-it-is-useful"><a class="header" href="#31-comment-when-it-is-useful">3.1 Comment When it is Useful.</a></h3>
-<p>For example, the following is not useful:</p>
-<div class="repl" data-id="14d429f1-520d-4aef-a0d4-b6d9ce7638de" data-readonly="true" data-lang="python">
+<p>There is some debate about how often to comment, and different programmers have different styles. Here's some basic advice:</p>
+<h3 id="31-comment-when-its-useful"><a class="header" href="#31-comment-when-its-useful">3.1 Comment When It’s Useful</a></h3>
+<p>For example, this comment is not useful:</p>
+<div class="repl" data-id="acab7d05-917c-40df-9be2-6751f83a2f39" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This line prints out Hello World!
 print("Hello World!")
 </code></pre>
-<p>What is the point, everyone knows what this line does!</p>
-<p>Commenting when it is not obvious what a piece of code does is useful!</p>
+<p>Everyone can see what the code does, so this comment doesn’t add value. Only comment when it's not obvious what a piece of code does.</p>
 <h3 id="32-be-professional"><a class="header" href="#32-be-professional">3.2 Be Professional</a></h3>
-<p>Your comments reflect on you, someone reading it may make a judgement about you based on your comments. For example, don't do the following:</p>
-<div class="repl" data-id="66817b3f-8f31-4166-ae07-154b368f2853" data-readonly="true" data-lang="python">
+<p>Your comments reflect on you, especially if others are reading your code. Avoid unprofessional comments, like:</p>
+<div class="repl" data-id="dcc0f0ca-98d9-44be-a7ab-76ce10d94ca2" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This code sucks!
 print("Hello World!")
 </code></pre>
-<p>or</p>
-<div class="repl" data-id="e2b9e536-e31b-4bff-b582-54f5f0275c50" data-readonly="true" data-lang="python">
+<p>or:</p>
+<div class="repl" data-id="69873fb1-8c64-4c33-acce-d21df2fe8a1f" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># Workaround for Tyrion being a traitor and going off with that dragon lady!
 print("Hello World!")
 </code></pre>
-<h3 id="33-keep-comments-brief-and-use-multiple-lines"><a class="header" href="#33-keep-comments-brief-and-use-multiple-lines">3.3 Keep Comments Brief and Use Multiple Lines</a></h3>
-<p>Try to keep your comments to the point and if they are long, break them up into multiple lines.</p>
-<p>For example,</p>
-<div class="repl" data-id="16b477c3-0288-438e-a20d-57fb8148a752" data-readonly="true" data-lang="python">
+<h3 id="33-keep-comments-brief-and-clear"><a class="header" href="#33-keep-comments-brief-and-clear">3.3 Keep Comments Brief and Clear</a></h3>
+<p>Make sure your comments are concise and to the point. If you need to write a longer explanation, split it into multiple lines. For example:</p>
+<div class="repl" data-id="6b5111b5-e182-471c-9736-0095074399a3" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>would be better as</p>
-<div class="repl" data-id="6db1d38f-75a1-41bc-808b-bb81db71f637" data-readonly="true" data-lang="python">
+<div class="repl" data-id="0315930c-f22f-4db6-b724-d3da337eebe2" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># Prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>or:</p>
-<div class="repl" data-id="1324b4c5-dbaa-46a2-96f1-fa0f3973d12d" data-readonly="true" data-lang="python">
+<div class="repl" data-id="913044cf-cdd2-4aa0-84e0-53c95e9ff257" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># The following is a comment that has the following job.
@@ -406,8 +403,8 @@ print("Hello World!")
 </code></pre>
 <hr />
 <h1 id="-task--1"><a class="header" href="#-task--1">=== TASK ===</a></h1>
-<p>Copy and paste the following code into <strong>main.py</strong>.</p>
-<div class="repl" data-id="6c9841cd-66ae-491d-9a35-9f10fcb738f3" data-readonly="true" data-lang="python">
+<p>Copy and paste the following code into <strong>main.py</strong>:</p>
+<div class="repl" data-id="909a743e-a428-433f-a5bf-8c2c7f56a36a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is a single line comment in Python
@@ -419,10 +416,10 @@ print("World")
 print("with Comments")
 </code></pre>
 <ol>
-<li>Print <code>Single line comments start with #</code> to the console.</li>
-<li>Highlight lines 5-7 and use <code>Ctrl</code> + <code>/</code> to comment out the lines.</li>
+<li>Modify the code so that the first print statement outputs: <code>Single line comments start with #</code>.</li>
+<li>Highlight lines 5-7 and press <code>Ctrl + /</code> (or <code>Cmd + /</code> on macOS) to comment out those lines.</li>
 </ol>
-<p>Your final output should look like this.</p>
+<p>Your final output in the terminal should look like this:</p>
 <pre><code>Single line comments start with #
 </code></pre>
 <!-- Custom REPL Script -->
@@ -502,8 +499,8 @@ print("with Comments")
 <p>To do anything useful in our programs, Python will need to represent data such as numbers, words and booleans. We will learn more about these in Units 2 and 3.</p>
 <p>For now we will introduce the most common 4 built-in data types.</p>
 <h2 id="1-objects-and-types"><a class="header" href="#1-objects-and-types">1. Objects and Types</a></h2>
-<p>In Python, we will work with <strong>objects</strong>. Every <strong>object</strong> has a <strong>type</strong> that tells the program what can be done with the <strong>object</strong>. Python has a number of built-in <strong>data types</strong> which Python uses internally to represent data.</p>
-<p>We will look at 4 of these <strong>data types</strong> to start. We will cover more later in the course as we progress.</p>
+<p>In Python, everything you work with is an <strong>object</strong>. An object can be a number, a word, or any other type of data. Each object has a specific <strong>type</strong>, which tells Python what kind of data it is and what operations can be done with it.</p>
+<p>Python has several built-in <strong>data types</strong>, which it uses to represent data internally. We'll start by looking at four common ones:</p>
 <div class="table-wrapper"><table><thead><tr><th>Data Type</th><th>Description</th></tr></thead><tbody>
 <tr><td><code>int</code></td><td>An integer. This is a whole number, it can be positive, negative or zero. e.g. <code>5</code></td></tr>
 <tr><td><code>float</code></td><td>A decimal number. e.g. <code>3.14</code></td></tr>
@@ -511,8 +508,8 @@ print("with Comments")
 <tr><td><code>bool</code></td><td>The values <code>True</code> or <code>False</code>. Used to make decisions, more in Unit 3</td></tr>
 </tbody></table>
 </div>
-<p>A very useful function in python that we can use is <code>type()</code>. This lets us ask Python what the <strong>type</strong> of an <strong>object</strong> is.</p>
-<div class="repl" data-id="304db8c1-2060-4812-b454-41a4222edd69" data-readonly="true" data-lang="python">
+<p>A very useful function in python that we can use is <code>type()</code>. The <code>type()</code> function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.</p>
+<div class="repl" data-id="e5d06160-d019-41a0-8715-3435efd69bfa" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = type(10)
@@ -520,7 +517,7 @@ print(x)
 </code></pre>
 <p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
 <p>You could do this in one line like so.</p>
-<div class="repl" data-id="775da301-afd3-4146-abe4-e929a3697785" data-readonly="true" data-lang="python">
+<div class="repl" data-id="88444eeb-4d1d-4efd-8832-54de198f6815" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(type(10))
@@ -531,21 +528,21 @@ print(x)
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
-<div class="repl" data-id="696022d1-c9a9-4771-8ce5-276de4d81f21" data-readonly="true" data-lang="python">
+<div class="repl" data-id="9f2a663f-2843-42bb-b257-a484066b2717" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 10.3
 print(x)
 print(type(x))
 </code></pre>
-<div class="repl" data-id="30a531ad-cbbc-4b32-93ed-2e789b0b2478" data-readonly="true" data-lang="python">
+<div class="repl" data-id="2b450ce9-a4a5-4693-ab84-93e4b9c57df1" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = "This is a string"
 print(x)
 print(type(x))
 </code></pre>
-<div class="repl" data-id="d83a7ea4-0ec4-4fbf-956b-f0b4e006720b" data-readonly="true" data-lang="python">
+<div class="repl" data-id="a05879b2-2da8-47e9-a889-ab31dbe7729c" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = True
@@ -556,7 +553,7 @@ print(type(x))
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
 <p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
-<div class="repl" data-id="0e268508-b5cc-45d4-986c-272b156dd126" data-readonly="true" data-lang="python">
+<div class="repl" data-id="60df8736-c623-4a71-be62-9d67fa8a466f" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 10 + 5              # new object 15 assigned to x
@@ -566,7 +563,7 @@ print(type(x))          # prints out &lt;class 'int'&gt;
 <p>to create a new object <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>.</p>
-<div class="repl" data-id="c3947b8c-e81a-42ac-aeb9-d193efc878d2" data-readonly="true" data-lang="python">
+<div class="repl" data-id="98fa223e-3834-4ca2-9e8e-c0fb2e94af6d" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
@@ -575,11 +572,10 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 </code></pre>
 <p>This will return <code>True</code>. Python knows how to test whether two numbers are equal and returns you a new <strong>object</strong> of type <code>bool</code>.</p>
 <p>We will cover operators for numbers, strings, and bools in their respective lessons in this unit.</p>
-<hr />
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
 <p>Try typing the following into the <strong>main.py</strong> and running:</p>
-<div class="repl" data-id="d3d3361f-b835-4069-81c4-c774c6efdd21" data-readonly="true" data-lang="python">
+<div class="repl" data-id="2803e5d9-23de-42a8-a159-802ca8e65261" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">help(str)
@@ -684,7 +680,7 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <p>It means you have entered something that Python does not understand, this is commonly a spelling mistake or something you have missed.</p>
 <p><strong>NOTE: Always pay attention to the error message, it is telling you what is wrong with your code!</strong></p>
 <p>Try running the following code:</p>
-<div class="repl" data-id="4f7fe0fc-b0bf-4291-b013-19fb2a9974a7" data-readonly="true" data-lang="python">
+<div class="repl" data-id="4936db00-ecb4-4c8b-beaa-6c2b0ff1c49a" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(hello world)
@@ -699,7 +695,7 @@ SyntaxError: invalid syntax
 <p>A <code>NameError</code> occurs when a local or global name is not found. This refers to variables, functions, and other things like modules and classes.</p>
 <p>Basically, Python reserves particular words such as <code>print</code>.</p>
 <p>Try running the following code:</p>
-<div class="repl" data-id="3cc4445d-f729-4ed0-8203-96db40a5e982" data-readonly="true" data-lang="python">
+<div class="repl" data-id="57ce8acb-874b-4203-ac4a-2894a7116f78" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">printf("Hello World!")
@@ -712,7 +708,7 @@ NameError: name 'printf' is not defined
 <h2 id="3-typeerror"><a class="header" href="#3-typeerror">3. TypeError</a></h2>
 <p>A <code>TypeError</code> occurs when the data types of objects in an operation are invalid. For example, trying to divide a number by a string.</p>
 <p>Try running the following code:</p>
-<div class="repl" data-id="6bb2a999-8939-4b58-b381-44e2bc930d82" data-readonly="true" data-lang="python">
+<div class="repl" data-id="d5ca1c5b-5ded-4baa-b64d-98e67f62b7d4" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">100/"5"
@@ -846,7 +842,7 @@ print(int1 / int2)
 <hr />
 <h1 id="-task--4"><a class="header" href="#-task--4">=== TASK ===</a></h1>
 <p>Copy and paste this code into <strong>main.py</strong>.</p>
-<div class="repl" data-id="7a1ad6d6-74cc-4879-9f35-fec8036aadaf" data-readonly="true" data-lang="python">
+<div class="repl" data-id="b87eb079-09fd-4bc7-af91-ece8a06e7ea6" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This line is not indented properly. Fix this
@@ -862,7 +858,7 @@ print("Hello World!"  )
 <p>Run the code, and you will see an <code>IndentationError</code> exception on line 2.</p>
 <p>This is due to the whitespace at the beginning of the line.</p>
 <p>Fix this.</p>
-<p><em><strong>NOTE: You will also see that the code has a red squiggly line. This is highlighting an error!</strong></em><!-- Custom REPL Script --></p>
+<p><em><strong>NOTE: You may also see that the code has a red squiggly line. This is highlighting an error!</strong></em><!-- Custom REPL Script --></p>
 <script>
   document.querySelectorAll(".repl").forEach((replElement) => {
     const iframeElement = replElement.querySelector("iframe");
@@ -1043,7 +1039,7 @@ print(f"You entered - {input_string}")
 <p>Now the input is stored in the <strong>variable</strong> <code>input_string</code> and we can use it in our program.</p>
 <p>You can think of <code>input_string</code> as a box that stores the input from the user. We can then get the contents of the box at different points of our program.</p>
 <p>The line,</p>
-<div class="repl" data-id="124694a8-156d-4710-8e64-988059ee6e83" data-readonly="true" data-lang="python">
+<div class="repl" data-id="ae9c6596-3828-489f-af55-f696379bc9ad" data-readonly="true" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(f"You entered - {input_string}")
