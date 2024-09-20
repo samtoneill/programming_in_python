@@ -197,7 +197,7 @@
 <h1 id="serialisation-with-json"><a class="header" href="#serialisation-with-json">Serialisation with JSON</a></h1>
 <p>OK, so imagine we have a simple student records system that uses a dictionary for storing the data. What if we would like to save this so that at a later date we can load it?</p>
 <p>For example, we might have the following data in a dictionary.</p>
-<div class="repl" data-id="7f400c3a-8566-4dcd-9a21-48e48e258d0e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="be892a2c-feb3-4ced-baf2-faac1071e9b8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">std_dict = {
@@ -211,7 +211,7 @@
 </code></pre>
 <h2 id="1-saving-and-reading-a-dictionary-with-standard-write"><a class="header" href="#1-saving-and-reading-a-dictionary-with-standard-write">1. Saving and Reading a Dictionary with Standard Write</a></h2>
 <p>We could try and do this by saving the dictionary to a txt file, for example:</p>
-<div class="repl" data-id="d10daa7b-77f4-4fb6-a2b9-bcb7a9c7258c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2803be04-8818-4ed0-8cb9-91293fafab20" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">std_dict = {
@@ -237,7 +237,7 @@ with open('std.txt', 'w') as file:
 100876543:['Patrick Merritt', 'Computer Games Programming']
 </code></pre>
 <p>We could then attempt to load this back in using something like:</p>
-<div class="repl" data-id="c3eeb7fa-317d-4b5a-978b-898fee8b9f72" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cefc5b93-6d07-44a3-aec0-f57c3ed494f5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># try and load the dictionary back into memory from std.txt
@@ -261,7 +261,7 @@ print(load_dict)
 <h2 id="2-saving-and-reading-a-dictionary-with-json-serialisation"><a class="header" href="#2-saving-and-reading-a-dictionary-with-json-serialisation">2. Saving and Reading a Dictionary with JSON Serialisation</a></h2>
 <p>Here is how we can do this in JSON though.</p>
 <p>We can first save the dictionary as JSON in the file <code>std_dict.json</code>, we will also indent the file to make it more readable.</p>
-<div class="repl" data-id="5cccc878-60c4-4840-b365-eb0fdeecd2bb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="42f4723e-1287-4421-ae0a-e77c002ccdf9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import json
@@ -307,7 +307,7 @@ with open('std_dict.json', 'w') as f:
 }
 </code></pre>
 <p>We can then load it back into memory.</p>
-<div class="repl" data-id="6d5e1e19-353f-419c-b681-321cea2d4d43" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e9805c63-776d-408d-a738-95c169878144" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import json
@@ -325,7 +325,7 @@ print(new_dict)
 <p>This should be a nice easy one.</p>
 <p>Create a <code>load()</code> function that takes in a filename and loads the data stored in the filename.</p>
 <p>Copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="2f05735b-7e25-42b8-b3fe-c008e54cf78d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="57f951ed-0532-49fc-b0ed-c9a7a1b2165b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def load(filename):

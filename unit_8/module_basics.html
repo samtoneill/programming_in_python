@@ -201,7 +201,7 @@
 <code>datetime</code> and <code>random</code>.</p>
 <h2 id="1-importing-a-module"><a class="header" href="#1-importing-a-module">1. Importing a Module</a></h2>
 <p>You ALWAYS import modules at the top of your python files!</p>
-<div class="repl" data-id="4f238210-7519-40e6-8ad5-d72d346b717c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e1d0e7cb-6927-4c5f-a966-7f4088763549" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># import the built-in maths module
@@ -211,7 +211,7 @@ print(math.pi)
 print(math.sqrt(2.78))
 </code></pre>
 <p>If you want to see what is in <code>math</code> you can type <code>help(math)</code> into the console or use Google!</p>
-<div class="repl" data-id="e2a7cc7a-b4e5-4683-ac94-890616032922" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dca0871b-d71b-46ac-8a47-bc4de86227f6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import datetime
@@ -219,7 +219,7 @@ print(math.sqrt(2.78))
 # Uses the now method in the datetime class (more on this later)
 print(datetime.datetime.now())
 </code></pre>
-<div class="repl" data-id="7f51709a-767d-4337-8e6c-eaa4f4f24f9c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="23274cf0-7afa-41e4-9be1-072d176a859d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import random
@@ -233,7 +233,7 @@ print(random.choice(mylist)) # randomly picks from mylist
 <p>Generally, unless you feel the need, don't recode something that already exists!</p>
 <h3 id="11-importing-part-of-a-module"><a class="header" href="#11-importing-part-of-a-module">1.1 Importing Part of A Module</a></h3>
 <p>We could have chosen to just import the <code>randint()</code> function,</p>
-<div class="repl" data-id="86c3eb71-5dcd-4483-8f78-bd5cca61da30" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9cf400ba-f9b4-4a95-a98a-440da5b140a7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># only import a given function
@@ -242,7 +242,7 @@ from random import randint
 print(randint(3, 9)) # rand number between 3 and 9
 </code></pre>
 <p>or multiple functions.</p>
-<div class="repl" data-id="00c18153-8f2e-40e1-8703-49417651cc30" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3482aede-7fe6-48d2-b171-2d6e12af0ad1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># only import a given function
@@ -256,7 +256,7 @@ print(choice(mylist)) # randomly picks from mylist
 <p>I would generally avoid doing this! It is harder to tell when a function has come from an external module.</p>
 <h3 id="12-renaming-a-module"><a class="header" href="#12-renaming-a-module">1.2 Renaming a Module</a></h3>
 <p>Sometimes it is useful to give a module an alias (shorten a module name). Again this is something that is done for some modules, if in doubt on how to import a module, just use Google!</p>
-<div class="repl" data-id="7dbad993-cc86-4fc4-a9d2-70fcf89e656f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4a538966-71d0-44b1-9cc1-00e82a559daa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># I wouldn't do this!
@@ -273,7 +273,7 @@ print(dt.datetime.now())
 <p>Libraries in Python are just a collection of related modules.</p>
 <p>The built-in modules are part of the Python standard library.</p>
 <p>You can install other libraries and use their modules, we have already seen the use of a 3rd party library (a very common one) called <a href="https://matplotlib.org/" title="Matplotlib - Plotting Library">Matplotlib</a>. And we used the pyplot module.</p>
-<div class="repl" data-id="26eca8e8-1fdd-4326-8dde-082a1bc01932" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cba2dcac-ddc6-4188-9fb3-9ebf026e9f25" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># import LIBRARY.MODULE as NAME
@@ -281,7 +281,7 @@ import matplotlib.pyplot as plt
 </code></pre>
 <p>Here we import the pyplot module from the matplotlib library and give it an alias (name).</p>
 <p>We also import the [numpy][4] module as <code>np</code>.</p>
-<div class="repl" data-id="64cec2be-be4d-4ab9-a969-ffbc830bec2d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0e651a78-f975-4b4f-bc5a-ea19a4f25500" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import matplotlib.pyplot as plt
@@ -304,7 +304,7 @@ plt.show()
 <p><a href="https://www.python-engineer.com/posts/base64-module/">Base64 Encoding</a></p>
 <p><a href="https://www.geeksforgeeks.org/encoding-and-decoding-base64-strings-in-python/#:~:text=In%20Python%20the%20base64%20module,strings%20isn%27t%20base64%20characters.">Encoding and Decoding Base64 Strings in Python - G4G</a></p>
 <p>Copy and paste this into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="1c10edca-e226-4a15-8988-b6a0f35026c1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="05cafa53-79b3-47c3-ab3c-dd5451fcacce" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def get_current_working_directory():

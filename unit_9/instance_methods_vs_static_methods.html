@@ -201,7 +201,7 @@
 <p>Instance methods are methods that are bound to a given instance of a class (object) and therefore have access to the instance data, the data attached to <code>self</code>.</p>
 <p>The first parameter, by convention, should be <code>self</code> which is a reference to the instance.</p>
 <p>For example,</p>
-<div class="repl" data-id="95b1d805-e4a1-4f77-a449-9e9238a8fef6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2a245c87-f3ec-4aaf-9326-135c3f934be7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -225,7 +225,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>We can also have other parameters in a method, but <code>self</code> is still the first parameter. For example, we can add another parameter <code>n</code> to <code>talk()</code>, this will actually be the first parameter of the method call.</p>
 <p>For example,</p>
-<div class="repl" data-id="85232c56-ea28-4204-bd5c-dc33a17f12f2" data-readonly="false" data-lang="python">
+<div class="repl" data-id="12635bf6-98e7-4065-bcb5-61f80ab6847d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -254,7 +254,7 @@ Hi, my name is Fidget and I am 17 years old.
 <h1 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h1>
 <p>A static method is a method that does not have access to the instance attributes, but it can access a class attribute (read-only). It is bound to the class. <strong>Therefore, we do not need an instance of the class to use the method</strong></p>
 <p>Here we have a single class attribute <code>no_pets</code> that tracks the number of pets (instances) of <code>Pet</code> created. We also create a static method called <code>print_no_pets</code>, which uses the class attribute.</p>
-<div class="repl" data-id="287c90e8-717f-4fdd-b751-a4c25ffcb963" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7403ec25-41d4-4ac7-aaf9-4dc924ce7063" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Pet:
@@ -287,7 +287,7 @@ if __name__ == "__main__":
 <p>Here is another example of a <code>Mathematics</code> class, normally we would do this as a module in Python, but in other languages such as Java and C#, classes like this with static methods are quite common. Normally referred to as a utility (helper) class.</p>
 <p>It is also a pretty useless class as all of these are built into Python.</p>
 <p>The point is we do not need an instance of the class to use it!</p>
-<div class="repl" data-id="2a3c8f87-9ba5-4cdd-bb3b-e6d556720702" data-readonly="false" data-lang="python">
+<div class="repl" data-id="525406e3-691c-4bc9-bbee-972d3b115085" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Mathematics:
@@ -312,14 +312,14 @@ if __name__ == "__main__":
 <p>Create a class called <code>Person</code>. This should have a <code>first_name</code>, <code>surname</code> and <code>age</code> attribute.</p>
 <p>Create a static method called <code>format_name_comma()</code>. The reason we want this to be static is we can imagine that it has a use even when we don't have an instance of the class.</p>
 <p>You should be able to invoke <code>format_name_comma()</code> as follows:</p>
-<div class="repl" data-id="4c6dd54e-d82e-4dfb-8812-afbc61a87f9d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b16bca67-0afa-4bab-8749-7f520a5fd3ef" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(Person.format_name_comma("Joe", "Bloggs")) # prints Bloggs, Joe
 </code></pre>
 <p>You should also implement the <code>__str__()</code> method which should return the formatted name using the instance attributes <code>first_name</code> and <code>surname</code>. Really you should reuse the static method <code>format_name_comma()</code> from within <code>__str__()</code>.</p>
 <p>You should then be able to run the following code.</p>
-<div class="repl" data-id="9ddbb70c-b25f-48ce-8a00-f4985d1987af" data-readonly="false" data-lang="python">
+<div class="repl" data-id="240d6eca-2175-4a8f-8355-6216cc3f78b4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">person_one = Person("Joe", "Bloggs", 27)
@@ -327,7 +327,7 @@ print(person_one) # prints Bloggs, Joe
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="06ef30cc-c3a0-478c-b8f9-c42c4c3922bb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="177aec0b-8b4d-4522-ad32-ecf9e9a298f0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Person:

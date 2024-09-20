@@ -199,7 +199,7 @@
 <p>In this lesson, we will look at reading from a simple text file (.txt).</p>
 <h2 id="1-opening-a-file"><a class="header" href="#1-opening-a-file">1. Opening a file</a></h2>
 <p>We can open a file using the following.</p>
-<div class="repl" data-id="3521dce1-7346-4229-84cd-de1372db57da" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0471cc40-2f0e-4f34-8bf9-3b33ea68495e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">open(path_to_file, mode)
@@ -211,7 +211,7 @@
 </tbody></table>
 </div>
 <p>e.g.</p>
-<div class="repl" data-id="25bbb1d7-a6ce-4171-a406-6a34efab95a1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="81779c05-b740-4c48-8e4a-76368d74f94a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># open file in write mode
@@ -221,21 +221,21 @@
 <h3 id="11-relative-and-absolute-paths"><a class="header" href="#11-relative-and-absolute-paths">1.1 Relative and Absolute Paths</a></h3>
 <p>In the above example we are using a relative path and Python will open the file based on what is known as the current working directory. This is normally the directory that the Python file (.py) is run from.</p>
 <p>It can change though. To check you can run the following (try it out).</p>
-<div class="repl" data-id="ea1cb378-becc-4cc0-9d16-d36e14ba7c91" data-readonly="false" data-lang="python">
+<div class="repl" data-id="33adc634-06c6-469d-8d48-0ac2c272d825" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import os
 print(os.getcwd()) # This uses the os module and returns the current working directory.
 </code></pre>
 <p>We could have given an absolute path e.g. <code>C:\Users\Bob\example.txt</code> if we were running our code on a windows machine and we wanted to read the file from a different directory. If you are using an absolute path on windows, because it uses a <code>\</code> (backslash) in its paths, you should but an <code>r</code> in front of it. This will tell Python not to treat the <code>\</code> as an escape character, i.e. treat it as a raw string.</p>
-<div class="repl" data-id="b388f47e-5b45-4800-98c3-9bae298bbefd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6ffa18bf-9fae-4a3f-9524-dec30c898e94" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># open file in write mode
  f = open(r"C:\Users\Bob\example.txt", "r")
 </code></pre>
 <p>Alternatively you can escape the escape characters.</p>
-<div class="repl" data-id="0cfe5a35-932f-4ff8-afd2-03d439f4ca8f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9c8ef98f-a8e3-4dae-a64a-356225edbb4d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># open file in write mode
@@ -255,7 +255,7 @@ print(os.getcwd()) # This uses the os module and returns the current working dir
 <p>You can see other file methods via this link - <a href="https://www.w3schools.com/python/python_ref_file.asp">Python File Methods</a></p>
 <h3 id="read-the-whole-contents"><a class="header" href="#read-the-whole-contents">Read the whole contents</a></h3>
 <p>We can read the whole contents of the file using the <code>read()</code> method.</p>
-<div class="repl" data-id="4ff77979-48ab-4b67-8953-d97645cb7d42" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f7fb9477-ef05-45c1-b319-97baefab09a5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">file = open("example.txt", "r")
@@ -282,7 +282,7 @@ print(lines)
 <h3 id="using-the-context-manager-with"><a class="header" href="#using-the-context-manager-with">Using the context manager <code>with</code></a></h3>
 <p>We can make sure the file is closed by using the <code>with</code> keyword.</p>
 <p><strong>I would strongly advise this.</strong></p>
-<div class="repl" data-id="75f7716f-1826-49a3-a898-2038b13b97fc" data-readonly="false" data-lang="python">
+<div class="repl" data-id="32e4241c-a1d1-4606-8ce4-5c1393da9f62" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># this loads all of the lines in the file into a list
@@ -296,7 +296,7 @@ print(lines)
 <h3 id="read-the-file-line-by-line"><a class="header" href="#read-the-file-line-by-line">Read the file line by line</a></h3>
 <p>We can also read the file line by line. The following code reads the whole content of the file and puts each line into a list.</p>
 <p>We can then iterate over the list of lines.</p>
-<div class="repl" data-id="458ea6cb-5662-431f-b17a-1318ed9ef061" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6316033b-3e63-4f5d-b491-8919610bfbd5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># this loads all of the lines in the file into a list
@@ -313,7 +313,7 @@ for l in lines:
 <p>This is fine when we have a small file, but if we have a large volume of data, we may not wish to load the entire file into memory.</p>
 <h3 id="dont-load-the-whole-file-into-memory"><a class="header" href="#dont-load-the-whole-file-into-memory">Don't load the whole file into memory</a></h3>
 <p>One way to combat this is to read the file line by line and do something with each line. Now we are not loading the whole file into memory, just a line at a time.</p>
-<div class="repl" data-id="701d1d8b-de98-468b-ba74-8ee498c20c98" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c39bea1-e86c-49a8-a197-4ec053a1c681" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># this reads the file line by line, without reading it all into memory at once
@@ -329,7 +329,7 @@ with open('example.txt', "r") as file:
 </code></pre>
 <h3 id="filenotfounderror"><a class="header" href="#filenotfounderror">FileNotFoundError</a></h3>
 <p>Opening files is a potential source of errors in your program. If the file does not exist and your try to read from it, it will throw an error.</p>
-<div class="repl" data-id="72978239-41bf-4150-bb8c-6a14037d2004" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ee28c479-2397-4ae8-b89a-6b21f4234415" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># this loads all of the lines in the file into a list
@@ -339,7 +339,7 @@ with open('example1.txt', "r") as file:
 </code></pre>
 <p>As <code>example1.txt</code> does not exist, this will throw a <code>FileNotFoundError</code>.</p>
 <p>We can deal with this error by using a <code>try..except</code></p>
-<div class="repl" data-id="3818c395-2f74-4b40-a5eb-b4b542e96645" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a7d3e265-5b25-42cf-b8df-0dd68fec9b27" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">try:
@@ -354,7 +354,7 @@ finally:
 </code></pre>
 <p>You will notice an extra keyword here, <code>finally</code>. This executes regardless of whether the try succeeds or fails. It will always run and we always want to make sure the file has been closed!</p>
 <p>However, if you use the context manager <code>with</code> then we don't need the <code>finally</code> because the <code>with</code> keyword will close the file for us if there is an error while reading.</p>
-<div class="repl" data-id="c7db9134-48bb-4f5a-83a5-4459d79a6b49" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c3a7c5c2-13e3-4550-b918-ea8e459cc328" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">try:
@@ -367,7 +367,7 @@ except FileNotFoundError:
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Amend the function <code>number_of_lines()</code> so that it reads the contents of the file stored at  <code>filename</code> and counts the number of lines in the file. It should then return this number.</p>
 <p>Copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="d923ad32-9084-4ec8-94a4-3fba137d4101" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e79ee263-1ce7-4cf5-859c-763f7d6a3f3f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def number_of_lines(filename):

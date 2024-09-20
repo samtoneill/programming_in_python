@@ -207,13 +207,13 @@
 <p>By <strong>set is mutable</strong> we mean that you can add and remove items from the set.</p>
 <p>By <strong>collection of distinct items</strong> we mean that a set cannot contain duplicates.</p>
 <p>You define a set as follows.</p>
-<div class="repl" data-id="20ae93d4-3b44-4a9e-928c-98ea20dd6784" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9d170521-f296-44d3-85e2-32c23144e7b7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_set = {"Audi", "Porsche", "Ford"}
 </code></pre>
 <p>Note that if you try and define a set with multiple items, it will only include one copy of each distinct item.</p>
-<div class="repl" data-id="2397b129-382e-43a3-bf99-f6669759b848" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3cae8449-1078-4b61-b6e9-e28fe2803a3f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_set = {"Audi", "Porsche", "Ford", "Audi"} # set is {"Audi", "Porsche", "Ford"}
@@ -222,14 +222,14 @@
 <p>There are a few things we can do to a set involving items.</p>
 <h3 id="11-is-an-item-in-the-set"><a class="header" href="#11-is-an-item-in-the-set">1.1 Is an Item in the Set?</a></h3>
 <p>The <code>in</code> keyword checks whether an item is in a given set and returns <code>True</code> or <code>False</code>.</p>
-<div class="repl" data-id="53a7a5b6-9b3a-43a9-b72c-a3c648fef954" data-readonly="false" data-lang="python">
+<div class="repl" data-id="86b53083-3c5c-45c8-a99f-9e78edaf1a07" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"Audi" in car_set  # evaluates to True
 "Skoda" in car_set # evaluates to False
 </code></pre>
 <p>Note that <code>in</code> can also  be used on lists and tuples.</p>
-<div class="repl" data-id="047fcf2c-b9e4-41c7-9b2f-aa311a86ccc1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5ed5aefa-8484-4759-9ed3-5c3a7534e2c3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_list = ["Audi", "Porsche", "Ford", "Audi"]
@@ -239,21 +239,21 @@ car_tuple = ("Audi", "Porsche", "Ford", "Audi")
 </code></pre>
 <h3 id="12-add-an-item"><a class="header" href="#12-add-an-item">1.2 Add an Item</a></h3>
 <p>You can add an item to a set by using the <code>add()</code> method.</p>
-<div class="repl" data-id="f435023d-9490-4bf1-bc5a-02366b5624c6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="298f79aa-326c-475a-b8b2-261d59208ccd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_set. add("Skoda") # set is {"Audi", "Porsche", "Ford", "Skoda"}
 </code></pre>
 <h3 id="13-remove-an-item"><a class="header" href="#13-remove-an-item">1.3 Remove an Item</a></h3>
 <p>You can remove an item in a set by using the <code>remove()</code> method.</p>
-<div class="repl" data-id="c569c033-40e2-4534-8dfd-eacef6986667" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c089e48e-55b3-4f37-99e1-3c72574c6e62" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_set. remove("Ford") # set is {"Audi", "Porsche", "Skoda"}
 </code></pre>
 <h2 id="2-looping-through-a-set"><a class="header" href="#2-looping-through-a-set">2. Looping Through a Set</a></h2>
 <p>Just like lists and tuples, you can loop through a set.</p>
-<div class="repl" data-id="80f1fac1-5aba-46d8-97b9-06af8349596c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2a097451-353f-46ba-af51-3106eb96a7e5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_set = {"Audi", "Porsche", "Ford"}
@@ -268,7 +268,7 @@ for car in car_set:
 <h2 id="3-joining-sets"><a class="header" href="#3-joining-sets">3. Joining Sets</a></h2>
 <p>You can join sets using either the <code>union()</code> or <code>intersection()</code> methods.</p>
 <p>For a mathematician, this is a very loose definition, but basically the <code>union()</code> method will include all the items that are in both sets, but not any duplicates.</p>
-<div class="repl" data-id="71d696cd-2b72-42c4-be88-092bd742019d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3c46e0dd-24b8-494e-b692-de925fc05f3b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">a = {1,2,3}
@@ -276,7 +276,7 @@ b = {1,4,5,6}
 c = a.union(b) # c now contains {1,2,3,4,5,6}
 </code></pre>
 <p>The intersection includes only the items that appear in both sets.</p>
-<div class="repl" data-id="a1d289ae-8183-4e6e-886f-aeb95174e407" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c021cf3-4176-4cbe-9dc0-56c02c86a866" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">a = {1,2,3}
@@ -290,7 +290,7 @@ c = a.intersection(b) # c now contains {1}
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Copy the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="c57f659d-6221-498e-a06c-94f95b2dc85d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2612bc7d-9a72-4768-b175-e0cb05cdcd7d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def items_in_both(a,b):

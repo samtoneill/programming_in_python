@@ -199,7 +199,7 @@
 <h2 id="1-user-input"><a class="header" href="#1-user-input">1. User Input</a></h2>
 <p>You can ask the user for input via the console using the <code>input()</code> function.</p>
 <p>For example,</p>
-<div class="repl" data-id="1d74aae8-3c8a-4ff5-8df0-f5dda539701d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6d498cb6-b3dd-459e-9c93-f8403e2f7cdb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">input("Please enter something:\n")
@@ -208,7 +208,7 @@
 <p>The user can then enter something. Try this in <strong>main.py</strong></p>
 <h2 id="2-storing-user-input"><a class="header" href="#2-storing-user-input">2. Storing User Input</a></h2>
 <p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update <strong>main.py</strong> as follows:</p>
-<div class="repl" data-id="cfcff104-e529-4650-bfe0-04f6065fcf83" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8691732f-f78a-404a-a6f9-63dd08e20e5b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">input_string = input("Please enter something:\n")
@@ -217,7 +217,7 @@ print(f"You entered - {input_string}")
 <p>Now the input is stored in the <strong>variable</strong> <code>input_string</code> and we can use it in our program.</p>
 <p>You can think of <code>input_string</code> as a box that stores the input from the user. We can then get the contents of the box at different points of our program.</p>
 <p>The line,</p>
-<div class="repl" data-id="078061b1-1a01-41d2-82f3-1436894bd4e0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dd6f04ab-73e3-4ec1-8c36-efa7da73c30c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(f"You entered - {input_string}")
@@ -226,7 +226,7 @@ print(f"You entered - {input_string}")
 <p>We will discuss <strong>variables</strong> and <strong>f-strings</strong> a lot more in the next unit.</p>
 <h2 id="3-casting-the-input"><a class="header" href="#3-casting-the-input">3. Casting the Input</a></h2>
 <p>Whenever you get input from the user, it will be of type <code>str</code>. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an <code>int</code> using the <code>int()</code> function.</p>
-<div class="repl" data-id="68d1c842-bd00-45a3-955c-3669a4eebd90" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b6f15e71-27ff-4732-85f8-a4f05563920f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">input_string = input("Please enter a number:\n")
@@ -237,14 +237,13 @@ print(f"{x} + 5 = {x+5}")
 <p>Note that the line <code>print(f"{x} + 5 = {x+5}")</code> places the contents of <code>x</code> into the curly braces.</p>
 <p>What happens if you don't enter a number? Copy the code into <strong>main.py</strong> and have a play with this.</p>
 <p>NOTE: We could have done the casting in one line.</p>
-<div class="repl" data-id="80b97038-42a2-477f-9750-92c53fff1d51" data-readonly="false" data-lang="python">
+<div class="repl" data-id="be9e1c8d-5765-4bb2-be94-f7e8b2ddda08" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 </code></pre>
 <hr />
-<blockquote>
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Create a simple program that asks the user for a number and then prints out 10 times that number</p>
 <p>If the user enters <code>3</code> the program should work as follows:</p>
@@ -258,59 +257,58 @@ print(f"{x} + 5 = {x+5}")
 10x10 = 100
 </code></pre>
 <p>HINT: You will need to cast the input to an <code>int</code>.</p>
-</blockquote>
 <!-- Custom REPL Script -->
 <script>
   document.querySelectorAll(".repl").forEach((replElement) => {
     const iframeElement = replElement.querySelector("iframe");
-<pre><code>const id = replElement.getAttribute("data-id");
-const lang = replElement.getAttribute("data-lang");
-const code = getCode(replElement.nextElementSibling);
-const readonly = replElement.getAttribute("data-readonly") === "true";
-let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
 
-const postmessage = (msg) =&gt; iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
 
-function mapTheme(bookTheme) {
-  return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-}
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
 
-function getCode(element) {
-  // remove all the boring elements
-  const code = element.cloneNode(true);
-  code.querySelectorAll(".boring").forEach((boring) =&gt; boring.remove());
-  return code.innerText.trim();
-}
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
 
-window.addEventListener("message", (event) =&gt; {
-  const repl = event.data.repl;
-  if (event.source === window || !repl) return;
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
 
-  // if the id is empty, then it's the first time the iframe is loaded
-  if (repl.id === "") {
-    postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-    return;
-  }
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
 
-  if (repl.id !== id) return;
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
 
-  // update the iframe height
-  replElement.style.height = repl.dimensions.height + "px";
-  // show the iframe and hide the pre element
-  iframeElement.classList.remove("hide");
-  replElement.nextElementSibling.style.display = "none";
-});
+      if (repl.id !== id) return;
 
-// listen to theme change
-document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) =&gt; {
-  btn.addEventListener("click", (event) =&gt; {
-    theme = mapTheme(event.target.id);
-    postmessage({ id, editor: { theme } });
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
   });
-});
-</code></pre>
-<p>});
-</script></p>
+</script>
 
                     </main>
 

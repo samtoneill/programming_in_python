@@ -203,20 +203,20 @@
 <p>By <strong>ordered</strong> we mean that the tuple has an order and it cannot be changed.</p>
 <p>By <strong>immutable</strong> we mean that the tuple cannot be added to, removed from and items cannot be changed.</p>
 <p>You define a tuple in much the same way as a list, but with round brackets, not square.</p>
-<div class="repl" data-id="a04d6cc6-039b-4947-9b51-c53625a09d34" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fc5f54bb-5305-47b3-98bc-d63fb16e3585" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_tuple = ("Audi", "Mercedes", "Ferrari")
 </code></pre>
 <h2 id="1-tuple-items"><a class="header" href="#1-tuple-items">1. Tuple Items</a></h2>
 <p>You can access tuple items using indexing, e.g.</p>
-<div class="repl" data-id="c3996226-dbd4-4be2-b88d-1f36a5218f5e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fb5475e7-bb06-4d99-b31e-fbf955e92b7e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_tuple[1]) # prints the 2nd item of the tuple, "Mercedes"
 </code></pre>
 <p>You can also use slicing and negative indexing as per lists.</p>
-<div class="repl" data-id="a39cfe65-8e5a-45cb-a50d-0b417a4e6d57" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8d80d4be-e0f0-44d0-956c-94069de421d4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(car_tuple[0:2]) # prints the 1st and 2nd items of the tuple, ("Audi", "Mercedes")
@@ -224,7 +224,7 @@ print(car_tuple[-1]) # prints the last item of the tuple, "Ferrari"
 </code></pre>
 <h2 id="2-looping-through-a-tuple"><a class="header" href="#2-looping-through-a-tuple">2. Looping Through a Tuple</a></h2>
 <p>You can loop through a tuple just like a list using a <code>for</code> loop.</p>
-<div class="repl" data-id="3d111c2a-c86f-4df6-9916-9e737e975d59" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7359bcd0-14f1-4196-92cc-afeb2d944e80" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_tuple = ("Audi", "Mercedes", "Ferrari")
@@ -238,7 +238,7 @@ for car in car_tuple:
 # Ferrari
 </code></pre>
 <p>You can also use a while loop.</p>
-<div class="repl" data-id="6b71fbd4-55e8-4019-89e1-6e7bacc5c1bd" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f4419321-fb65-4d3c-a933-2fc0f9c6a38c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_tuple = ("Audi", "Mercedes", "Ferrari")
@@ -255,7 +255,7 @@ while i &lt; len(car_tuple):
 </code></pre>
 <h2 id="3-unpacking-a-tuple"><a class="header" href="#3-unpacking-a-tuple">3. Unpacking a Tuple</a></h2>
 <p>It is often useful to unpack a tuple. This allows you to bind each item of a tuple to a variable.</p>
-<div class="repl" data-id="6cf044cd-3361-489f-acc9-3ec77f4eee14" data-readonly="false" data-lang="python">
+<div class="repl" data-id="20fcbb93-109d-4df3-8b46-921f5b1973cd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_tuple = ("Audi", "Mercedes", "Ferrari")
@@ -265,7 +265,7 @@ while i &lt; len(car_tuple):
 <p>At first you might think what the point of this is. It comes in very handy in a few circumstances. One of the main ones is with function return values.</p>
 <p>Remember that a function can only return one object, but it can return a tuple!</p>
 <p>Suppose that we want a function to computer the sum, average and the length of a list.</p>
-<div class="repl" data-id="a00ec1f8-ff5f-4770-b6d6-22fe84cb913e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3347ee44-22e8-45c4-b0eb-3f075e639bca" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def num_list_stats(num_list):
@@ -284,7 +284,7 @@ print(f"Length of list is {test_len}")
 <p>In the code above <code>num_list_stats</code> takes a list and then computes the sum, average and length of the list and returns these as a 3-tuple.</p>
 <p>The calling code unpacks this and binds it to the variables <code>test_sum</code>, <code>test_avg</code> and <code>test_len</code>.</p>
 <p>Note that you can do it without the brackets, and it looks like it is returning 3 things, it isn't it is still just a returning a <code>tuple</code>.</p>
-<div class="repl" data-id="bceaad98-9ed1-4faf-8021-380bc4764ce6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a81ff630-3258-4b64-afff-dedc372945fa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def num_list_stats(num_list):
@@ -298,7 +298,7 @@ test_list = [1,64,71,-3]
 test_sum, test_avg, test_len = num_list_stats(test_list) # call function and bind return tuple
 </code></pre>
 <p>If you aren't convinced then try this piece of code.</p>
-<div class="repl" data-id="e009f8c1-d868-43b9-b157-7d8bae988575" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f96a5d8e-3657-4244-ab66-e6af2ca50f57" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def tuple_test(x,y):
@@ -310,7 +310,7 @@ print(type(tuple_test(1,2)))    # prints &lt;class 'tuple'&gt;
 <h3 id="32-zipping-two-tuples"><a class="header" href="#32-zipping-two-tuples">3.2. Zipping Two Tuples</a></h3>
 <p>Zipping tuples together is a very useful thing to do when we want to combine tuples together and loop over them.</p>
 <p>The zip operation is demonstrated by the following code snippet. Note both must be the same length.</p>
-<div class="repl" data-id="a8cba6ae-e05c-4341-b009-426beb2db646" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b28ddb7b-a639-4b13-b277-3d562ccdd68a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">tuple_one = (1,2,3)
@@ -325,7 +325,7 @@ for x,y in zip(tuple_one, tuple_two):
 # 3 c
 </code></pre>
 <p>You can also zip a tuple and list.</p>
-<div class="repl" data-id="432fb21f-b653-42ae-8b86-60d051c73d70" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fb593d79-6c7a-4d85-9eba-6ef554338948" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">tuple_one = (1,2,3)
@@ -348,7 +348,7 @@ for x,y in zip(tuple_one, list_one):
 <p><a href="https://www.w3schools.com/python/python_ref_tuple.asp">W3Schools - Tuple Methods</a></p>
 <h2 id="5-what-if-i-need-to-change-a-tuple"><a class="header" href="#5-what-if-i-need-to-change-a-tuple">5. What if I Need to Change a Tuple?</a></h2>
 <p>You can do this by converting (casting) the <code>tuple</code> to a <code>list</code> using the <code>list()</code>  and <code>tuple()</code> functions.</p>
-<div class="repl" data-id="534ce829-1caf-4805-a48c-e792aedee046" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1acfc262-612d-45c5-88ad-c307f86a22b4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">car_tuple = ("Audi", "Mercedes", "Ferrari")
@@ -363,7 +363,7 @@ print(car_tuple) # prints ("Ford", "Mercedes", "Ferrari")
 <p>The function should count the number of times an item occurs in the tuple and the index (position) of the first of these occurences.</p>
 <p><code>tuple_search(t, search_item)</code></p>
 <p>For example,</p>
-<div class="repl" data-id="d41d9169-c434-4b0c-b322-fd1a21ddfe03" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3f9639b9-06ae-44ac-bf5e-fd5d4cbe3ccf" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">spaghetti_soup = ("a", "b", "g", "c", "a", "z", "g", "a", "g", "y")
@@ -371,7 +371,7 @@ tuple_search(spaghetti_soup, "g")
 </code></pre>
 <p>Should return <code>(3, 2)</code></p>
 <p>Copy and paste the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="b8d93cf1-760d-46c8-92fa-0a53b5f18a60" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9dfe643c-84c3-4447-8bfd-eeb6dad36348" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def tuple_search(t, search_index):

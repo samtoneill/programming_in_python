@@ -200,7 +200,7 @@
 <h2 id="1-basic-printing-of-strings"><a class="header" href="#1-basic-printing-of-strings">1. Basic Printing of Strings</a></h2>
 <p>Strings can be printed to the console using the python <code>print()</code> function (we will explore functions in detail later in the course).</p>
 <p>For example:</p>
-<div class="repl" data-id="9838ea6c-eee4-4afc-aa83-e356472d742a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dc9f6b5c-b040-423c-b743-6276ea504b46" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("hello world!")
@@ -210,7 +210,7 @@
 <h2 id="2-quotes"><a class="header" href="#2-quotes">2. Quotes</a></h2>
 <p>In Python strings can be enclosed in either single quotes <code>'...'</code> or double quotes <code>"..."</code></p>
 <p>For example:</p>
-  <div class="repl" data-id="7333310e-3361-49b8-aed6-87d522ddc107" data-readonly="false" data-lang="python">
+  <div class="repl" data-id="6b924b6c-4e11-4a38-8525-19f8201753f6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print('hello world!')
@@ -221,7 +221,7 @@
 <pre><code>My first program was "Hello World!" in Python
 </code></pre>
 <p>Try the following in the <strong>console</strong>.</p>
-<div class="repl" data-id="0ebbfc88-9cbf-4f71-83d8-eb2637111ca3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8b7b95d0-0b40-443d-8591-52ad27792fa5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("My first program was "Hello World!" in Python")
@@ -229,7 +229,7 @@
 <p>You will see a <code>SyntaxError: invalid syntax</code>, this is the Python interpreter telling you that it does not understand the code you have entered. If you look closely you will see that it is pointing to the <code>H</code>, the character after the second <code>""</code>. This is because it is illegal to put a double quote character <code>"</code> within a string.</p>
 <p>To fix this we need to use an <strong>escape character</strong>, in Python, this is the <code>\</code> (backslash) followed by a particular character.</p>
 <p>Amend the previous line of code to include backslashes for the quotes in the string.</p>
-<div class="repl" data-id="606f7189-df6b-4c12-a613-604c94153162" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2c45536f-f606-4e19-babb-f8b06bd01f52" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("My first program was \"Hello World!\" in Python")
@@ -245,7 +245,7 @@
 </tbody></table>
 </div>
 <p>For example,</p>
-<div class="repl" data-id="1ca6bea9-6e53-4be4-a81b-dd3a1cb261ed" data-readonly="false" data-lang="python">
+<div class="repl" data-id="29e3abf2-f655-4596-8d54-e015c0d1f0b4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("My first program was \"Hello World!\" in Python\n\nPython is cool!")
@@ -257,7 +257,7 @@ Python is cool!
 </code></pre>
 <h2 id="4-multiline-strings"><a class="header" href="#4-multiline-strings">4. Multiline Strings</a></h2>
 <p>Multiline strings let us write multiple lines in a string without escape characters or multiple print statements. In Python, they start with <code>'''</code> or <code>"""</code> and end the same way.</p>
-<div class="repl" data-id="ea6ca936-9b65-415e-a1ae-a022ffaca2c4" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fa82fb0f-ef46-4007-be01-5e69081a04d0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">numbers = '''3
@@ -275,7 +275,7 @@ print(numbers)
 </code></pre>
 <p>If you have an escape character in your multiline string and you want this to appear in the console you should escape it with another <code>\</code>.</p>
 <p>For example,</p>
-<div class="repl" data-id="a755a542-e2f9-4238-8b5a-c7773e1fa300" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1886be5a-c2fd-481a-847a-20513034c131" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print('''This is a multiline string.
@@ -292,7 +292,7 @@ The tab escape character in python is   .
 ''')
 </code></pre>
 <p>i.e. it will put a tab into the output. To get <code>\t</code> to show up you need to escape it with another <code>\</code> as follows:</p>
-<div class="repl" data-id="4efbcd13-fe7f-4c28-ad41-e9ca0d84a56e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7f21de9f-ba1a-4332-9e84-2c17610e8897" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print('''This is a multiline string.
@@ -304,7 +304,7 @@ The tab escape character in python is \\t.
 <h2 id="5-concatenating-strings"><a class="header" href="#5-concatenating-strings">5. Concatenating Strings</a></h2>
 <p>To concatenate, or combine, strings you can use the <code>+</code> operator.</p>
 <p>For example,</p>
-<div class="repl" data-id="a93fef14-3670-4f9c-87d3-d2cfd3b70f7d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5293ab7e-ad1d-4c42-8ecf-1af13d9c85bd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "Hello"
@@ -316,7 +316,7 @@ print(str1 + str2)
 <pre><code>HelloWorld!
 </code></pre>
 <p>To get the standard <code>Hello World!</code> we could do the following.</p>
-<div class="repl" data-id="13ef7d2d-9efe-4a90-a8fe-4a157353fbd6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="2c1e49f0-9eda-48a2-be35-749a43134131" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "Hello"
@@ -325,7 +325,7 @@ str2 = "World!"
 print(str1 + " " + str2)
 </code></pre>
 <p>Note that you can also just concatenate strings within the print function:</p>
-<div class="repl" data-id="b63a039c-8f0c-4211-84b2-36a0c16a2d79" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bf179f5a-c8a4-4f49-9428-108fbb20e21d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print("Hello" + " " + "World")
@@ -334,7 +334,7 @@ print(str1 + " " + str2)
 <p>We can also combine strings using the <code>format()</code> method.</p>
 <p>The <code>format()</code> method takes the passed arguments and puts them in the string where the placeholders <code>{}</code> are:</p>
 <p>For example,</p>
-<div class="repl" data-id="9fb7954f-3e44-4fe5-8d7b-b9d6af62e1f1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b78b1688-4015-4927-aaff-0f7ea4db9bf6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "string 1"
@@ -345,7 +345,7 @@ print("Hello {} and hello {}.".format(str1, str2))
 <pre><code>Hello string 1 and hello string 2.
 </code></pre>
 <p>We can also achieve this using index numbers starting at <code>{0}</code></p>
-<div class="repl" data-id="88d68874-0eda-4664-9572-a8308574b5a4" data-readonly="false" data-lang="python">
+<div class="repl" data-id="18561c9c-6f7b-4154-bfe8-48fec2bdbaf2" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "string 1"
@@ -354,7 +354,7 @@ print("Hello {0} and hello {1}.".format(str1, str2))
 </code></pre>
 <p>This is especially useful if you wish to repeat strings stored in variables.</p>
 <p>For example,</p>
-<div class="repl" data-id="0a1c821b-7cb5-4505-865a-1bf5bc27ef2d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="232bcb48-a87b-4bbb-8288-fea8c8c4c43d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "string 1"
@@ -368,7 +368,7 @@ Bye string 1 and bye string 2.
 <h2 id="7-f-strings"><a class="header" href="#7-f-strings">7. f-Strings</a></h2>
 <p>Since Python 3.6 you can use f-Strings (formatted string literals), we will use these throughout the course, but you should understand how to use the others in case someone else has written code using them.</p>
 <p>We can achieve the previous output by doing the following:</p>
-<div class="repl" data-id="cbf7ef92-746a-446e-951e-e381e9471271" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9de84438-59de-4560-a1fb-89f9fd00df69" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "string 1"
@@ -408,7 +408,7 @@ And put in new lines!
 <ol start="5">
 <li>Create the following strings and store them in the variables <code>str1</code> and <code>str2</code></li>
 </ol>
-<div class="repl" data-id="519bd442-26cf-4636-83e9-ad180fbb5e3c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f8c9a77a-eb41-4685-b6ba-4f4c78666e78" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str1 = "string 1"

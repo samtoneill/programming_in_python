@@ -198,7 +198,7 @@
 <p>This lesson will explain what <code>*args</code> and <code>**kwargs</code> are in Python.</p>
 <h1 id="1-args"><a class="header" href="#1-args">1. *args</a></h1>
 <p>Let's consider the following function.</p>
-<div class="repl" data-id="582b6bc7-4583-4c6a-8440-f48b25a0504d" data-readonly="false" data-lang="python">
+<div class="repl" data-id="68c8276d-a64c-4b2b-9017-15a4ce5cf701" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def mul(x, y):
@@ -206,7 +206,7 @@
 </code></pre>
 <p>This is a simple enough function that takes in two numbers. However, what if you would like a function that can multiply any number of numbers. e.g. <code>3 * 4 * 5 * 6</code></p>
 <p>One way of doing this is with a list.</p>
-<div class="repl" data-id="2f7ac24e-c2b3-4e3e-97c1-0184e6ec2d28" data-readonly="false" data-lang="python">
+<div class="repl" data-id="47bc946d-3fd5-4e13-9e7b-376f3e47e69d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def mul(num_list):
@@ -219,7 +219,7 @@ list_of_nums = [3,4,5,6]
 print(mul(list_of_nums)) # prints 360
 </code></pre>
 <p>This though requires that we create and pass a list of numbers, we can do it another way using <code>*args</code>.</p>
-<div class="repl" data-id="7b4113e5-bb48-474f-8378-3fd490ada3c1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="440d26a4-d05f-48fb-bb05-56327c19a7ed" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def mul(*args):
@@ -234,7 +234,7 @@ print(mul(3,4,5,6)) # prints 360
 <p>Here we use <code>*args</code> to represent any number of positional arguments. These get packed into what is known as an iterable (in this case it is a tuple) which we can then loop over. The <code>*</code> operator in front of args is known as the <strong>unpacking operator</strong>.</p>
 <p>Note that <code>args</code> is just a name, we could call this something else like <code>numbers</code>.</p>
 <p>For example:</p>
-<div class="repl" data-id="9e7c65aa-c32a-4e5d-b7f3-ff2da49a858a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e41d57d8-c76b-4927-b1a8-7bef9f880f55" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def mul(*numbers):
@@ -248,7 +248,7 @@ print(mul(3,4,5,6)) # prints 360
 </code></pre>
 <p>However, it is convention to use <code>args</code>, other programmers will understand better if you stick to this convention!</p>
 <p>Here is another example that finds the maximum from a number of numbers.</p>
-<div class="repl" data-id="53e57adb-a331-4ca5-bf21-64203d15cec8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1ceabaa2-0b36-4f4b-a377-0a3db88b7b29" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def maximum(*args):
@@ -267,7 +267,7 @@ print(max(1, 4)) # prints 4
 <p><code>**kwargs</code> is very similar to <code>*args</code> but instead of being positional arguments, it takes in keyword (named) arguments.</p>
 <p><code>**kwargs</code> will be stored in a dictionary. So you can iterate over the <code>keys()</code>, <code>values()</code> or both using <code>items()</code>.</p>
 <p>In the example below we iterate over the values. In this case the price of each item.</p>
-<div class="repl" data-id="641aca03-1647-416d-b880-73d81e409c0e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3a42f8fa-e2e1-4366-8f29-ac80e5fedd98" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def bill(**kwargs):
@@ -281,7 +281,7 @@ print(bill(banana=3, pasta=3))
 print(bill(bread=5, pasta=3, orange_juice=1, milk=1.5))
 </code></pre>
 <p>In the next example we iterate over both the item and the price using the <code>items()</code> method. Note we have renamed the keyword arguments in the function as <code>bill_items</code>. Again we can call it what we want, we just need to put the <code>**</code> unpacking operator in front.</p>
-<div class="repl" data-id="80b39926-2d3a-4e85-9346-e30e2a5f6475" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c31b6f8-1ace-4342-a3c8-9ee5424dbe0b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def bill(**bill_items):
@@ -313,7 +313,7 @@ print(bill(bread=5, pasta=3, orange_juice=1, milk=1.5))
 <h1 id="3-combining-args-and-kwargs"><a class="header" href="#3-combining-args-and-kwargs">3. Combining *args and **kwargs</a></h1>
 <p>We won't labour on this point, but you can use both in a function, but you need to get the order correct.</p>
 <p>Normally we have that positional arguments come before keyword arguments. e.g.</p>
-<div class="repl" data-id="5658486f-8640-4989-b7d7-e361d1d012ce" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fcf09678-bed2-461d-8634-fb12a28d53ce" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def my_func(x,y,z=10):
@@ -329,28 +329,28 @@ print(bill(bread=5, pasta=3, orange_juice=1, milk=1.5))
 </ol>
 <p>Here are some example function definitions that work and don't work. Try copying them into <strong>main.py</strong> and running.</p>
 <h2 id="31-correct-usage"><a class="header" href="#31-correct-usage">3.1 Correct Usage</a></h2>
-<div class="repl" data-id="9bd09b8d-e08e-4005-8ae8-96ac2606f1b5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ca8a62eb-256f-4cb1-ad27-b0b68b5f6df0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is fine
 def my_func(x, y, *args, **kwargs):
     pass
 </code></pre>
-<div class="repl" data-id="e228d931-cde4-4ad6-8dd0-71b9f599d2bb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="839b9e82-f8bb-4574-acc5-113ffcfd950c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is fine
 def my_func(x, y, *args):
     pass
 </code></pre>
-<div class="repl" data-id="8a081de4-9334-409d-9df5-4d7e2c9827d3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9d35152d-83b5-42cb-a9ec-afccb50cf04c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is fine
 def my_func(x, y, **kwargs):
     pass
 </code></pre>
-<div class="repl" data-id="aa6c63b7-3366-4ace-9400-fcca99f424d0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="78e76778-8da4-4631-8493-e87abad175dc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is fine, we now include a keyword argument z
@@ -358,28 +358,28 @@ def my_func(x, y, z=10 *args, **kwargs):
     pass
 </code></pre>
 <h2 id="32-incorrect-usage"><a class="header" href="#32-incorrect-usage">3.2 Incorrect Usage</a></h2>
-<div class="repl" data-id="ab87b60c-c378-478d-a6f1-296b8b044ee6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="58b73a02-a63b-4aee-b194-8139f3f63fe3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is NOT fine, *args before **kwargs
 def my_func(x, y, **kwargs, *args):
     pass
 </code></pre>
-<div class="repl" data-id="e48f2b3b-fddb-4463-8c76-030aa9acb0c8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="44736f6b-34c3-4b5f-a704-f7376dd5d039" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is NOT fine, *args before **kwargs
 def my_func(x, y, z=10, **kwargs, *args):
     pass
 </code></pre>
-<div class="repl" data-id="6cb2c04d-8da3-416b-a6dc-a74696d01d7b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4cd2751f-8a07-4772-85cb-fa7b531a5885" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is NOT fine, positional arguments come before *args and **kwargs
 def my_func(*args, **kwargs, x, y)):
     pass
 </code></pre>
-<div class="repl" data-id="c877bf7e-1513-4f31-a7a7-394e47ab64eb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a449b952-586e-477f-9919-667e2e1a10da" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This is NOT fine, keyword arguments come before *args and **kwargs
@@ -392,7 +392,7 @@ def my_func(x, y, *args, **kwargs, z=10):
 <p>For example for <code>James Marshall Hendrix</code> it should return <code>J.M.H</code>.</p>
 <p>Or, for John Ronald Reuel Tolkien it should return <code>J.R.R.T</code> (one <code>*args</code> to rule them all).</p>
 <p>Copy this code into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="a5e27040-f50c-4ce6-9372-1ff0136cd5cb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9d3d705e-e7e4-4cec-98c0-8fba70212476" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def initials(*args):

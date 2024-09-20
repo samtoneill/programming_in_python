@@ -197,7 +197,7 @@
 <h1 id="booleans"><a class="header" href="#booleans">Booleans</a></h1>
 <p>This lesson introduces you to the built-in data type <code>bool</code>. Booleans are essential in computer science and take on either a value of <code>True</code> or <code>False</code>.</p>
 <p><code>True</code> and <code>False</code> are keywords in Python and are used to represent their respective boolean values. You can assign them to variables, for example:</p>
-<div class="repl" data-id="64663757-65f2-4cbc-8ca6-68686178b1f9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ba8aa417-0499-4546-a955-ec4b53e0787f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">my_bool = True
@@ -228,25 +228,25 @@ type(my_bool)
 </div>
 <h3 id="13-comparing-strings"><a class="header" href="#13-comparing-strings">1.3 Comparing Strings</a></h3>
 <p>Interestingly you can also compare other objects such as <code>str</code>. The following,</p>
-<div class="repl" data-id="110af18e-4054-4ee4-8cde-a980f8c6ba35" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7346cdf9-5cb9-43cc-b21e-b04c2257609e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"held" &lt; "helm"
 </code></pre>
 <p>evaluates to <code>True</code> and,</p>
-<div class="repl" data-id="5b91c992-4c76-4dc7-9024-2051b0152bdf" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d1e6d97f-d676-449e-9b3a-bf26e5c1f52d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"help" &lt; "helm"
 </code></pre>
 <p>evaluates to <code>False</code>.</p>
 <p>Python knows how to compare the order of strings! It looks at each character in turn and compares their order in the alphabet. Try experimenting. For example, what do the following two expressions return?</p>
-<div class="repl" data-id="e2e3263c-0c05-4589-b28e-fbf3d76cf8d8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="000ed1cc-d849-4dde-bbe0-e346b121cf40" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"hel" &lt; "helm"
 </code></pre>
-<div class="repl" data-id="38682005-e66c-42e4-aa8e-1743a5abd2e6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="38195881-d9e4-455e-bdca-7145043cc4a4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"hello" &lt; "helm"
@@ -254,12 +254,12 @@ type(my_bool)
 <p>Try to reason about the answers that you get.</p>
 <h3 id="14-comparing-booleans"><a class="header" href="#14-comparing-booleans">1.4 Comparing Booleans</a></h3>
 <p>Believe it or not, you can also compare the order of Booleans.</p>
-<div class="repl" data-id="bef1793d-cb78-4bd3-9746-3126934e1e3a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="23b2761e-9cfc-4fdf-9944-fdf332fc8743" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">True &lt; False      # (Evaluates to False)
 </code></pre>
-<div class="repl" data-id="38c4e0ac-0a78-4406-8895-c29d0e8e773e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9c4a9520-6b3b-47cf-9ad0-b9455956fc0b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">False &lt; True      # (Evaluates to True)
@@ -267,7 +267,7 @@ type(my_bool)
 <p>This is because Python also represents <code>True</code> as the bit value <code>1</code> and <code>False</code> as the bit value <code>0</code>. Now the above should make sense!</p>
 <h3 id="15-comparing-different-types"><a class="header" href="#15-comparing-different-types">1.5 Comparing Different Types</a></h3>
 <p>Do you know how to order the <code>str</code> <code>"hello"</code> and the <code>int</code> <code>10</code>? I don't and neither does Python.</p>
-<div class="repl" data-id="bd7da4fb-bc45-4744-95b2-31130543bb50" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f9560125-48ec-4e7e-b09f-360517666743" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">"hello" &lt; 10
@@ -276,13 +276,13 @@ type(my_bool)
 <pre><code>TypeError: '&lt;' not supported between instances of 'str' and 'int'
 </code></pre>
 <p>Two objects you can mix are numbers (<code>int</code> and <code>float</code>),</p>
-<div class="repl" data-id="8b07ed45-5c03-4170-95dc-ae34c059f323" data-readonly="false" data-lang="python">
+<div class="repl" data-id="aafaa190-42fb-4d12-91ec-5cec514da19e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">4 &lt; 5.6       # (Evaluates to True)
 </code></pre>
 <p>and numbers and booleans (<code>bool</code>),</p>
-<div class="repl" data-id="8fc76213-c167-42d8-9215-ff33e43082a6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="60b1511d-6473-426f-9e6b-0ed4ff2dc502" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">4 &lt; True      # (Evaluates to False)
@@ -313,7 +313,7 @@ type(my_bool)
 </div>
 <h3 id="21-evaluating-a-complicated-boolean-expression"><a class="header" href="#21-evaluating-a-complicated-boolean-expression">2.1 Evaluating a Complicated Boolean Expression</a></h3>
 <p>The table gives quite a complicated expression for the <code>not</code> example.</p>
-<div class="repl" data-id="b28616a5-3b95-450b-9db7-ba21b4cc5216" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e94d583f-88be-4291-929e-2d0c17e1b3c3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">not(x &lt; 5 and x &lt; 10)
@@ -361,7 +361,7 @@ True
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>For this program you should fix the single line instructed. You should also just run the tests directly to see if it works</p>
 <p>Copy the following code into <strong>main.py</strong>.</p>
-<div class="repl" data-id="f18e4d09-9673-45f1-9b20-3fe13b81585f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bec5ce58-90d6-4741-835f-c7b1fed81c86" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># DO NOT TOUCH THESE LINES. THEY ARE USED BY THE TESTS

@@ -197,7 +197,7 @@
 <h1 id="while-loops"><a class="header" href="#while-loops">While Loops</a></h1>
 <p>A while loop lets us execute a series of statements as long as the condition (boolean expression) remains <code>True</code>.</p>
 <p>A while loop has the basic structure:</p>
-<div class="repl" data-id="dc101a28-c983-41ca-8e85-f3850287312a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="961fcb39-5d56-4314-b3ea-7386eeaa7f80" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">while &lt;condition&gt;:
@@ -206,7 +206,7 @@
 <h2 id="1-while-loop-using-a-counter"><a class="header" href="#1-while-loop-using-a-counter">1. While Loop Using a Counter</a></h2>
 <p>A good portion of the <code>while</code> loops that you write will involve a counter variable.</p>
 <p>The following example demonstrates a basic while loop that prints out the numbers <code>1</code> - <code>5</code>:</p>
-<div class="repl" data-id="8081d05b-fb09-4f60-a72c-c96e398a3c71" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d207f833-3bd4-40a9-8f1b-29492acb6917" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">i = 1 # Define a variable i and bind the value 1 to it
@@ -223,7 +223,7 @@ print("Program has ended!")
 <p><img src="assets/while_gif.gif" alt="While loop animation" /></p>
 <h2 id="2-while-loop-using-a-boolean-variable"><a class="header" href="#2-while-loop-using-a-boolean-variable">2. While Loop Using a Boolean Variable</a></h2>
 <p>Consider the following program which just keeps asking the user for a number until they enter a <code>0</code>. Then the program ends.</p>
-<div class="repl" data-id="234bea3e-34e7-44b6-be43-c399fcb16b8a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bf283bbe-9717-4904-9a8c-f7a9d0f0de61" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># loop until the user enters 0
@@ -239,7 +239,7 @@ print("Program has ended!")
 </code></pre>
 <p>We can rewrite this program by using a <code>bool</code> variable (<code>program_over</code>) which keeps track of whether the <code>while</code> loop should continue or stop.</p>
 <p>After a number is entered, we use an <code>if</code> statement to test if the number entered was <code>0</code>, if it was, then we set <code>program_over</code> to <code>True</code>. This will then stop the <code>while</code> loop and the program will end.</p>
-<div class="repl" data-id="65d68924-2273-4035-8f9f-5029f88e8be8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8681a14f-bf33-4370-bb2d-7964763d6c00" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># loop until the user enters 0
@@ -256,7 +256,7 @@ print("Program has ended!")
 </code></pre>
 <h2 id="3-non-terminating-while-loop"><a class="header" href="#3-non-terminating-while-loop">3. Non-terminating While Loop</a></h2>
 <p>Now consider the code if you forget to increment (add to) <code>i</code>.</p>
-<div class="repl" data-id="514dfa49-ced9-40ce-b9de-f959d5708ae7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7b5cc838-7732-4e2e-a809-0644be000660" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">i = 1 # Define a variable i and bind the value 1 to it
@@ -271,7 +271,7 @@ while i &lt; 6:
 <h2 id="4-nested-while-loops"><a class="header" href="#4-nested-while-loops">4. Nested While Loops</a></h2>
 <p>Just like <code>if</code> statements, we can nest loops.</p>
 <p>The following program shows an outer and an inner loop. This prints out the multiplication table.</p>
-<div class="repl" data-id="8f626eea-58aa-4631-ba4c-a5b6c70a6ae5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a028b7df-7e98-43c5-9c53-da44eda6458c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">i = 1
@@ -285,7 +285,7 @@ while i &lt; 13:
 <p>The outer loop has a counter variable <code>i</code> and the inner loop has a counter variable <code>j</code>. Below is a flow diagram of the program.</p>
 <p><img src="assets/while_multiplication_flow.png" alt="While loop multiplication flow" /></p>
 <p>The following is of an animation of a similar program (below), but the conditions are changed to allow us to visualise it quicker.</p>
-<div class="repl" data-id="5aee77aa-abb8-45bb-975c-8e375e8f6f08" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f009c162-250b-4dba-b218-1f367c2a67ba" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">i = 1

@@ -201,7 +201,7 @@
 <h2 id="1-creating-a-module"><a class="header" href="#1-creating-a-module">1. Creating a Module</a></h2>
 <p>You will see in the file explorer a file called <strong>calculator1.py</strong></p>
 <p>This includes two functions and a variable:</p>
-<div class="repl" data-id="cccb1d51-5a03-412c-ab92-44cc8976732a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7ba128c3-fc0b-45e1-b8c5-e880974daec4" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># calculator1.py
@@ -217,7 +217,7 @@ def mul(x,y):
 </code></pre>
 <p>Please have a look at the file for yourself.</p>
 <p>We can now use this file in our <strong>main.py</strong> via an import.</p>
-<div class="repl" data-id="796ff11d-75f7-4bce-a17b-cc43354c4a05" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7c8dbfcd-269a-4dc1-a4b3-dd0754907702" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># main.py
@@ -232,7 +232,7 @@ print(calc.pi)       # use the pi variable
 <p>We have used this during this module already, but now it is time to explain why.</p>
 <p>You will see two additional files called <code>calculator2.py</code> and <code>calculator3.py</code>.</p>
 <p>They both contain the following code.</p>
-<div class="repl" data-id="cfd0dca1-b40d-4914-b548-37304c046519" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f52ed376-f0f5-425f-975f-64b462400a66" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># calculator2.py
@@ -245,7 +245,7 @@ print("For example we might like to test the add function")
 print(add(3, 4))
 </code></pre>
 <p>The difference is that <code>calculator3.py</code> has this code contained within the <code>if __name__ == "__main__"</code> block.</p>
-<div class="repl" data-id="dcf2eb27-b530-4274-8571-dbabdad1a518" data-readonly="false" data-lang="python">
+<div class="repl" data-id="06af8a26-057e-4f10-be83-06eb5ddfb35a" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># calculator3.py
@@ -270,7 +270,7 @@ is used to keep track of the names of the files that are being run and imported.
 <p>What this does is tell python only to run that block of code if you are running <code>calculator3.py</code>.</p>
 <p>Why do this?</p>
 <p>Well, try importing <code>calculator2.py</code> and using it.</p>
-<div class="repl" data-id="551a19af-8042-4534-a550-dc2c462576bb" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a8511b27-d2b0-4aab-b30c-ed4c37159f06" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import calculator2 as calc
@@ -289,7 +289,7 @@ For example, we might like to test the add function
 </code></pre>
 <p>Oh, dear! It printed out the code that is contained at the bottom of the file as well, really we just wanted to use the functions.</p>
 <p>Now try it with <code>calculator3.py</code>:</p>
-<div class="repl" data-id="b834a2c7-5f95-4e42-9891-ec41d44c85ef" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e3570060-3f30-4a06-b0ea-8cfdbf2e97ce" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import calculator3 as calc
@@ -320,21 +320,21 @@ For example, we might like to test the add function
 <p>Create a new file called <strong>hello.py</strong></p>
 <p>Your module should include two functions called <code>hello()</code> and <code>goodbye()</code> which take in a name and returns a string.</p>
 <p>For example, <code>hello()</code> should operate as follows.</p>
-<div class="repl" data-id="dae14621-07bc-4b70-b941-e68f557c2ca7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3cd9c983-abcf-4730-935c-733f1ef7cd5b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">hello("Joe") # returns "Hello Joe"
 print(hello("Joe")) # prints Hello Joe
 </code></pre>
 <p>And, <code>goodbye()</code> should operate as follows.</p>
-<div class="repl" data-id="369fb0d1-7e38-41eb-9f99-80c1b5aa3855" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b927a7e5-7568-45bb-b582-8f60c332a948" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">goodbye("Joe") # returns "Goodbye Joe"
 print(goodbye("Joe")) # prints Goodbye Joe
 </code></pre>
 <p>I have included this code that you can use in <strong>main.py</strong> to test your module.</p>
-<div class="repl" data-id="8e7ac647-88fe-4dec-8b49-a3e31448ffee" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d6349188-f607-4fb1-8b0b-03c3885d268c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># main.py

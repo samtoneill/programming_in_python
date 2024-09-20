@@ -206,7 +206,7 @@
 <p>In essence it is a way of packaging up bits of code for reuse or to make your program more readable.</p>
 <h2 id="1-defining-a-function-in-python"><a class="header" href="#1-defining-a-function-in-python">1. Defining a Function in Python</a></h2>
 <p>We define a function using the keyword <code>def</code>, a function name, and the function parameters. We then write the code the function performs in the function body.</p>
-<div class="repl" data-id="14875dba-4f8d-408b-b813-619c12b984f9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="dc683ba6-a97b-4236-b9e9-685595ef3bf2" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def function_name(&lt;formal parameters&gt;):
@@ -214,7 +214,7 @@
 </code></pre>
 <p>The easiest way to demonstrate a function is by an example.</p>
 <p>Our first function will just add 5 to the input</p>
-<div class="repl" data-id="f43d2858-dd28-4d49-b4d2-3ce468f137d0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="20ed831a-d3cd-42b7-89ef-37e22ae9e889" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five(x):
@@ -224,7 +224,7 @@
 <h2 id="2-calling-a-function-in-python"><a class="header" href="#2-calling-a-function-in-python">2. Calling a Function in Python</a></h2>
 <p><code>add_five()</code> is now a function that you can call with different values of <code>x</code>. e.g. <code>add_five(10)</code></p>
 <p>Try running the following code in <strong>main.py</strong>,</p>
-<div class="repl" data-id="ef45ecbe-ac5f-454e-ba06-b49dbc5391d8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3a264d45-e4c6-4f44-9d89-f8f0b9a76b2c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five(x):
@@ -240,7 +240,7 @@ print(result)      # this prints the value of result
 <p><img src="assets/function_call_animation.gif" alt="Function Call Visualisation" /></p>
 <p>You can visualise this yourself on <a href="https://pythontutor.com/">Python Tutor</a>.</p>
 <p>Note that we could have called this function twice.</p>
-<div class="repl" data-id="96075d54-5fe5-4053-87c1-b7560171deb0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c9dc77bc-1475-4326-b9a5-6c018b6d5464" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five(x):
@@ -258,7 +258,7 @@ print(result_two)      # this prints the value in result_two
 <p>as the output.</p>
 <h3 id="21-define-a-function-before-you-call-it"><a class="header" href="#21-define-a-function-before-you-call-it">2.1 Define a Function Before You Call It</a></h3>
 <p>Now try the following,</p>
-<div class="repl" data-id="77a501ed-ddbf-4c64-b25a-4a57e64e690e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f1c0d8e0-0ac1-4d5d-9ad6-2fd3cc0d974d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">result = add_five(10)
@@ -270,7 +270,7 @@ def add_five(x):
 <p>and you will get <code>NameError</code>. This is because the function has not yet been defined, i.e. it is below the function call. Python does not know about that name.</p>
 <h3 id="22-order-of-precedence"><a class="header" href="#22-order-of-precedence">2.2 Order of Precedence</a></h3>
 <p>We can also do more interesting things like:</p>
-<div class="repl" data-id="2547d862-822a-48e9-9feb-8f6ad3095c34" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f4dd35d7-5627-472b-bb25-4315d5709f09" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_five(x):
@@ -283,7 +283,7 @@ print(result) # prints 180
 <p>This is because other than parentheses <code>()</code>, function calls have higher precedence than everything else in Python.</p>
 <h3 id="23-multiple-return-statements"><a class="header" href="#23-multiple-return-statements">2.3 Multiple Return Statements</a></h3>
 <p>Consider the following function.</p>
-<div class="repl" data-id="697cac5d-a6f5-4db8-b0fe-1e929c427d29" data-readonly="false" data-lang="python">
+<div class="repl" data-id="f9266672-61eb-4604-84ce-e9eba5957db3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def greater_than_five(x):
@@ -299,7 +299,7 @@ if __name__ = "__main__":
 <p>Here we use an <code>if</code> statement to test whether <code>x</code> is greater than <code>5</code>, if it is the function returns <code>True</code>, otherwise it returns <code>False</code>.</p>
 <p>This is a key point, although your function can only return one output, it can have more than one <code>return</code> statement in your function.</p>
 <p>Note that we could have done this with one <code>return</code> statement by returning the result of the boolean expression.</p>
-<div class="repl" data-id="f9e2240a-6335-4e32-89f8-04a391a3aad3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="cd35cee1-cd25-4fdf-b264-ec6aaebc8573" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def greater_than_five(x):
@@ -317,7 +317,7 @@ if __name__ = "__main__":
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Create a function that tests whether a number is odd or even.</p>
 <p>Copy the following into <strong>main.py</strong>.</p>
-<div class="repl" data-id="b17f40a4-7c66-4e15-a3cd-32b99c6034c5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ed16643f-6211-4eac-a87a-05f2f990ff82" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def odd_test(x):

@@ -212,7 +212,7 @@
 <p>So an instance of <code>Car</code> is now made up of an instance of another class.</p>
 <p>Importantly we pass a <code>horse_power</code> value to the constructor of <code>Car</code> and then construct the instance of an <code>Engine</code> within the <code>Car</code> instance. Crucially this means that the <code>Engine</code> instance belongs to the <code>Car</code> instance, it is said to be tightly coupled. This means if you delete the <code>Car</code> instance, the <code>Engine</code> instance is deleted as well.</p>
 <p>Here is the example:</p>
-<div class="repl" data-id="9dc1f4c6-b139-4485-b772-3749ed051c36" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6fa3ed06-fe6e-48c5-af73-979588d200db" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Car:
@@ -249,7 +249,7 @@ if __name__ == "__main__":
 <p>You can think of it using the object, but not owning it.</p>
 <p>Here we pass an instance of an <code>Engine</code> to the <code>Car</code> constructor, this will act the same apart from when you delete the instance of the Car, the engine will remain in memory, it exists in its own right!</p>
 <p>Which is the right choice depends on the objects and what they represent and how they are associated.</p>
-<div class="repl" data-id="cead24f7-42e4-4fe7-bf77-3eba90a3d0f0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="9b14564c-7dce-4670-b8b6-9dd5af4fc1e3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Car:
@@ -286,7 +286,7 @@ if __name__ == "__main__":
 <p>Create a <code>Student</code> class that has a <code>first_name</code>, <code>surname</code>, <code>age</code>, <code>email</code> and <code>id</code>.</p>
 <p>These can all be public attributes.</p>
 <p>Override the <code>__str__()</code> method so that it prints out the as follows.</p>
-<div class="repl" data-id="8536d888-6fd9-4e55-a4e4-e52b04b87629" data-readonly="false" data-lang="python">
+<div class="repl" data-id="12877198-9139-4c90-ba6d-65f3b91397fb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
@@ -303,7 +303,7 @@ ID: 12345678
 <ol>
 <li><code>add_student()</code> that adds an instance of <code>Student</code> to <code>_students</code>.</li>
 </ol>
-<div class="repl" data-id="3da7751a-fd21-491a-a688-0eacf234627a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a7b6151b-1ad6-4887-9a4f-d31596e4787d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">records = Records()
@@ -313,7 +313,7 @@ records.add_student(student_one)
 <ol start="2">
 <li><code>add_students_from_list()</code> that takes a list as a parameter and adds this list to the internal list of students <code>_students</code>.</li>
 </ol>
-<div class="repl" data-id="6ecc953a-1222-4614-883b-44b6e8cf1c12" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e0631ef1-2698-4ff3-9e51-ad306af2010f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">records = Records()
@@ -324,7 +324,7 @@ records.add_student_from_list([student_one, student_two])
 <p>You should also override the Record <code>__str__()</code> method so that it prints out each of the students in the student list <code>_students</code> by using the <code>Student</code> <code>__str__()</code> method.</p>
 <p>Instead of accessing the Student <code>__str__()</code> method directly, you should use the <code>str()</code> method which will get the value returned from <code>__str__()</code>.</p>
 <p>e.g.</p>
-<div class="repl" data-id="6e96ded2-f57a-4d18-acfd-b693276eb41e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="bb2afc14-6502-48ae-be11-547502f6620f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
@@ -340,7 +340,7 @@ ID: 12345678
 <h2 id="some-examples"><a class="header" href="#some-examples">Some Examples</a></h2>
 <p>The below code snippets provide examples of how the classes should operate.</p>
 <h3 id="adding-a-single-student"><a class="header" href="#adding-a-single-student">Adding a Single Student</a></h3>
-<div class="repl" data-id="e3140d3a-081b-43b0-a9be-71123320656c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7add6e4a-a84c-487e-8a79-1d6c6bba0271" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">records = Records()
@@ -354,7 +354,7 @@ Email: j.bloggs@derby.ac.uk
 ID: 12345678
 </code></pre>
 <h3 id="adding-a-list-of-students"><a class="header" href="#adding-a-list-of-students">Adding a List of Students</a></h3>
-<div class="repl" data-id="739e6c96-4529-4603-800d-108255aba0d5" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ae027831-679f-4557-a07e-28f7e06c6d8b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">records = Records()
@@ -374,7 +374,7 @@ ID: 87654321
 </code></pre>
 <h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
 <p>You can get started by copying the following into <strong>main.py</strong></p>
-<div class="repl" data-id="0e35e4df-6e8b-4168-a461-4266f874a431" data-readonly="false" data-lang="python">
+<div class="repl" data-id="abc903cc-b8c8-497f-94ee-dcb42fec8833" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">class Student:

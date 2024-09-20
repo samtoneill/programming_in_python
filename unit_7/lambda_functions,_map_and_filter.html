@@ -198,7 +198,7 @@
 <h2 id="1-lambda-functions"><a class="header" href="#1-lambda-functions">1. Lambda Functions</a></h2>
 <p>Sometimes it is useful to generate a small function on the fly. Lamda functions let us do this. We can also bind them to a variable.</p>
 <p>Consider the following code.</p>
-<div class="repl" data-id="0ab0f420-270d-4165-893b-a1abb9b21dc0" data-readonly="false" data-lang="python">
+<div class="repl" data-id="358f48c2-7983-4f59-815b-042b81670a47" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def increment(x):
@@ -207,7 +207,7 @@
 print(increment(5)) # prints 6
 </code></pre>
 <p>We can also write this as a lambda function.</p>
-<div class="repl" data-id="51052ba2-f32c-4e0b-8079-5c206570ff06" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c9c695bd-7554-4589-9746-e6f52bcaba06" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">increment = lambda x: x+1
@@ -215,7 +215,7 @@ print(increment(5)) # prints 6
 </code></pre>
 <p>Notice how we have one <code>x</code> after the <code>lambda</code>, this is the function parameter. We then have the <code>return</code> value which is <code>x + 1</code>.</p>
 <p>We can also do this for functions with multiple parameters.</p>
-<div class="repl" data-id="91ec5f0a-8345-4985-9dd3-b32758b46e38" data-readonly="false" data-lang="python">
+<div class="repl" data-id="fb91e537-669d-43b2-8170-207eb5f0e4d9" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def sum(x,y):
@@ -224,14 +224,14 @@ print(increment(5)) # prints 6
 print(sum(5,9)) # prints 14
 </code></pre>
 <p>Can be written as a lambda function as follows.</p>
-<div class="repl" data-id="a96f4175-1c26-40b1-9cb5-f4e860f5d19c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d42e6c28-9592-4815-95a6-396768f7dfe0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">sum = lambda x,y: x+y
 print(sum(5,9)) # prints 14
 </code></pre>
 <p>One more simple example. Our <code>is_even()</code> function:</p>
-<div class="repl" data-id="fdee5f1f-310d-4717-afb5-9f0ead6502b7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="73c650ec-aad9-4c2c-bf99-30f7b37f4d57" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def is_even(x):
@@ -241,7 +241,7 @@ print(is_even(4)) # prints True
 print(is_even(5)) # prints False
 </code></pre>
 <p>This can be also be written as a lambda function.</p>
-<div class="repl" data-id="1ec44b4c-c3d2-4b90-84bd-25458941189e" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a5d33ca8-817a-4ebd-867f-2ce1258a2d41" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">is_even = lambda x: x % 2 == 0
@@ -258,7 +258,7 @@ print(is_even(5)) # prints False
 <tr><td>function</td><td>Required. The function to execute for each item</td></tr>
 <tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
 </tbody></table>
-</div><div class="repl" data-id="ffc616bc-8f0c-4ceb-8694-c05b9234aaa5" data-readonly="false" data-lang="python">
+</div><div class="repl" data-id="a0ce793c-8a2e-435e-be3f-bc521f5ba2d7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def is_even(x):
@@ -270,7 +270,7 @@ print(list(even_nums)) # prints [False, True, False, True, True, False, False, F
 </code></pre>
 <p>It essentially applies the function to each item in the list and then returns a new mapped object of the results. To see the contents of this turn it into a <code>list</code>.</p>
 <p>Now we could have done this with a lambda function!</p>
-<div class="repl" data-id="f0e81b9f-3f51-4ebc-866a-4cbb6b2e5118" data-readonly="false" data-lang="python">
+<div class="repl" data-id="de0c0580-909b-485d-81c0-e8b21f6da30f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">even_nums = map(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
@@ -281,7 +281,7 @@ print(list(even_nums)) # prints [False, True, False, True, True, False, False, F
 <p>If this seems abit out there (esoteric) it is because it is more advanced and creeping towards the weird and worderful world of functional programming.</p>
 <p>If you never use these techniques it really doesn't matter, you don't have to and you will still be a good programmer</p>
 <p>Here is another example of using <code>map()</code> on two lists.</p>
-<div class="repl" data-id="4692c8af-c95e-4281-92f4-5b32b493458f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="05e18244-bd0a-46cb-b285-c68ff2fe8817" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add_item(x, y):
@@ -304,7 +304,7 @@ print(result)  # Output: [5, 7, 9]
 <tr><td>function</td><td>Required. The function to execute for each item. Returns a bool</td></tr>
 <tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
 </tbody></table>
-</div><div class="repl" data-id="8c674c42-20fd-4418-a65f-284c7510492e" data-readonly="false" data-lang="python">
+</div><div class="repl" data-id="b72e3030-74bc-4846-be5b-ef409954dca7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def is_even(x):
@@ -315,7 +315,7 @@ even_nums = filter(is_even, [1,2,3,6,26,73,25,99])
 print(list(even_nums)) # prints [2,6,26]
 </code></pre>
 <p>Again we could have done this with a lambda function!</p>
-<div class="repl" data-id="72f2c03b-1344-4595-8cb7-901e4229ce05" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b8e4ea7e-fbaa-4a30-9d9f-3dbc1a4e24cc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">even_nums = filter(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
@@ -324,7 +324,7 @@ print(list(even_nums)) # prints [2,6,26]
 </code></pre>
 <p>Again, really neat and pretty funky.</p>
 <p>We can also filter using multiple lists. Here we compare each item of <code>list1</code> and <code>list2</code>. We only keep items if the item in <code>list1</code> is bigger than the corresponding item in <code>list2</code>.</p>
-<div class="repl" data-id="87126220-45ba-4f8e-8c13-af5f6ae2c78c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="aa85180d-bf13-42f2-b82f-f74cd01c2f2b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def greater_than_filter(x, y):
@@ -337,7 +337,7 @@ result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
 print(result)  # Output: [6, 8, 7]
 </code></pre>
 <p>As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into <strong>main.py</strong> to see the output.</p>
-<div class="repl" data-id="357b23a8-15b3-4ef9-bb62-6a0fa2f2ae16" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ffb92316-3fdc-4f60-970c-e101f395b4dc" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str_one = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
@@ -359,7 +359,7 @@ upper_filtered_list = map(lambda s: s.upper(), filtered_list)
 print(list(upper_filtered_list))
 </code></pre>
 <p>and in one line...</p>
-<div class="repl" data-id="f85e9fb9-2a5c-4ae4-beb3-ecb3be62abb1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4710dad6-9a58-4af8-aaeb-34f5cb2a64e3" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">string_list = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
@@ -375,7 +375,7 @@ print(list(upper_filtered_list))
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>For a list of strings, filter out the strings that are odd in length and then reverse each of these strings and return the resulting list.</p>
 <p>You can reverse a string using:</p>
-<div class="repl" data-id="ca0bd1db-5269-4985-afef-eeee5ec9bee1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="67233a96-27f7-4e37-b111-838e48d65ac1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">str_one = "test"
@@ -384,7 +384,7 @@ print(str_one[::-1])
 <p>A function has been created for you that takes a string and returns a reversed string.</p>
 <p>You should update the <code>task_answer()</code> function so that it returns the correct list.</p>
 <p>Copy the following into <strong>main.py</strong> to get started.</p>
-<div class="repl" data-id="7819b93d-4d21-4106-a654-c8772384e264" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a0b2a585-09b7-4c5d-b2bb-8dba416c2bde" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def reverse_string(str_to_reverse):

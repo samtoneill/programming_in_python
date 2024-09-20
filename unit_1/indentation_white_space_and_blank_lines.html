@@ -201,10 +201,10 @@
 <li>Do not put whitespace (spacing or tabs) in front of a line of code.</li>
 <li>Python doesn't care about blank lines.</li>
 </ul>
-<blockquote>
+<hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Copy and paste this code into <strong>main.py</strong>.</p>
-<div class="repl" data-id="4666dc72-ce7b-4e10-b233-dff80604746c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ab8d131e-2a63-41d0-b5bc-c5c1b17465fb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># This line is not indented properly. Fix this
@@ -220,61 +220,58 @@ print("Hello World!"  )
 <p>Run the code, and you will see an <code>IndentationError</code> exception on line 2.</p>
 <p>This is due to the whitespace at the beginning of the line.</p>
 <p>Fix this.</p>
-<p><em><strong>NOTE: You will also see that the code has a red squiggly line. This is highlighting an error!</strong></em></p>
-<p>Make sure to check the tests to see that you have passed them!</p>
-<p>You can access the tests at any point by clicking on the tests option via the tools menu on the left-hand side of the window.</p>
-</blockquote><!-- Custom REPL Script -->
+<p><em><strong>NOTE: You will also see that the code has a red squiggly line. This is highlighting an error!</strong></em><!-- Custom REPL Script --></p>
 <script>
   document.querySelectorAll(".repl").forEach((replElement) => {
     const iframeElement = replElement.querySelector("iframe");
-<pre><code>const id = replElement.getAttribute("data-id");
-const lang = replElement.getAttribute("data-lang");
-const code = getCode(replElement.nextElementSibling);
-const readonly = replElement.getAttribute("data-readonly") === "true";
-let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
 
-const postmessage = (msg) =&gt; iframeElement.contentWindow.postMessage({ repl: msg }, "*");
+    const id = replElement.getAttribute("data-id");
+    const lang = replElement.getAttribute("data-lang");
+    const code = getCode(replElement.nextElementSibling);
+    const readonly = replElement.getAttribute("data-readonly") === "true";
+    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
 
-function mapTheme(bookTheme) {
-  return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-}
+    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
 
-function getCode(element) {
-  // remove all the boring elements
-  const code = element.cloneNode(true);
-  code.querySelectorAll(".boring").forEach((boring) =&gt; boring.remove());
-  return code.innerText.trim();
-}
+    function mapTheme(bookTheme) {
+      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
+    }
 
-window.addEventListener("message", (event) =&gt; {
-  const repl = event.data.repl;
-  if (event.source === window || !repl) return;
+    function getCode(element) {
+      // remove all the boring elements
+      const code = element.cloneNode(true);
+      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
+      return code.innerText.trim();
+    }
 
-  // if the id is empty, then it's the first time the iframe is loaded
-  if (repl.id === "") {
-    postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-    return;
-  }
+    window.addEventListener("message", (event) => {
+      const repl = event.data.repl;
+      if (event.source === window || !repl) return;
 
-  if (repl.id !== id) return;
+      // if the id is empty, then it's the first time the iframe is loaded
+      if (repl.id === "") {
+        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
+        return;
+      }
 
-  // update the iframe height
-  replElement.style.height = repl.dimensions.height + "px";
-  // show the iframe and hide the pre element
-  iframeElement.classList.remove("hide");
-  replElement.nextElementSibling.style.display = "none";
-});
+      if (repl.id !== id) return;
 
-// listen to theme change
-document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) =&gt; {
-  btn.addEventListener("click", (event) =&gt; {
-    theme = mapTheme(event.target.id);
-    postmessage({ id, editor: { theme } });
+      // update the iframe height
+      replElement.style.height = repl.dimensions.height + "px";
+      // show the iframe and hide the pre element
+      iframeElement.classList.remove("hide");
+      replElement.nextElementSibling.style.display = "none";
+    });
+
+    // listen to theme change
+    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        theme = mapTheme(event.target.id);
+        postmessage({ id, editor: { theme } });
+      });
+    });
   });
-});
-</code></pre>
-<p>});
-</script></p>
+</script>
 
                     </main>
 

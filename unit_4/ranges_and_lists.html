@@ -199,24 +199,24 @@
 <h1 id="1-list"><a class="header" href="#1-list">1. List</a></h1>
 <p>A <code>list</code> in python is used to store multiple values in a single variable.</p>
 <p>For example:</p>
-<div class="repl" data-id="add8d81e-b7c6-4d87-aae7-4f043eee2458" data-readonly="false" data-lang="python">
+<div class="repl" data-id="5d9a4ef5-b2f3-4133-a951-80317461dbfb" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list1 = [1,2,3]
 </code></pre>
-<div class="repl" data-id="73e3831e-b812-4bf4-91c3-d422ab857146" data-readonly="false" data-lang="python">
+<div class="repl" data-id="3f143b1b-a17f-477a-bd97-8977480ee84b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list2 = ["Citreon", "Ford", "Audi", "Mercedes"]
 </code></pre>
-<div class="repl" data-id="c37a20a4-0c0d-4011-af65-d8fb0591e02a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="43a088df-b97f-4cbb-bef7-c73a661bc5f1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list3 = ["Citreon", "Ford", 67, True]
 </code></pre>
 <p>You can access an element in a <code>list</code> using indexing. Each member of the <code>list</code> has an index number starting from <code>0</code>.</p>
 <p>For example the code,</p>
-<div class="repl" data-id="5ce33f9d-f633-41a1-9c54-3a53343a2432" data-readonly="false" data-lang="python">
+<div class="repl" data-id="94593e9c-d421-4cc7-bc4f-344868a33d47" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">list3 = ["Citreon", "Ford", 67, True]
@@ -231,17 +231,17 @@ print(list3[2])
 <p>For now, we will not discuss more about lists until later in the course. It suffices to know that they store multiple values and are <strong>heterogeneous</strong> (a fancy way of saying they can store different types).</p>
 <h1 id="2-ranges"><a class="header" href="#2-ranges">2. Ranges</a></h1>
 <p>A <code>range</code> allows us to create a sequence of numbers using the <code>range()</code> function.</p>
-<div class="repl" data-id="dd2f3323-2852-4d05-9e02-1af2afcac768" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ee3e5fb8-2287-401d-b044-8196b4a7dfc6" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">range(10) # This will create a range of numbers 0,1,2,3,4,5,6,7,8,9
 </code></pre>
-<div class="repl" data-id="8dde96ae-8b29-4c7e-bd36-3d3b19e853d9" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d32451bb-a685-434c-8cc2-3161c6c1067e" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">range(3, 10) # This will create a range of numbers 3,4,5,6,7,8,9
 </code></pre>
-<div class="repl" data-id="2628b18c-e03c-424f-9e00-19c432e7c68b" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0748e728-21a0-4e7e-82d1-225d0d9930ae" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">range(2, 10, 2) # This will create a range of numbers 2,4,6,8
@@ -254,7 +254,7 @@ print(list3[2])
 </ul>
 <p>In some ways a <code>range</code> behaves like a <code>list</code>, however, to save space, Python doesn't create the <code>list</code>.</p>
 <p>If you type the following into the console, you will see that the object type of a <code>range</code> is a <code>range</code>!</p>
-<div class="repl" data-id="17723140-e8ac-42be-baf9-a10bd9595a33" data-readonly="false" data-lang="python">
+<div class="repl" data-id="aba70006-f3a0-4479-a6fd-993b601d4117" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">a = range(10)
@@ -265,7 +265,7 @@ print(type(a)) # prints &lt;class 'range'&gt;
 <p>So <code>range(10)</code> is the same as both <code>range(0,10)</code> and <code>range(0,10,1)</code>.</p>
 <h2 id="21-convert-a-range-to-a-list"><a class="header" href="#21-convert-a-range-to-a-list">2.1 Convert a Range to a List</a></h2>
 <p>If you try and print a <code>range</code> you won't get the numbers. Try the following in the console,</p>
-<div class="repl" data-id="60456150-a5ef-4465-affd-26c618c30cc3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d8f29e42-951e-4bac-9be7-413601fd8641" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">a = range(10)
@@ -275,7 +275,7 @@ print(a)
 <pre><code>range(0, 10)
 </code></pre>
 <p>You can convert the range to a list using the <code>list()</code> function.</p>
-<div class="repl" data-id="9f687e27-d00f-434d-9549-42f9674bb0e1" data-readonly="false" data-lang="python">
+<div class="repl" data-id="695e5a5a-1513-4438-beb4-8173a73acefa" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">a = list(range(2, 10)) # converts the range to a list [2,3,4,5,6,7,8,9]
@@ -286,7 +286,7 @@ print(a)
 </code></pre>
 <p>The <code>list()</code> function is forcing Python to build the <strong>list</strong> in memory.</p>
 <p>To prove this to ourselves let's check the size of <code>range(10**6)</code>. Note <code>10**6 = 1000000</code></p>
-<div class="repl" data-id="978f4aec-f69a-4bb4-a66c-e9e8789068f7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0c349d96-b3c1-4ad4-937f-386acc07b171" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import sys
@@ -295,7 +295,7 @@ print(sys.getsizeof(a))
 </code></pre>
 <p>This returns <code>48</code> which is 48 bytes of memory. Try a <code>range</code> of any size and you will always get <code>48</code>.</p>
 <p>Now let's convert it to a <code>list</code> and print the size:</p>
-<div class="repl" data-id="19163f80-ceac-45da-ad23-4d98d163a700" data-readonly="false" data-lang="python">
+<div class="repl" data-id="c47e78cb-b816-4bb2-97ef-3276f721a509" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">import sys

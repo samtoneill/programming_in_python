@@ -205,7 +205,7 @@
 <h2 id="1-decomposition-with-functions"><a class="header" href="#1-decomposition-with-functions">1. Decomposition with Functions</a></h2>
 <p>We will see other ways to decompose a program with modules and classes, but for now we will consider functions.</p>
 <p>Take the following program.</p>
-<div class="repl" data-id="9a025128-98ac-4827-a138-e7cc59ecc367" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8cc2e734-7e73-4df4-9e3f-b01a275831ef" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># program to format a list of strings
@@ -232,7 +232,7 @@ for name, new_name in zip(name_list, new_name_list):
 <li>print the formatted strings</li>
 </ol>
 <p>We can write this as a decomposed program using functions.</p>
-<div class="repl" data-id="f19c5229-2ba0-4d92-b43d-6cdec19d7ab8" data-readonly="false" data-lang="python">
+<div class="repl" data-id="03d99969-3d44-4b82-9c02-b2f68ea76c8b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def string_list_to_lower(items):
@@ -264,7 +264,7 @@ print_formatted(name_list, formatted_list)
 <p>Note that this is actually a <strong>larger program</strong>, decomposition doesn't necessarily mean that the program is smaller.</p>
 <p>It does though help with maintainability and seperation of concerns.</p>
 <p>Here is a version where the formatting is done in one function, but the function now does 2 things.</p>
-<div class="repl" data-id="e2ec3229-fc6e-4fc7-992b-a2a4b81c7b58" data-readonly="false" data-lang="python">
+<div class="repl" data-id="ab209302-ac3d-43b1-b324-4fc67a94cc6b" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def format_list(items):
@@ -285,7 +285,7 @@ formatted_list = format_list(name_list)
 print_formatted(name_list, formatted_list)
 </code></pre>
 <p>And just for fun, here it is using list comprehension...</p>
-<div class="repl" data-id="65b9f2a5-c99a-45f9-b62f-25591f6fb5de" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6dfc4471-cbf5-4af9-a59a-2309e6bc0343" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def format_list(items):
@@ -308,7 +308,7 @@ print_formatted(name_list, formatted_list)
 <p>Again, we will see other ways to abstract a program with modules and classes, but for now we will consider functions.</p>
 <p>The essence of abstraction is that you only need know what a function does, but not how it works.</p>
 <p>Take for example the following function.</p>
-<div class="repl" data-id="0a53f1c1-4f38-46fa-abfc-ee9ac978b3a2" data-readonly="false" data-lang="python">
+<div class="repl" data-id="7b5aa250-d19a-4b95-9149-61f61c6169b8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def string_list_capitalise_initial(items):
@@ -318,7 +318,7 @@ print_formatted(name_list, formatted_list)
     return formatted_items
 </code></pre>
 <p>I don't really care how it works, I care that I understand what it does and how to use it. Here it is written with a docstring.</p>
-<div class="repl" data-id="b60ebcae-65e9-45a2-b625-e41c8d0ffe96" data-readonly="false" data-lang="python">
+<div class="repl" data-id="6d4f6af6-d010-40be-9cc3-94e3aca8ff39" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def string_list_capitalise_initial(items):
@@ -348,7 +348,7 @@ print_formatted(name_list, formatted_list)
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Rewrite the code below so that it uses the functions specified in the remainder of the TASK.</p>
-<div class="repl" data-id="6390715a-a691-47b1-b120-d70d9a035042" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1caad71b-35e4-4cab-b84f-f68986a2ce6d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python"># main program
@@ -375,7 +375,7 @@ print(pal_list) # prints ['ABBA', 'Peep', 'kayak']
 <p>You will note that there are specifications written for each of the functions.</p>
 <p>When decomposed properly, your main program should just be 3 lines long.</p>
 <p>Copy the following into <strong>main.py</strong> to get started. You can always delete the docstrings to make it easier to read your code.</p>
-<div class="repl" data-id="b0967a37-4631-41fa-8db8-9636214f5fd4" data-readonly="false" data-lang="python">
+<div class="repl" data-id="06bd0b2b-ad1f-48ee-9c61-5f5fd9510c0c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def is_palindrome(s):

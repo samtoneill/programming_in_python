@@ -208,7 +208,7 @@
 <h3 id="11-function-with-multiple-parameters"><a class="header" href="#11-function-with-multiple-parameters">1.1 Function with Multiple Parameters</a></h3>
 <p>We are not limited to just one parameter, we can have as many as we like. The following two functions take two parameters.</p>
 <p>The first returns the sum of the two inputs.</p>
-<div class="repl" data-id="fb897bac-2c6b-4088-8489-8154b2e8eff7" data-readonly="false" data-lang="python">
+<div class="repl" data-id="0e7a530b-7759-46fa-9628-e0c76b19dc9c" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add(x, y):
@@ -219,7 +219,7 @@ if __name__ == "__main__":
     print(result) # prints 16
 </code></pre>
 <p>The seconds returns the maximum of the two inputs.</p>
-<div class="repl" data-id="a693db32-3dde-4945-b7b5-c88eb9006465" data-readonly="false" data-lang="python">
+<div class="repl" data-id="b6b23c53-bdc8-4967-928f-2ad687963ab1" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def maximum(x, y):
@@ -235,7 +235,7 @@ if __name__ == "__main__":
 <p>You will note that this function has two uses of <code>return</code> for the two possible cases.</p>
 <h3 id="12-function-with-no-return-value"><a class="header" href="#12-function-with-no-return-value">1.2. Function with No Return Value</a></h3>
 <p>Here we define a function with a single parameter <code>name</code> (the input of the function).</p>
-<div class="repl" data-id="35335026-7ac6-4fd8-8ee9-9a6317227fd3" data-readonly="false" data-lang="python">
+<div class="repl" data-id="4dd61d88-b0b4-486b-b51b-e0dc8e83cb69" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_hello(name):
@@ -244,7 +244,7 @@ if __name__ == "__main__":
 <p>This is interesting as it takes an input <code>name</code> and does something with the input. However, it <strong>does not</strong> have a <code>return</code> statement.</p>
 <p>Be careful though, this function does return something, it returns the <code>None</code> keyword which represents no value.</p>
 <p>Copy this bit of code into <strong>main.py</strong> and you will see this for yourself</p>
-<div class="repl" data-id="99dc6f67-db7f-4b93-8369-4beb941f747f" data-readonly="false" data-lang="python">
+<div class="repl" data-id="960395e1-3c2e-4697-8501-80d6d081c650" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_hello(name):
@@ -262,7 +262,7 @@ None
 <p>because <code>a</code> stores the return value of <code>print_hello()</code> which is <code>None</code>.</p>
 <h3 id="13-function-with-no-input-and-no-return-value"><a class="header" href="#13-function-with-no-input-and-no-return-value">1.3. Function with No Input and No Return Value</a></h3>
 <p>The final function has no input and no <code>return</code> statement. Its sole purpose is to print two lines.</p>
-<div class="repl" data-id="e142da5a-9885-4740-ab40-da65748d52e6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="69abeb7f-d348-47be-a072-b8d63c5427f8" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def print_hello_world():
@@ -292,7 +292,7 @@ Welcome to another day on planet earth!
 <p>Sometimes it is convenient to define a function, but not write the code yet. This is especially useful when planning a program. It is also useful to make sure that if this function is called it doesn't result in a silent bug.</p>
 <p>To stop this, we can define a function that raises a <code>NotImplementedError</code>. This as the name suggests means that you have not implemented the function.</p>
 <p>Here we set up a program for computing the total and length of a list. The <code>length()</code> function has not been implemented and raises a <code>NotImplementedError</code>.</p>
-<div class="repl" data-id="04d0e819-040a-45d5-a8a8-ab8eff3faeca" data-readonly="false" data-lang="python">
+<div class="repl" data-id="52e6b6b7-55f2-4ad1-88e3-6c8d879f322f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def total(num_list):
@@ -324,7 +324,7 @@ NotImplementedError: The length function has not been implemented yet!
 <p>Note thought that Python actually ran the code before it and printed out the list total.</p>
 <h3 id="16-the-pass-statement"><a class="header" href="#16-the-pass-statement">1.6 The Pass Statement</a></h3>
 <p>Another way to do this is by using the <code>pass</code> statement. When a programmer doesn't know what to write or is creating a skeleton program they will sometimes put <code>pass</code>. <code>pass</code> will mean the code is valid and can therefore be run.</p>
-<div class="repl" data-id="3c734d42-16fe-49d5-aa03-18449f8a167c" data-readonly="false" data-lang="python">
+<div class="repl" data-id="a886abd3-726b-4e77-a472-2ad9e29e2db7" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def total(num_list):
@@ -357,7 +357,7 @@ if __name__ == "__main__":
 <p>Function composition is the act of applying a function to the result of another function.</p>
 <p>The name is taken from the mathematical concept of function composition.</p>
 <p>Consider the following code.</p>
-<div class="repl" data-id="8fdaeb2e-f127-41f9-82ae-475b4b720249" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8f9eec00-4829-4c5c-8c49-9aa90c072ec5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add5(x):
@@ -374,7 +374,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>We can write this using function composition, note that we evaluate the innermost function first. So work inner to outer.</p>
 <p>The example below first evaluates <code>add5()</code> and then evaluates <code>mul2()</code> with the result of <code>add5()</code>.</p>
-<div class="repl" data-id="b5f47dff-157c-4482-a6a0-ad4acb1c5e92" data-readonly="false" data-lang="python">
+<div class="repl" data-id="e469b6e1-7b75-4746-bcfa-4e386bb3740d" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 10 # binds 10 to x
@@ -382,14 +382,14 @@ x = mul2(add5(x)) # first computes add5(10) = 15, then computes 2*15 = 30 and bi
 print(x) # prints 30
 </code></pre>
 <p>We can go further and compose three functions. Now we pass the result of the first two to the <code>print()</code> function.</p>
-<div class="repl" data-id="2147d7b8-1dd7-45be-8a26-3d560cd599c6" data-readonly="false" data-lang="python">
+<div class="repl" data-id="1bba25dc-12c6-4272-9e62-1ea71580fee0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">x = 10
 print(mul2(add5(x))) # first computes add5(10) = 15, then computes 2*15 = 30 and then prints 30
 </code></pre>
 <p>You could even just do the following.</p>
-<div class="repl" data-id="4d0bb5fb-4c53-4444-902a-95e652ded582" data-readonly="false" data-lang="python">
+<div class="repl" data-id="8541c90d-2f87-459b-a3a1-435a8d2f3bcd" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">print(mul2(add5(10))) # does the whole lot in one line!
@@ -402,14 +402,14 @@ print(mul2(add5(x))) # first computes add5(10) = 15, then computes 2*15 = 30 and
 <h3 id="31-function-composition-isnt-commutative"><a class="header" href="#31-function-composition-isnt-commutative">3.1 Function Composition Isn't Commutative</a></h3>
 <p>It is also important to know that function composition isn't commutative, that is just a fancy way of saying that if you change the order of evaluation it doesn't have the same result.</p>
 <p>For example,</p>
-<div class="repl" data-id="e808feb6-f8e9-42c3-adb4-28070211fd58" data-readonly="false" data-lang="python">
+<div class="repl" data-id="d34fa50b-dda8-4863-83de-6f789b93c8d0" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">3 * 5 == 5 * 3 # True, because multiplication doesn't care about the order (commutative)
 3 / 5 == 5 / 3 # False, division cares about the order (not commutative)
 </code></pre>
 <p>The following example shows the <code>add5()</code> and <code>mul2()</code> functions composed in the two possible ways give two different results.</p>
-<div class="repl" data-id="2485f569-6dd8-44a9-ac03-620e165c7d5a" data-readonly="false" data-lang="python">
+<div class="repl" data-id="61e22edb-ca44-4f38-b11b-7e2b7c75f5a5" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def add5(x):
@@ -429,7 +429,7 @@ if __name__ == "__main__":
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Copy the following into <strong>main.py</strong>. You will need to remove the <code>raise NotImplementedError</code> and replace it with your own code. Make sure you read the whole of task.</p>
-<div class="repl" data-id="529a7f25-0e5d-4d3f-928c-16516dd6ab60" data-readonly="false" data-lang="python">
+<div class="repl" data-id="689e3575-f1e9-48db-9434-2d6b0a91942f" data-readonly="false" data-lang="python">
   <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
 </div>
 <pre><code class="language-python">def reverse(str_to_reverse):
