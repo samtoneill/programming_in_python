@@ -178,25 +178,25 @@
 <h2 id="1-user-input"><a class="header" href="#1-user-input">1. User Input</a></h2>
 <p>You can ask the user for input via the terminal using the <code>input()</code> function.</p>
 <p>For example,</p>
-<pre><code class="language-python norepl">input("Please enter something:\n")
+<pre><code class="language-python">input("Please enter something:\n")
 </code></pre>
 <p>will print out <code>Please enter something</code> and then a blank line (this is because of the <code>\n</code> escape character in the string).</p>
 <p>The user can then enter something. Try this in <strong>main.py</strong></p>
 <h2 id="2-storing-user-input"><a class="header" href="#2-storing-user-input">2. Storing User Input</a></h2>
 <p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update <strong>main.py</strong> as follows:</p>
-<pre><code class="language-python norepl">input_string = input("Please enter something:\n")
+<pre><code class="language-python">input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 </code></pre>
 <p>Now the input is stored in the <strong>variable</strong> <code>input_string</code> and we can use it in our program.</p>
 <p>You can think of <code>input_string</code> as a box that stores the input from the user. We can then get the contents of the box at different points of our program.</p>
 <p>The line,</p>
-<pre><code class="language-python readonly">print(f"You entered - {input_string}")
+<pre><code class="language-python">print(f"You entered - {input_string}")
 </code></pre>
 <p>uses a Python <strong>f-string</strong>, which just lets you put the contents of the variable into the string. Here we put the contents of <code>input_string</code> in between the curly braces <code>{}</code>.</p>
 <p>We will discuss <strong>variables</strong> and <strong>f-strings</strong> a lot more in the next unit.</p>
 <h2 id="3-casting-the-input"><a class="header" href="#3-casting-the-input">3. Casting the Input</a></h2>
 <p>Whenever you get input from the user, it will be of type <code>str</code>. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an <code>int</code> using the <code>int()</code> function.</p>
-<pre><code class="language-python norepl">input_string = input("Please enter a number:\n")
+<pre><code class="language-python">input_string = input("Please enter a number:\n")
 x = int(input_string)
 print(f"{x} + 5 = {x+5}")
 </code></pre>
@@ -204,7 +204,7 @@ print(f"{x} + 5 = {x+5}")
 <p>Note that the line <code>print(f"{x} + 5 = {x+5}")</code> places the contents of <code>x</code> into the curly braces.</p>
 <p>What happens if you don't enter a number? Copy the code into <strong>main.py</strong> and have a play with this.</p>
 <p>NOTE: We could have done the casting in one line.</p>
-<pre><code class="language-python norepl">x = int(input("Please enter a number:\n"))
+<pre><code class="language-python">x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 </code></pre>
 <hr />

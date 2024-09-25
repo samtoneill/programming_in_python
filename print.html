@@ -209,7 +209,7 @@
 <p>For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of naming it <strong>main.py</strong>.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the terminal by putting the following line into <strong>main.py</strong>.</p>
-<pre><code class="language-python readonly">print("Hello World!")
+<pre><code class="language-python">print("Hello World!")
 </code></pre>
 <p><em><strong>Note the code above is runnable by clicking the little play button on the right side of the code snippet (if you can't see it on you computer hover over the code snippet with your mouse). This is for ease of use within the book, but for bigger bits of code you should really run them properly in an IDE or online Python interpreter.</strong></em></p>
 <p>Once you have added this line, hit the Run button at the top of Visual Studio Code.</p>
@@ -237,13 +237,13 @@
 </ul>
 <h2 id="1-single-line-comments"><a class="header" href="#1-single-line-comments">1. Single Line Comments</a></h2>
 <p>Single-line comments start with a <code>#</code> (hash symbol). Everything following the <code>#</code> on that line will be ignored by Python. For example:</p>
-<pre><code class="language-python readonly"># This is a single-line comment (This won't run).
+<pre><code class="language-python"># This is a single-line comment (This won't run).
 print("I am learning about comments")
 </code></pre>
 <p>Notice that comments are usually shown in a different color in your code editor.</p>
 <h2 id="2-multiple-single-line-comments"><a class="header" href="#2-multiple-single-line-comments">2. Multiple Single-Line Comments</a></h2>
 <p>Python doesn't have a specific syntax for multiline comments. Instead, to comment out multiple lines, you need to place a <code>#</code> at the start of each line. For example:</p>
-<pre><code class="language-python readonly"># This is a single-line comment.
+<pre><code class="language-python"># This is a single-line comment.
 # This is also a single-line comment.
 print("I am learning about comments")
 </code></pre>
@@ -253,30 +253,30 @@ print("I am learning about comments")
 <p>There is some debate about how often to comment, and different programmers have different styles. Here's some basic advice:</p>
 <h3 id="31-comment-when-its-useful"><a class="header" href="#31-comment-when-its-useful">3.1 Comment When It’s Useful</a></h3>
 <p>For example, this comment is not useful:</p>
-<pre><code class="language-python readonly"># This line prints out Hello World!
+<pre><code class="language-python"># This line prints out Hello World!
 print("Hello World!")
 </code></pre>
 <p>Everyone can see what the code does, so this comment doesn’t add value. Only comment when it's not obvious what a piece of code does.</p>
 <h3 id="32-be-professional"><a class="header" href="#32-be-professional">3.2 Be Professional</a></h3>
 <p>Your comments reflect on you, especially if others are reading your code. Avoid unprofessional comments, like:</p>
-<pre><code class="language-python readonly"># This code sucks!
+<pre><code class="language-python"># This code sucks!
 print("Hello World!")
 </code></pre>
 <p>or:</p>
-<pre><code class="language-python readonly"># Workaround for Tyrion being a traitor and going off with that dragon lady!
+<pre><code class="language-python"># Workaround for Tyrion being a traitor and going off with that dragon lady!
 print("Hello World!")
 </code></pre>
 <h3 id="33-keep-comments-brief-and-clear"><a class="header" href="#33-keep-comments-brief-and-clear">3.3 Keep Comments Brief and Clear</a></h3>
 <p>Make sure your comments are concise and to the point. If you need to write a longer explanation, split it into multiple lines. For example:</p>
-<pre><code class="language-python readonly"># The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
+<pre><code class="language-python"># The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>would be better as</p>
-<pre><code class="language-python readonly"># Prints Hello World!
+<pre><code class="language-python"># Prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>or:</p>
-<pre><code class="language-python readonly"># The following is a comment that has the following job.
+<pre><code class="language-python"># The following is a comment that has the following job.
 # To tell the person reading the source code that this prints Hello World!
 print("Hello World!")
 </code></pre>
@@ -312,12 +312,12 @@ print("with Comments")
 </tbody></table>
 </div>
 <p>A very useful function in python that we can use is <code>type()</code>. The <code>type()</code> function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.</p>
-<pre><code class="language-python readonly">x = type(10)
+<pre><code class="language-python">x = type(10)
 print(x)
 </code></pre>
 <p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
 <p>You could do this in one line like so.</p>
-<pre><code class="language-python readonly">print(type(10))
+<pre><code class="language-python">print(type(10))
 </code></pre>
 <p>We will stick to using <code>x</code> as it is more readable.</p>
 <p>If you run either of these you will see the output:</p>
@@ -325,15 +325,15 @@ print(x)
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
-<pre><code class="language-python readonly">x = 10.3
+<pre><code class="language-python">x = 10.3
 print(x)
 print(type(x))
 </code></pre>
-<pre><code class="language-python readonly">x = "This is a string"
+<pre><code class="language-python">x = "This is a string"
 print(x)
 print(type(x))
 </code></pre>
-<pre><code class="language-python readonly">x = True
+<pre><code class="language-python">x = True
 print(x)
 print(type(x))
 </code></pre>
@@ -341,14 +341,14 @@ print(type(x))
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
 <p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
-<pre><code class="language-python readonly">x = 10 + 5              # new object 15 assigned to x
+<pre><code class="language-python">x = 10 + 5              # new object 15 assigned to x
 print(x)                # prints out 15
 print(type(x))          # prints out &lt;class 'int'&gt;
 </code></pre>
 <p>to create a new object <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>.</p>
-<pre><code class="language-python readonly">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
+<pre><code class="language-python">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
 print(x)                # prints out True
 print(type(x))          # prints out &lt;class 'bool'&gt;
 </code></pre>
@@ -357,7 +357,7 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
 <p>Try typing the following into the <strong>main.py</strong> and running:</p>
-<pre><code class="language-python readonly">help(str)
+<pre><code class="language-python">help(str)
 </code></pre>
 <p>You will need to click in the terminal and press <code>Ctrl + c</code> to exit this.</p>
 <p>You can also type <strong>python</strong> into the terminal to enter the <a href="https://www.python.org/shell/">Python Interative Shell</a> and then type <code>help(str)</code> and press Enter. You can open this by typing <code>python</code> into a terminal.</p>
@@ -366,13 +366,13 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <p>Create a new Python file.</p>
 <p>Edit the file to output the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
 <p>Make sure you have read all of the above before attempting this (especially the end of Section 1).</p>
-<pre><code class="language-python norepl">12 + 5
+<pre><code class="language-python">12 + 5
 </code></pre>
-<pre><code class="language-python norepl">5 + 3.0
+<pre><code class="language-python">5 + 3.0
 </code></pre>
-<pre><code class="language-python norepl">12 / 5
+<pre><code class="language-python">12 / 5
 </code></pre>
-<pre><code class="language-python norepl">12 + 5 == 5 * 3.0
+<pre><code class="language-python">12 + 5 == 5 * 3.0
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="basic-exceptions"><a class="header" href="#basic-exceptions">Basic Exceptions</a></h1>
 <p>Every time that you try and run your code, Python will first try to parse your code, if it encounters something that it does not recognise, it will raise an exception.</p>
@@ -388,7 +388,7 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <p>It means you have entered something that Python does not understand, this is commonly a spelling mistake or something you have missed.</p>
 <p><strong>NOTE: Always pay attention to the error message, it is telling you what is wrong with your code!</strong></p>
 <p>Try running the following code:</p>
-<pre><code class="language-python readonly">print(hello world)
+<pre><code class="language-python">print(hello world)
 </code></pre>
 <p>You will get the following <code>SyntaxError</code> because of some missing <code>""</code> around the string.</p>
 <pre><code>  File "&lt;stdin&gt;", line 1
@@ -400,7 +400,7 @@ SyntaxError: invalid syntax
 <p>A <code>NameError</code> occurs when a local or global name is not found. This refers to variables, functions, and other things like modules and classes.</p>
 <p>Basically, Python reserves particular words such as <code>print</code>.</p>
 <p>Try running the following code:</p>
-<pre><code class="language-python readonly">printf("Hello World!")
+<pre><code class="language-python">printf("Hello World!")
 </code></pre>
 <p>You will get the following <code>NameError</code> because we have misspelled <code>print</code>.</p>
 <pre><code>Traceback (most recent call last):
@@ -410,7 +410,7 @@ NameError: name 'printf' is not defined
 <h2 id="3-typeerror"><a class="header" href="#3-typeerror">3. TypeError</a></h2>
 <p>A <code>TypeError</code> occurs when the data types of objects in an operation are invalid. For example, trying to divide a number by a string.</p>
 <p>Try running the following code:</p>
-<pre><code class="language-python readonly">100/"5"
+<pre><code class="language-python">100/"5"
 </code></pre>
 <p>You will get the following <code>TypeError</code> because we are trying to divide <code>/</code> an <code>int</code> by a <code>str</code>. These two types don't play together well!</p>
 <pre><code>Traceback (most recent call last):
@@ -422,7 +422,7 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 <ol>
 <li>Copy the following code into a new Python file.</li>
 </ol>
-<pre><code class="language-python norepl"># You need to fix the following lines
+<pre><code class="language-python"># You need to fix the following lines
 # Run the code and then use the error messages to fix each line
 
 # This line has a SyntaxError
@@ -439,19 +439,19 @@ print(int1 / str1)
 <ol start="3">
 <li>You will see a <code>SyntaxError</code> on line 5 because of some missing <code>""</code> around the string.</li>
 </ol>
-<pre><code class="language-python norepl">print(hello world)
+<pre><code class="language-python">print(hello world)
 </code></pre>
 <p>Fix this so that it prints out <code>hello world</code>.</p>
 <ol start="2">
 <li>Once you have completed this run the code. You will see a <code>NameError</code> on line 8 because <code>printf</code> is not a valid name.</li>
 </ol>
-<pre><code class="language-python norepl">printf("Hello World!")
+<pre><code class="language-python">printf("Hello World!")
 </code></pre>
 <p>Fix this so that it prints out <code>Hello World</code>.</p>
 <ol start="3">
 <li>Once you have completed this run the code. You will see a <code>TypeError</code> on line 13 because we are tring to divide <code>/</code> an <code>int</code> by a <code>string</code>.</li>
 </ol>
-<pre><code class="language-python norepl">int1 = 100
+<pre><code class="language-python">int1 = 100
 int2 = "10"
 print(int1 / int2)
 </code></pre>
@@ -468,7 +468,7 @@ print(int1 / int2)
 <hr />
 <h1 id="-task--4"><a class="header" href="#-task--4">=== TASK ===</a></h1>
 <p>Copy the following code into a new Python file.</p>
-<pre><code class="language-python readonly"># This line is not indented properly. Fix this
+<pre><code class="language-python"># This line is not indented properly. Fix this
   print("Indentation matters in Python")
 
 # You will notice that we have blank lines
@@ -489,7 +489,7 @@ This is a very simple program that asks the user to input their name and their a
 <p>You will need to create a new file and paste this into <strong>main.py</strong> to play around with this.</p>
 <p>You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snippet will be copied.</p>
 <p><em><strong>Please note that you can't run snippets that try to take input, you will have to paste these into a Python interpreter.</strong></em></p>
-<pre><code class="language-python norepl">name = input("Hello, what is your name?\n")
+<pre><code class="language-python">name = input("Hello, what is your name?\n")
 age = input("What is your age?\n")
 print(f"Hello {name}, your age is {age}.")
 </code></pre>
@@ -506,25 +506,25 @@ print(f"Hello {name}, your age is {age}.")
 <h2 id="1-user-input"><a class="header" href="#1-user-input">1. User Input</a></h2>
 <p>You can ask the user for input via the terminal using the <code>input()</code> function.</p>
 <p>For example,</p>
-<pre><code class="language-python norepl">input("Please enter something:\n")
+<pre><code class="language-python">input("Please enter something:\n")
 </code></pre>
 <p>will print out <code>Please enter something</code> and then a blank line (this is because of the <code>\n</code> escape character in the string).</p>
 <p>The user can then enter something. Try this in <strong>main.py</strong></p>
 <h2 id="2-storing-user-input"><a class="header" href="#2-storing-user-input">2. Storing User Input</a></h2>
 <p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update <strong>main.py</strong> as follows:</p>
-<pre><code class="language-python norepl">input_string = input("Please enter something:\n")
+<pre><code class="language-python">input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 </code></pre>
 <p>Now the input is stored in the <strong>variable</strong> <code>input_string</code> and we can use it in our program.</p>
 <p>You can think of <code>input_string</code> as a box that stores the input from the user. We can then get the contents of the box at different points of our program.</p>
 <p>The line,</p>
-<pre><code class="language-python readonly">print(f"You entered - {input_string}")
+<pre><code class="language-python">print(f"You entered - {input_string}")
 </code></pre>
 <p>uses a Python <strong>f-string</strong>, which just lets you put the contents of the variable into the string. Here we put the contents of <code>input_string</code> in between the curly braces <code>{}</code>.</p>
 <p>We will discuss <strong>variables</strong> and <strong>f-strings</strong> a lot more in the next unit.</p>
 <h2 id="3-casting-the-input"><a class="header" href="#3-casting-the-input">3. Casting the Input</a></h2>
 <p>Whenever you get input from the user, it will be of type <code>str</code>. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an <code>int</code> using the <code>int()</code> function.</p>
-<pre><code class="language-python norepl">input_string = input("Please enter a number:\n")
+<pre><code class="language-python">input_string = input("Please enter a number:\n")
 x = int(input_string)
 print(f"{x} + 5 = {x+5}")
 </code></pre>
@@ -532,7 +532,7 @@ print(f"{x} + 5 = {x+5}")
 <p>Note that the line <code>print(f"{x} + 5 = {x+5}")</code> places the contents of <code>x</code> into the curly braces.</p>
 <p>What happens if you don't enter a number? Copy the code into <strong>main.py</strong> and have a play with this.</p>
 <p>NOTE: We could have done the casting in one line.</p>
-<pre><code class="language-python norepl">x = int(input("Please enter a number:\n"))
+<pre><code class="language-python">x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 </code></pre>
 <hr />

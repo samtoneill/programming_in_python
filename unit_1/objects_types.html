@@ -187,12 +187,12 @@
 </tbody></table>
 </div>
 <p>A very useful function in python that we can use is <code>type()</code>. The <code>type()</code> function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.</p>
-<pre><code class="language-python readonly">x = type(10)
+<pre><code class="language-python">x = type(10)
 print(x)
 </code></pre>
 <p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
 <p>You could do this in one line like so.</p>
-<pre><code class="language-python readonly">print(type(10))
+<pre><code class="language-python">print(type(10))
 </code></pre>
 <p>We will stick to using <code>x</code> as it is more readable.</p>
 <p>If you run either of these you will see the output:</p>
@@ -200,15 +200,15 @@ print(x)
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
-<pre><code class="language-python readonly">x = 10.3
+<pre><code class="language-python">x = 10.3
 print(x)
 print(type(x))
 </code></pre>
-<pre><code class="language-python readonly">x = "This is a string"
+<pre><code class="language-python">x = "This is a string"
 print(x)
 print(type(x))
 </code></pre>
-<pre><code class="language-python readonly">x = True
+<pre><code class="language-python">x = True
 print(x)
 print(type(x))
 </code></pre>
@@ -216,14 +216,14 @@ print(type(x))
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
 <p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
-<pre><code class="language-python readonly">x = 10 + 5              # new object 15 assigned to x
+<pre><code class="language-python">x = 10 + 5              # new object 15 assigned to x
 print(x)                # prints out 15
 print(type(x))          # prints out &lt;class 'int'&gt;
 </code></pre>
 <p>to create a new object <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>.</p>
-<pre><code class="language-python readonly">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
+<pre><code class="language-python">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
 print(x)                # prints out True
 print(type(x))          # prints out &lt;class 'bool'&gt;
 </code></pre>
@@ -232,7 +232,7 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
 <p>Try typing the following into the <strong>main.py</strong> and running:</p>
-<pre><code class="language-python readonly">help(str)
+<pre><code class="language-python">help(str)
 </code></pre>
 <p>You will need to click in the terminal and press <code>Ctrl + c</code> to exit this.</p>
 <p>You can also type <strong>python</strong> into the terminal to enter the <a href="https://www.python.org/shell/">Python Interative Shell</a> and then type <code>help(str)</code> and press Enter. You can open this by typing <code>python</code> into a terminal.</p>
@@ -241,13 +241,13 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <p>Create a new Python file.</p>
 <p>Edit the file to output the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
 <p>Make sure you have read all of the above before attempting this (especially the end of Section 1).</p>
-<pre><code class="language-python norepl">12 + 5
+<pre><code class="language-python">12 + 5
 </code></pre>
-<pre><code class="language-python norepl">5 + 3.0
+<pre><code class="language-python">5 + 3.0
 </code></pre>
-<pre><code class="language-python norepl">12 / 5
+<pre><code class="language-python">12 / 5
 </code></pre>
-<pre><code class="language-python norepl">12 + 5 == 5 * 3.0
+<pre><code class="language-python">12 + 5 == 5 * 3.0
 </code></pre>
 
                     </main>
