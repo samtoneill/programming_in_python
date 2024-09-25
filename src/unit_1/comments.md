@@ -90,7 +90,7 @@ print("Hello World!")
 
 # === TASK ===
 
-Copy and paste the following code into **main.py**:
+Copy the following code into a new Python file. 
 
 ```python
 # This is a single line comment in Python

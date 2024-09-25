@@ -11,7 +11,7 @@ For now, all you need to know is:
 
 # === TASK ===
 
-Copy and paste this code into **main.py**.
+Copy the following code into a new Python file. 
 
 ```python,readonly
 # This line is not indented properly. Fix this

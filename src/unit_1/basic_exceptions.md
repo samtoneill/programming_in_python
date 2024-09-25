@@ -69,7 +69,7 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 
 # === TASK ===
 
-1. Copy the following code in **main.py**. 
+1. Copy the following code into a new Python file. 
 
 ```python,norepl
 # You need to fix the following lines

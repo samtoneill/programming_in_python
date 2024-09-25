@@ -50,7 +50,7 @@ A **TASK** will always look like the one given below.
 ***
 
 # === TASK ===
-Create a Python program that outputs `"Hello World! is cool!"` to the **Terminal** using the `print()` function.
+Create a Python program in a new file that outputs `"Hello World! is cool!"` to the **Terminal** using the `print()` function.
 
 
 

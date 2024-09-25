@@ -65,7 +65,9 @@ print(f"{x} + 5 = {x+5}")
 ***
 
 # === TASK ===
-Create a simple program that asks the user for a number and then prints out 10 times that number
+Create a new Python file.
+
+Create a simple program that asks the user for a number and then prints out 10 times that number.
 
 If the user enters ``3`` the program should work as follows:
 ```

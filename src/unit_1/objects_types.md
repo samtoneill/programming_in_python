@@ -100,12 +100,16 @@ Try typing the following into the **main.py** and running:
 help(str)
 ```
 
-You can also type **python** into the terminal to enter the [Python Interative Shell](https://www.python.org/shell/) and then type ``help(str)`` and press Enter.
+You will need to click in the terminal and press ``Ctrl + c`` to exit this.
+
+You can also type **python** into the terminal to enter the [Python Interative Shell](https://www.python.org/shell/) and then type ``help(str)`` and press Enter. You can open this by typing ``python`` into a terminal.
 
 ***
 
 # === TASK ===
-Update **main.py** to print out the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
+Create a new Python file. 
+
+Edit the file to output the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
 
 Make sure you have read all of the above before attempting this (especially the end of Section 1).
 ```python,norepl
