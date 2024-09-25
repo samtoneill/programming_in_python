@@ -173,28 +173,7 @@
 
                 <div id="content" class="content">
                     <main>
-                        <!-- Custom REPL Style -->
-<style>
-  .repl {
-    margin-block: 2rem;
-    position: relative;
-    isolation: isolate;
-  }
-  .repl iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  .repl iframe.hide {
-    top: 0;
-    left: 0;
-    opacity: 0;
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-  }
-</style>
-<h1 id="indentation-whitespace-and-blank-lines"><a class="header" href="#indentation-whitespace-and-blank-lines">Indentation, WhiteSpace, and Blank Lines</a></h1>
+                        <h1 id="indentation-whitespace-and-blank-lines"><a class="header" href="#indentation-whitespace-and-blank-lines">Indentation, WhiteSpace, and Blank Lines</a></h1>
 <p>Python is unusual in that it requires indentation for lines of code. This will make more sense when we do <code>if</code> statements, <code>while</code> loops, and <code>for</code> loops.</p>
 <p>For now, all you need to know is:</p>
 <ul>
@@ -203,11 +182,8 @@
 </ul>
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Copy and paste this code into <strong>main.py</strong>.</p>
-<div class="repl" data-id="b87eb079-09fd-4bc7-af91-ece8a06e7ea6" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># This line is not indented properly. Fix this
+<p>Copy the following code into a new Python file.</p>
+<pre><code class="language-python readonly"># This line is not indented properly. Fix this
   print("Indentation matters in Python")
 
 # You will notice that we have blank lines
@@ -215,63 +191,12 @@
 
 # There is extra whitespace inside the print statement 
 # Python doesn't care about this
-print("Hello World!"  )
+print("Hello World!"  )  
 </code></pre>
 <p>Run the code, and you will see an <code>IndentationError</code> exception on line 2.</p>
 <p>This is due to the whitespace at the beginning of the line.</p>
 <p>Fix this.</p>
-<p><em><strong>NOTE: You may also see that the code has a red squiggly line. This is highlighting an error!</strong></em><!-- Custom REPL Script --></p>
-<script>
-  document.querySelectorAll(".repl").forEach((replElement) => {
-    const iframeElement = replElement.querySelector("iframe");
-
-    const id = replElement.getAttribute("data-id");
-    const lang = replElement.getAttribute("data-lang");
-    const code = getCode(replElement.nextElementSibling);
-    const readonly = replElement.getAttribute("data-readonly") === "true";
-    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
-
-    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
-
-    function mapTheme(bookTheme) {
-      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-    }
-
-    function getCode(element) {
-      // remove all the boring elements
-      const code = element.cloneNode(true);
-      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
-      return code.innerText.trim();
-    }
-
-    window.addEventListener("message", (event) => {
-      const repl = event.data.repl;
-      if (event.source === window || !repl) return;
-
-      // if the id is empty, then it's the first time the iframe is loaded
-      if (repl.id === "") {
-        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-        return;
-      }
-
-      if (repl.id !== id) return;
-
-      // update the iframe height
-      replElement.style.height = repl.dimensions.height + "px";
-      // show the iframe and hide the pre element
-      iframeElement.classList.remove("hide");
-      replElement.nextElementSibling.style.display = "none";
-    });
-
-    // listen to theme change
-    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        theme = mapTheme(event.target.id);
-        postmessage({ id, editor: { theme } });
-      });
-    });
-  });
-</script>
+<p><em><strong>NOTE: You may also see that the code has a red squiggly line. This is highlighting an error!</strong></em></p>
 
                     </main>
 

@@ -173,54 +173,30 @@
 
                 <div id="content" class="content">
                     <main>
-                        <!-- Custom REPL Style -->
-<style>
-  .repl {
-    margin-block: 2rem;
-    position: relative;
-    isolation: isolate;
-  }
-  .repl iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  .repl iframe.hide {
-    top: 0;
-    left: 0;
-    opacity: 0;
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-  }
-</style>
-<h1 id="simple-io-inputoutput"><a class="header" href="#simple-io-inputoutput">Simple I/O (Input/Output)</a></h1>
+                        <h1 id="simple-io-inputoutput"><a class="header" href="#simple-io-inputoutput">Simple I/O (Input/Output)</a></h1>
 <p>For most of this course, we will work with the <strong>terminal</strong>. For your programs to be of more use, we need to have a way for the user to interact with them.</p>
 <h2 id="1-user-input"><a class="header" href="#1-user-input">1. User Input</a></h2>
 <p>You can ask the user for input via the terminal using the <code>input()</code> function.</p>
 <p>For example,</p>
-<pre><code class="language-python">input("Please enter something:\n")
+<pre><code class="language-python norepl">input("Please enter something:\n")
 </code></pre>
 <p>will print out <code>Please enter something</code> and then a blank line (this is because of the <code>\n</code> escape character in the string).</p>
 <p>The user can then enter something. Try this in <strong>main.py</strong></p>
 <h2 id="2-storing-user-input"><a class="header" href="#2-storing-user-input">2. Storing User Input</a></h2>
 <p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update <strong>main.py</strong> as follows:</p>
-<pre><code class="language-python">input_string = input("Please enter something:\n")
+<pre><code class="language-python norepl">input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 </code></pre>
 <p>Now the input is stored in the <strong>variable</strong> <code>input_string</code> and we can use it in our program.</p>
 <p>You can think of <code>input_string</code> as a box that stores the input from the user. We can then get the contents of the box at different points of our program.</p>
 <p>The line,</p>
-<div class="repl" data-id="ae9c6596-3828-489f-af55-f696379bc9ad" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">print(f"You entered - {input_string}")
+<pre><code class="language-python readonly">print(f"You entered - {input_string}")
 </code></pre>
 <p>uses a Python <strong>f-string</strong>, which just lets you put the contents of the variable into the string. Here we put the contents of <code>input_string</code> in between the curly braces <code>{}</code>.</p>
 <p>We will discuss <strong>variables</strong> and <strong>f-strings</strong> a lot more in the next unit.</p>
 <h2 id="3-casting-the-input"><a class="header" href="#3-casting-the-input">3. Casting the Input</a></h2>
 <p>Whenever you get input from the user, it will be of type <code>str</code>. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an <code>int</code> using the <code>int()</code> function.</p>
-<pre><code class="language-python">input_string = input("Please enter a number:\n")
+<pre><code class="language-python norepl">input_string = input("Please enter a number:\n")
 x = int(input_string)
 print(f"{x} + 5 = {x+5}")
 </code></pre>
@@ -228,12 +204,13 @@ print(f"{x} + 5 = {x+5}")
 <p>Note that the line <code>print(f"{x} + 5 = {x+5}")</code> places the contents of <code>x</code> into the curly braces.</p>
 <p>What happens if you don't enter a number? Copy the code into <strong>main.py</strong> and have a play with this.</p>
 <p>NOTE: We could have done the casting in one line.</p>
-<pre><code class="language-python">x = int(input("Please enter a number:\n"))
+<pre><code class="language-python norepl">x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 </code></pre>
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Create a simple program that asks the user for a number and then prints out 10 times that number</p>
+<p>Create a new Python file.</p>
+<p>Create a simple program that asks the user for a number and then prints out 10 times that number.</p>
 <p>If the user enters <code>3</code> the program should work as follows:</p>
 <pre><code>Please enter a whole number:
 3
@@ -246,58 +223,6 @@ print(f"{x} + 5 = {x+5}")
 </code></pre>
 <p>I have seen students try to solve this with an <code>if</code> statement (we haven't even introduced this yet!). Please don't do this, your program should handle any number and print out the result of multiplying it by <code>10</code>. The two examples above are just two particular cases.</p>
 <p>HINT: You will need to cast the input to an <code>int</code>.</p>
-<!-- Custom REPL Script -->
-<script>
-  document.querySelectorAll(".repl").forEach((replElement) => {
-    const iframeElement = replElement.querySelector("iframe");
-
-    const id = replElement.getAttribute("data-id");
-    const lang = replElement.getAttribute("data-lang");
-    const code = getCode(replElement.nextElementSibling);
-    const readonly = replElement.getAttribute("data-readonly") === "true";
-    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
-
-    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
-
-    function mapTheme(bookTheme) {
-      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-    }
-
-    function getCode(element) {
-      // remove all the boring elements
-      const code = element.cloneNode(true);
-      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
-      return code.innerText.trim();
-    }
-
-    window.addEventListener("message", (event) => {
-      const repl = event.data.repl;
-      if (event.source === window || !repl) return;
-
-      // if the id is empty, then it's the first time the iframe is loaded
-      if (repl.id === "") {
-        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-        return;
-      }
-
-      if (repl.id !== id) return;
-
-      // update the iframe height
-      replElement.style.height = repl.dimensions.height + "px";
-      // show the iframe and hide the pre element
-      iframeElement.classList.remove("hide");
-      replElement.nextElementSibling.style.display = "none";
-    });
-
-    // listen to theme change
-    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        theme = mapTheme(event.target.id);
-        postmessage({ id, editor: { theme } });
-      });
-    });
-  });
-</script>
 
                     </main>
 

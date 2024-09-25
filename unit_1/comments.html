@@ -173,28 +173,7 @@
 
                 <div id="content" class="content">
                     <main>
-                        <!-- Custom REPL Style -->
-<style>
-  .repl {
-    margin-block: 2rem;
-    position: relative;
-    isolation: isolate;
-  }
-  .repl iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  .repl iframe.hide {
-    top: 0;
-    left: 0;
-    opacity: 0;
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-  }
-</style>
-<h1 id="comments"><a class="header" href="#comments">Comments</a></h1>
+                        <h1 id="comments"><a class="header" href="#comments">Comments</a></h1>
 <p>In programming, it is important to provide comments in your code to explain what you're doing. This is helpful for both yourself and others who might read your code later.</p>
 <p>Comments are not interpreted by Python, so they don't affect how your code runs. Python supports two types of comments:</p>
 <ul>
@@ -203,19 +182,13 @@
 </ul>
 <h2 id="1-single-line-comments"><a class="header" href="#1-single-line-comments">1. Single Line Comments</a></h2>
 <p>Single-line comments start with a <code>#</code> (hash symbol). Everything following the <code>#</code> on that line will be ignored by Python. For example:</p>
-<div class="repl" data-id="50b11a96-3b9a-41e4-86b9-6a0475ed318b" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># This is a single-line comment (This won't run).
+<pre><code class="language-python readonly"># This is a single-line comment (This won't run).
 print("I am learning about comments")
 </code></pre>
 <p>Notice that comments are usually shown in a different color in your code editor.</p>
 <h2 id="2-multiple-single-line-comments"><a class="header" href="#2-multiple-single-line-comments">2. Multiple Single-Line Comments</a></h2>
 <p>Python doesn't have a specific syntax for multiline comments. Instead, to comment out multiple lines, you need to place a <code>#</code> at the start of each line. For example:</p>
-<div class="repl" data-id="e08f9eb5-d3c4-4f30-870f-9400a148ffda" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># This is a single-line comment.
+<pre><code class="language-python readonly"># This is a single-line comment.
 # This is also a single-line comment.
 print("I am learning about comments")
 </code></pre>
@@ -225,57 +198,36 @@ print("I am learning about comments")
 <p>There is some debate about how often to comment, and different programmers have different styles. Here's some basic advice:</p>
 <h3 id="31-comment-when-its-useful"><a class="header" href="#31-comment-when-its-useful">3.1 Comment When It’s Useful</a></h3>
 <p>For example, this comment is not useful:</p>
-<div class="repl" data-id="acab7d05-917c-40df-9be2-6751f83a2f39" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># This line prints out Hello World!
+<pre><code class="language-python readonly"># This line prints out Hello World!
 print("Hello World!")
 </code></pre>
 <p>Everyone can see what the code does, so this comment doesn’t add value. Only comment when it's not obvious what a piece of code does.</p>
 <h3 id="32-be-professional"><a class="header" href="#32-be-professional">3.2 Be Professional</a></h3>
 <p>Your comments reflect on you, especially if others are reading your code. Avoid unprofessional comments, like:</p>
-<div class="repl" data-id="dcc0f0ca-98d9-44be-a7ab-76ce10d94ca2" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># This code sucks!
+<pre><code class="language-python readonly"># This code sucks!
 print("Hello World!")
 </code></pre>
 <p>or:</p>
-<div class="repl" data-id="69873fb1-8c64-4c33-acce-d21df2fe8a1f" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># Workaround for Tyrion being a traitor and going off with that dragon lady!
+<pre><code class="language-python readonly"># Workaround for Tyrion being a traitor and going off with that dragon lady!
 print("Hello World!")
 </code></pre>
 <h3 id="33-keep-comments-brief-and-clear"><a class="header" href="#33-keep-comments-brief-and-clear">3.3 Keep Comments Brief and Clear</a></h3>
 <p>Make sure your comments are concise and to the point. If you need to write a longer explanation, split it into multiple lines. For example:</p>
-<div class="repl" data-id="6b5111b5-e182-471c-9736-0095074399a3" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
+<pre><code class="language-python readonly"># The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>would be better as</p>
-<div class="repl" data-id="0315930c-f22f-4db6-b724-d3da337eebe2" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># Prints Hello World!
+<pre><code class="language-python readonly"># Prints Hello World!
 print("Hello World!")
 </code></pre>
 <p>or:</p>
-<div class="repl" data-id="913044cf-cdd2-4aa0-84e0-53c95e9ff257" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python"># The following is a comment that has the following job.
+<pre><code class="language-python readonly"># The following is a comment that has the following job.
 # To tell the person reading the source code that this prints Hello World!
 print("Hello World!")
 </code></pre>
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Copy and paste the following code into <strong>main.py</strong>:</p>
-<div class="repl" data-id="909a743e-a428-433f-a5bf-8c2c7f56a36a" data-readonly="false" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
+<p>Copy the following code into a new Python file.</p>
 <pre><code class="language-python"># This is a single line comment in Python
 
 print("Replace this line with TASK 1")
@@ -291,58 +243,6 @@ print("with Comments")
 <p>Your final output in the terminal should look like this:</p>
 <pre><code>Single line comments start with #
 </code></pre>
-<!-- Custom REPL Script -->
-<script>
-  document.querySelectorAll(".repl").forEach((replElement) => {
-    const iframeElement = replElement.querySelector("iframe");
-
-    const id = replElement.getAttribute("data-id");
-    const lang = replElement.getAttribute("data-lang");
-    const code = getCode(replElement.nextElementSibling);
-    const readonly = replElement.getAttribute("data-readonly") === "true";
-    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
-
-    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
-
-    function mapTheme(bookTheme) {
-      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-    }
-
-    function getCode(element) {
-      // remove all the boring elements
-      const code = element.cloneNode(true);
-      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
-      return code.innerText.trim();
-    }
-
-    window.addEventListener("message", (event) => {
-      const repl = event.data.repl;
-      if (event.source === window || !repl) return;
-
-      // if the id is empty, then it's the first time the iframe is loaded
-      if (repl.id === "") {
-        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-        return;
-      }
-
-      if (repl.id !== id) return;
-
-      // update the iframe height
-      replElement.style.height = repl.dimensions.height + "px";
-      // show the iframe and hide the pre element
-      iframeElement.classList.remove("hide");
-      replElement.nextElementSibling.style.display = "none";
-    });
-
-    // listen to theme change
-    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        theme = mapTheme(event.target.id);
-        postmessage({ id, editor: { theme } });
-      });
-    });
-  });
-</script>
 
                     </main>
 

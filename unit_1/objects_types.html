@@ -173,28 +173,7 @@
 
                 <div id="content" class="content">
                     <main>
-                        <!-- Custom REPL Style -->
-<style>
-  .repl {
-    margin-block: 2rem;
-    position: relative;
-    isolation: isolate;
-  }
-  .repl iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  .repl iframe.hide {
-    top: 0;
-    left: 0;
-    opacity: 0;
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-  }
-</style>
-<h1 id="objects-types-operators-and-expressions"><a class="header" href="#objects-types-operators-and-expressions">Objects, Types, Operators, and Expressions</a></h1>
+                        <h1 id="objects-types-operators-and-expressions"><a class="header" href="#objects-types-operators-and-expressions">Objects, Types, Operators, and Expressions</a></h1>
 <p>To do anything useful in our programs, Python will need to represent data such as numbers, words and booleans. We will learn more about these in Units 2 and 3.</p>
 <p>For now we will introduce the most common 4 built-in data types.</p>
 <h2 id="1-objects-and-types"><a class="header" href="#1-objects-and-types">1. Objects and Types</a></h2>
@@ -208,18 +187,12 @@
 </tbody></table>
 </div>
 <p>A very useful function in python that we can use is <code>type()</code>. The <code>type()</code> function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.</p>
-<div class="repl" data-id="e5d06160-d019-41a0-8715-3435efd69bfa" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = type(10)
+<pre><code class="language-python readonly">x = type(10)
 print(x)
 </code></pre>
 <p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
 <p>You could do this in one line like so.</p>
-<div class="repl" data-id="88444eeb-4d1d-4efd-8832-54de198f6815" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">print(type(10))
+<pre><code class="language-python readonly">print(type(10))
 </code></pre>
 <p>We will stick to using <code>x</code> as it is more readable.</p>
 <p>If you run either of these you will see the output:</p>
@@ -227,24 +200,15 @@ print(x)
 </code></pre>
 <p>This is python telling you that <code>10</code> is an <strong>object</strong> of <strong>type</strong> <code>int</code>. For now, read class as <strong>type</strong>.</p>
 <p>Try it for these other <strong>objects</strong>.</p>
-<div class="repl" data-id="9f2a663f-2843-42bb-b257-a484066b2717" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = 10.3
+<pre><code class="language-python readonly">x = 10.3
 print(x)
 print(type(x))
 </code></pre>
-<div class="repl" data-id="2b450ce9-a4a5-4693-ab84-93e4b9c57df1" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = "This is a string"
+<pre><code class="language-python readonly">x = "This is a string"
 print(x)
 print(type(x))
 </code></pre>
-<div class="repl" data-id="a05879b2-2da8-47e9-a889-ab31dbe7729c" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = True
+<pre><code class="language-python readonly">x = True
 print(x)
 print(type(x))
 </code></pre>
@@ -252,20 +216,14 @@ print(type(x))
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
 <p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
-<div class="repl" data-id="60df8736-c623-4a71-be62-9d67fa8a466f" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = 10 + 5              # new object 15 assigned to x
+<pre><code class="language-python readonly">x = 10 + 5              # new object 15 assigned to x
 print(x)                # prints out 15
 print(type(x))          # prints out &lt;class 'int'&gt;
 </code></pre>
 <p>to create a new object <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>.</p>
-<div class="repl" data-id="98fa223e-3834-4ca2-9e8e-c0fb2e94af6d" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
+<pre><code class="language-python readonly">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
 print(x)                # prints out True
 print(type(x))          # prints out &lt;class 'bool'&gt;
 </code></pre>
@@ -274,76 +232,23 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
 <p>Try typing the following into the <strong>main.py</strong> and running:</p>
-<div class="repl" data-id="2803e5d9-23de-42a8-a159-802ca8e65261" data-readonly="true" data-lang="python">
-  <iframe class="hide" loading="lazy" name="mdbook-python-repl" allow="clipboard-write" src="https://mr-addict.github.io/mdbook-repl/embed/"></iframe>
-</div>
-<pre><code class="language-python">help(str)
+<pre><code class="language-python readonly">help(str)
 </code></pre>
-<p>You can also type <strong>python</strong> into the terminal to enter the <a href="https://www.python.org/shell/">Python Interative Shell</a> and then type <code>help(str)</code> and press Enter.</p>
+<p>You will need to click in the terminal and press <code>Ctrl + c</code> to exit this.</p>
+<p>You can also type <strong>python</strong> into the terminal to enter the <a href="https://www.python.org/shell/">Python Interative Shell</a> and then type <code>help(str)</code> and press Enter. You can open this by typing <code>python</code> into a terminal.</p>
 <hr />
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
-<p>Update <strong>main.py</strong> to print out the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
+<p>Create a new Python file.</p>
+<p>Edit the file to output the type of the following expressions. You will need to use the <code>print()</code> and the <code>type()</code> function.</p>
 <p>Make sure you have read all of the above before attempting this (especially the end of Section 1).</p>
-<pre><code class="language-python">12 + 5
+<pre><code class="language-python norepl">12 + 5
 </code></pre>
-<pre><code class="language-python">5 + 3.0
+<pre><code class="language-python norepl">5 + 3.0
 </code></pre>
-<pre><code class="language-python">12 / 5
+<pre><code class="language-python norepl">12 / 5
 </code></pre>
-<pre><code class="language-python">12 + 5 == 5 * 3.0
+<pre><code class="language-python norepl">12 + 5 == 5 * 3.0
 </code></pre>
-<!-- Custom REPL Script -->
-<script>
-  document.querySelectorAll(".repl").forEach((replElement) => {
-    const iframeElement = replElement.querySelector("iframe");
-
-    const id = replElement.getAttribute("data-id");
-    const lang = replElement.getAttribute("data-lang");
-    const code = getCode(replElement.nextElementSibling);
-    const readonly = replElement.getAttribute("data-readonly") === "true";
-    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
-
-    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
-
-    function mapTheme(bookTheme) {
-      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-    }
-
-    function getCode(element) {
-      // remove all the boring elements
-      const code = element.cloneNode(true);
-      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
-      return code.innerText.trim();
-    }
-
-    window.addEventListener("message", (event) => {
-      const repl = event.data.repl;
-      if (event.source === window || !repl) return;
-
-      // if the id is empty, then it's the first time the iframe is loaded
-      if (repl.id === "") {
-        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-        return;
-      }
-
-      if (repl.id !== id) return;
-
-      // update the iframe height
-      replElement.style.height = repl.dimensions.height + "px";
-      // show the iframe and hide the pre element
-      iframeElement.classList.remove("hide");
-      replElement.nextElementSibling.style.display = "none";
-    });
-
-    // listen to theme change
-    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        theme = mapTheme(event.target.id);
-        postmessage({ id, editor: { theme } });
-      });
-    });
-  });
-</script>
 
                     </main>
 

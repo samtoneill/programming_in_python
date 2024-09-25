@@ -173,35 +173,14 @@
 
                 <div id="content" class="content">
                     <main>
-                        <!-- Custom REPL Style -->
-<style>
-  .repl {
-    margin-block: 2rem;
-    position: relative;
-    isolation: isolate;
-  }
-  .repl iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  .repl iframe.hide {
-    top: 0;
-    left: 0;
-    opacity: 0;
-    position: absolute;
-    pointer-events: none;
-    z-index: -1;
-  }
-</style>
-<h1 id="the-hello-user-program"><a class="header" href="#the-hello-user-program">The Hello User Program</a></h1>
+                        <h1 id="the-hello-user-program"><a class="header" href="#the-hello-user-program">The Hello User Program</a></h1>
 <p>This is a mini-program and is presented to help you understand a concept.
 This is a very simple program that asks the user to input their name and their age.</p>
 <p>It then says hello back to the user.</p>
 <p>You will need to create a new file and paste this into <strong>main.py</strong> to play around with this.</p>
 <p>You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snippet will be copied.</p>
 <p><em><strong>Please note that you can't run snippets that try to take input, you will have to paste these into a Python interpreter.</strong></em></p>
-<pre><code class="language-python">name = input("Hello, what is your name?\n")
+<pre><code class="language-python norepl">name = input("Hello, what is your name?\n")
 age = input("What is your age?\n")
 print(f"Hello {name}, your age is {age}.")
 </code></pre>
@@ -212,58 +191,7 @@ print(f"Hello {name}, your age is {age}.")
 <li>We assign (<code>=</code>) the input to a variable (<code>name</code> and <code>age</code>)</li>
 <li>We print back out to the user using an f-string.</li>
 </ol>
-<p>The next lesson on Simple I/O (Input/Output) will explain these in more detail.<!-- Custom REPL Script --></p>
-<script>
-  document.querySelectorAll(".repl").forEach((replElement) => {
-    const iframeElement = replElement.querySelector("iframe");
-
-    const id = replElement.getAttribute("data-id");
-    const lang = replElement.getAttribute("data-lang");
-    const code = getCode(replElement.nextElementSibling);
-    const readonly = replElement.getAttribute("data-readonly") === "true";
-    let theme = mapTheme(localStorage.getItem("mdbook-theme") || "light");
-
-    const postmessage = (msg) => iframeElement.contentWindow.postMessage({ repl: msg }, "*");
-
-    function mapTheme(bookTheme) {
-      return bookTheme === "light" || bookTheme === "rust" ? "light" : "dark";
-    }
-
-    function getCode(element) {
-      // remove all the boring elements
-      const code = element.cloneNode(true);
-      code.querySelectorAll(".boring").forEach((boring) => boring.remove());
-      return code.innerText.trim();
-    }
-
-    window.addEventListener("message", (event) => {
-      const repl = event.data.repl;
-      if (event.source === window || !repl) return;
-
-      // if the id is empty, then it's the first time the iframe is loaded
-      if (repl.id === "") {
-        postmessage({ id, editor: { theme, lang, code, readonly, defaultCode: code } });
-        return;
-      }
-
-      if (repl.id !== id) return;
-
-      // update the iframe height
-      replElement.style.height = repl.dimensions.height + "px";
-      // show the iframe and hide the pre element
-      iframeElement.classList.remove("hide");
-      replElement.nextElementSibling.style.display = "none";
-    });
-
-    // listen to theme change
-    document.querySelectorAll("button[role='menuitem'].theme").forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        theme = mapTheme(event.target.id);
-        postmessage({ id, editor: { theme } });
-      });
-    });
-  });
-</script>
+<p>The next lesson on Simple I/O (Input/Output) will explain these in more detail.</p>
 
                     </main>
 
