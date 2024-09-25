@@ -16,7 +16,7 @@ For a good portion of this course, we will be putting our code within a single f
 
 For now, we can output a piece of text to the terminal by putting the following line into **main.py**. 
 
-```python,readonly
+```python
 print("Hello World!")
 ```
 

@@ -8,7 +8,7 @@ You can ask the user for input via the terminal using the ``input()`` function.
 
 For example,
 
-```python,norepl
+```python
 input("Please enter something:\n")
 ```
 
@@ -20,7 +20,7 @@ The user can then enter something. Try this in **main.py**
 
 The above code does not store the input that the user enters. To do this you need to assign it to a **variable**. Update **main.py** as follows:
 
-```python,norepl
+```python
 input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 ```
@@ -31,7 +31,7 @@ You can think of ``input_string`` as a box that stores the input from the user. 
 
 The line,
 
-```python,readonly
+```python
 print(f"You entered - {input_string}")
 ```
 
@@ -43,7 +43,7 @@ We will discuss **variables** and **f-strings** a lot more in the next unit.
 
 Whenever you get input from the user, it will be of type ``str``. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an ``int`` using the ``int()`` function.
 
-```python,norepl
+```python
 input_string = input("Please enter a number:\n")
 x = int(input_string)
 print(f"{x} + 5 = {x+5}")
@@ -57,7 +57,7 @@ What happens if you don't enter a number? Copy the code into **main.py** and hav
 
 NOTE: We could have done the casting in one line.
 
-```python,norepl
+```python
 x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
 ```

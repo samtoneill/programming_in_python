@@ -19,7 +19,7 @@ Python has several built-in **data types**, which it uses to represent data inte
 
 A very useful function in python that we can use is ```type()```. The `type()` function is a useful tool to check what type of data you're working with. Understanding the type of an object helps you know what operations can be performed on it and how Python will handle it in your program.
 
-```python,readonly
+```python
 x = type(10)
 print(x)
 ```
@@ -28,7 +28,7 @@ Here we are assigning the result of ``type(10)`` to the variable ``x``. Basicall
 
 You could do this in one line like so. 
 
-```python,readonly
+```python
 print(type(10))
 ```
 
@@ -43,19 +43,19 @@ This is python telling you that ```10``` is an **object** of **type** ```int```.
 
 Try it for these other **objects**.
 
-```python,readonly
+```python
 x = 10.3
 print(x)
 print(type(x))
 ```
 
-```python,readonly
+```python
 x = "This is a string"
 print(x)
 print(type(x))
 ```
 
-```python,readonly
+```python
 x = True
 print(x)
 print(type(x))
@@ -69,7 +69,7 @@ We can combine **objects** with **operators** to form **expressions**. When eval
 
 For example, we can combine the **objects** ```10``` and ```5``` with the ```+``` **operator**,
 
-```python,readonly
+```python
 x = 10 + 5              # new object 15 assigned to x
 print(x)                # prints out 15
 print(type(x))          # prints out <class 'int'>
@@ -80,7 +80,7 @@ All built-in **data types** have **operators** that we can use to form **express
 
 For example, we can test if two **expressions** are equal with the ```==``` comparison **operator**.
 
-```python,readonly
+```python
 x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
 print(x)                # prints out True
 print(type(x))          # prints out <class 'bool'>
@@ -96,7 +96,7 @@ The ``help()`` function gets information about an object (it can also be used fo
 
 Try typing the following into the **main.py** and running:
 
-```python,readonly
+```python
 help(str)
 ```
 
@@ -112,15 +112,15 @@ Create a new Python file.
 Edit the file to output the type of the following expressions. You will need to use the ``print()`` and the ```type()``` function.
 
 Make sure you have read all of the above before attempting this (especially the end of Section 1).
-```python,norepl
+```python
 12 + 5
 ```
-```python,norepl
+```python
 5 + 3.0
 ```
-```python,norepl
+```python
 12 / 5
 ```
-```python,norepl
+```python
 12 + 5 == 5 * 3.0
 ```

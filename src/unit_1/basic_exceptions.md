@@ -18,7 +18,7 @@ It means you have entered something that Python does not understand, this is com
 **NOTE: Always pay attention to the error message, it is telling you what is wrong with your code!**
 
 Try running the following code:
-```python,readonly
+```python
 print(hello world)
 ```
 You will get the following ``SyntaxError`` because of some missing ```""``` around the string.
@@ -37,7 +37,7 @@ Basically, Python reserves particular words such as ``print``.
 
 Try running the following code:
 
-```python,readonly
+```python
 printf("Hello World!")
 ```
 
@@ -54,7 +54,7 @@ A ```TypeError``` occurs when the data types of objects in an operation are inva
 
 Try running the following code:
 
-```python,readonly
+```python
 100/"5"
 ```
 
@@ -71,7 +71,7 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 
 1. Copy the following code into a new Python file. 
 
-```python,norepl
+```python
 # You need to fix the following lines
 # Run the code and then use the error messages to fix each line
 
@@ -89,20 +89,20 @@ print(int1 / str1)
 
 3. You will see a ```SyntaxError``` on line 5 because of some missing ```""``` around the string.
    
-```python,norepl
+```python
 print(hello world)
 ```
 Fix this so that it prints out ``hello world``.
 
 2. Once you have completed this run the code. You will see a ``NameError`` on line 8 because ```printf``` is not a valid name.
 
-```python,norepl
+```python
 printf("Hello World!")
 ```
 Fix this so that it prints out ``Hello World``.
 
 3. Once you have completed this run the code. You will see a ``TypeError`` on line 13 because we are tring to divide ```/``` an ```int``` by a ```string```.
-```python,norepl
+```python
 int1 = 100
 int2 = "10"
 print(int1 / int2)

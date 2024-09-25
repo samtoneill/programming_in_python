@@ -11,7 +11,7 @@ You will see two squares in the right corner of the code snippet below when you 
 
 ***Please note that you can't run snippets that try to take input, you will have to paste these into a Python interpreter.***
 
-```python,norepl
+```python
 name = input("Hello, what is your name?\n")
 age = input("What is your age?\n")
 print(f"Hello {name}, your age is {age}.")

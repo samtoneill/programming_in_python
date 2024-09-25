@@ -10,7 +10,7 @@ Comments are not interpreted by Python, so they don't affect how your code runs.
 
 Single-line comments start with a `#` (hash symbol). Everything following the `#` on that line will be ignored by Python. For example:
 
-```python,readonly
+```python
 # This is a single-line comment (This won't run).
 print("I am learning about comments")
 ```
@@ -21,7 +21,7 @@ Notice that comments are usually shown in a different color in your code editor.
 
 Python doesn't have a specific syntax for multiline comments. Instead, to comment out multiple lines, you need to place a `#` at the start of each line. For example:
 
-```python,readonly
+```python
 # This is a single-line comment.
 # This is also a single-line comment.
 print("I am learning about comments")
@@ -39,7 +39,7 @@ There is some debate about how often to comment, and different programmers have 
 
 For example, this comment is not useful:
 
-```python,readonly
+```python
 # This line prints out Hello World!
 print("Hello World!")
 ```
@@ -50,14 +50,14 @@ Everyone can see what the code does, so this comment doesn’t add value. Only c
 
 Your comments reflect on you, especially if others are reading your code. Avoid unprofessional comments, like:
 
-```python,readonly
+```python
 # This code sucks!
 print("Hello World!")
 ```
 
 or:
 
-```python,readonly
+```python
 # Workaround for Tyrion being a traitor and going off with that dragon lady!
 print("Hello World!")
 ```
@@ -66,21 +66,21 @@ print("Hello World!")
 
 Make sure your comments are concise and to the point. If you need to write a longer explanation, split it into multiple lines. For example:
 
-```python,readonly
+```python
 # The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
 print("Hello World!")
 ```
 
 would be better as
 
-```python,readonly
+```python
 # Prints Hello World!
 print("Hello World!")
 ```
 
 or:
 
-```python,readonly
+```python
 # The following is a comment that has the following job.
 # To tell the person reading the source code that this prints Hello World!
 print("Hello World!")
