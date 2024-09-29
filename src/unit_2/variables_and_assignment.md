@@ -24,8 +24,6 @@ this will print the value of the circumference of the circle with radius 6.
 
 The point is that the line ```circumference = 2 * pi * radius``` now used the variables ```pi``` and ```radius```  to calculate the value of the ``circumference``.
 
-This code is in **main.py** so you can run it if you wish.
-
 The following image illustrates the binding of the variables to the objects in memory. Note it isn't really how Python works internally, but it is good enough as a mental picture.
 
 ![Variable Assignment](assets/variable_assignment.png "Variable Assignment")
@@ -65,7 +63,7 @@ Python stores objects in memory and when you assign a variable it binds that var
 
 You can find the unique id of an object by using the ```id()``` function. This refers to the object's memory address and will be different each time you run the program. 
 
-Input the following two lines into the console, remember to press enter after each line:
+Input the following two lines into the terminal, remember to press enter after each line:
 
 ```python
 pi = 3.14
@@ -82,6 +80,8 @@ For now the ``id()`` function is a bit of a novelty. We will see later on that i
 # === TASK ===
 This should be relatively simple, consider it a freebie.
 
+Copy the following code into a new Python file.
+
 ```python
 pi = 3.14
 radius = 6
@@ -93,8 +93,6 @@ print(f"The circle with radius = {radius} has circumference = {circumference}")
 # In addition to the existing print statement, print out the new circumference.
 
 ```
- 
-Copy the above code into **main.py** to do the following:
 
 * Reassign ```radius``` to the value ```15```
 * Reassign ```circumference``` to the circumference of the circule with radius ``15``

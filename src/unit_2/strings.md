@@ -8,16 +8,16 @@ Python has a built-in datatype ``str`` known as a string, you can think of this 
 ## 1. Basic Printing of Strings
 
 
-Strings can be printed to the console using the python ```print()``` function (we will explore functions in detail later in the course).
+Strings can be printed to the terminal using the python ```print()``` function (we will explore functions in detail later in the course).
 
 For example:
 ```python
 print("hello world!")
 ```
 
-Prints ```hello world!``` to the console. 
+Prints ```hello world!``` to the terminal. 
 
-Whatever is contained between the brackets will be printed out to the console using double quotes ```""```.
+Whatever is contained between the brackets will be printed out to the terminal using double quotes ```""```.
 
 ## 2. Quotes
 
@@ -28,7 +28,7 @@ For example:
 print('hello world!')
 ```
 
-Also prints ```hello world!``` to the console as per section 1. 
+Also prints ```hello world!``` to the terminal as per section 1. 
 
 
 ***NOTE: Although we can use both, please stick to double quotes as most languages represent strings with double quotes!***
@@ -39,7 +39,7 @@ Also prints ```hello world!``` to the console as per section 1.
 My first program was "Hello World!" in Python
 ```
 
-Try the following in the **console**.
+Try the following in the **terminal**.
 
 ```python
 print("My first program was "Hello World!" in Python")
@@ -95,7 +95,7 @@ numbers = '''3
 print(numbers)
 ```
 
-The above will print out the following to the console.
+The above will print out the following to the terminal.
 
 ```
 3
@@ -104,7 +104,7 @@ The above will print out the following to the console.
 7
 ```
 
-If you have an escape character in your multiline string and you want this to appear in the console you should escape it with another ```\```. 
+If you have an escape character in your multiline string and you want this to appear in the terminal you should escape it with another ```\```. 
 
 For example,
 
@@ -232,11 +232,14 @@ Note that in front of the string we put an ``f``. This tells python that anythin
 
 ***
 # === TASK ===
-1. Print ```Programming in Python``` to the console. &nbsp;
 
-2. Print ```Programming in Python with single quotes``` to the console using single quotes ```''```.
+Create a new Python file.
 
-3. Print the following to the console.
+1. Print ```Programming in Python``` to the terminal. &nbsp;
+
+2. Print ```Programming in Python with single quotes``` to the terminal using single quotes ```''```.
+
+3. Print the following to the terminal.
 ```
 I know how to put "quotes" into a string.
   
@@ -248,7 +251,7 @@ I am using a multiline string to:
 - print multiple lines 
 - without the use of the escape character \n
 ```
-to the console.
+to the terminal.
 
 5. Create the following strings and store them in the variables ```str1``` and ```str2```
 
@@ -256,9 +259,9 @@ to the console.
 str1 = "string 1"
 str2 = "string 2"
 ```
-Print ```Hi, I am string 1 and I am string 2!``` to the console using string concatenation.
+Print ```Hi, I am string 1 and I am string 2!``` to the terminal using string concatenation.
 
-6. Print ```string 1 is before string 2 and string 2 is after string 1``` to the console using f-strings.
+6. Print ```string 1 is before string 2 and string 2 is after string 1``` to the terminal using f-strings.
 
 The entire output of the program should be as follows:
 ```

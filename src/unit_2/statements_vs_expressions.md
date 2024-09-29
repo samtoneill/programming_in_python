@@ -54,6 +54,8 @@ Here ``3 + 5`` is an expression and the result, ``8``, is assigned to the variab
 ***
 # === TASK ===
 A nice simple one.
+
+Create a new Python file.
  
 Print ```Statements instruct Python to do something```
  

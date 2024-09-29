@@ -5,7 +5,7 @@ This is a very simple program that asks the user to input their name and their a
 
 It then says hello back to the user. 
 
-You will need to create a new file and paste this into **main.py** to play around with this.
+You will need to create a new file and paste this in to have a play.
 
 You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snippet will be copied.
 

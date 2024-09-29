@@ -21,7 +21,7 @@ The following table provides a summary of ``int`` and ``float``.
 
 An ``int`` (integer) is simply a whole number such as ``5`` or ``-100``. If you assign a whole number to a variable, python will automatically know that the type of object is an ``int``. 
 
-Type the following two lines in the console:
+Type the following two lines in the terminal:
 
 ```python
 a = 10
@@ -34,7 +34,7 @@ You will see that the output confirms that ``a`` is of type ``int``.
 
 An ``float`` (floating point number) is a number containing one or more decimals, such as ``5.3`` or ``-100.43``. If you assign a decimal number to a variable, python will automatically know that the type of object is an ``float``. 
 
-Type the following two lines in the console:
+Type the following two lines in the terminal:
 
 ```python
 a = 10.6
@@ -60,7 +60,7 @@ That is astronomically big!
 
 You can combine an ``int`` and a ``float``. Python will internally understand to convert the ``int`` to a ``float`` so that you can combine two floats.
 
-For example, type the following into the console,
+For example, type the following into the terminal,
 
 ```python
 a = 1 + 3.3
@@ -164,7 +164,7 @@ For example,
 3 + 5 * 2
 ```
 
-is ``16`` right? If you enter this into the console you will get ``13``. Well done if you spotted this.
+is ``16`` right? If you enter this into the terminal you will get ``13``. Well done if you spotted this.
 
 This is because the multiplication ``*`` operator has higher precedence than the addition ``+`` operator. Python is doing the following
 
@@ -181,7 +181,7 @@ If you want to force the ``3 + 5`` to be evaluated first, then you need to use p
 ```python
 (3 + 5) * 2
 ```
-This now evaluates to ``16``. Try it in the console.
+This now evaluates to ``16``. Try it in the terminal.
 
 The following table gives the arithmetic operator precedence. Higher entries have higher precedence.
 
@@ -202,7 +202,7 @@ What happens then with the following:
 5 - 2 + 1
 ```
 
-If you try this in the console you will get the answer ``4``. However, this could have been read as either ``3 + 1`` or ``5 - 3`` depending on whether you evaluated the ``-`` or ``+`` first.
+If you try this in the terminal you will get the answer ``4``. However, this could have been read as either ``3 + 1`` or ``5 - 3`` depending on whether you evaluated the ``-`` or ``+`` first.
 
 Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:
 
@@ -276,15 +276,15 @@ This is identical, but it tells the reader more explicitly that the stuff in the
 
 ***
 # === TASK ===
-Copy the following code into **main.py**.
+Copy the following code into a new Python file.
 
 ```python
 # DO NOT TOUCH THE FOLLOWING LINES 4, 5 and 6
 # THESE ARE USED FOR THE TESTS. 
 
-a = int(input()) # leave this line alone
-b = int(input()) # leave this line alone
-c = int(input()) # leave this line alone
+a = int(input("Please enter a number: ")) # leave this line alone
+b = int(input("Please enter a number: ")) # leave this line alone
+c = int(input("Please enter a number: ")) # leave this line alone
 
 # TASK 1. 
 # print out the type of 10.3 + 5
@@ -300,20 +300,20 @@ c = int(input()) # leave this line alone
 # print the output of (a < b) == (a <= b)
 ```
 
-This reads in three whole numbers and stores them in variables ``a``, ``b`` and ``c``.
+This reads in three whole numbers and stores them in variables ``a``, ``b`` and ``c``. Try running the code and it will ask you for three numbers.
 
 1. Print the type of ``10.3 + 5``
 
-2. Fix the following two lines in **main.py**
+2. Fix the following two lines:
 
 ```
 print(a + b * c) # Correct this so that the ``+`` is evaluated first
 print(a**b+c)    # Correct this so that the exponent is b+c
 ```
 
-3. Print the output of ``a < b``
+3. Print the result of ``a < b``
 
-4. Print the output of ``(a < b) == (a <= b)``
+4. Print the result of ``(a < b) == (a <= b)``
 ***
 
 

@@ -2,7 +2,7 @@
 
   It is very common that you will need to convert one data type to another.
 
-  Type the following into the console:
+  Type the following into the terminal:
 
   ```python
   print("The meaning of life is " + 42)
@@ -22,14 +22,14 @@
 
   If you try this you will see that it works. 
   
-  Type ``str(42)`` into the console on its own and you will see that it returns the ``str`` ``'42'`` (note it uses single quotes, but that is the same as double quotes in Python!).
+  Type ``str(42)`` into the terminal on its own and you will see that it returns the ``str`` ``'42'`` (note it uses single quotes, but that is the same as double quotes in Python!).
 
 Note that we could have done the following:
 
 ```python
 print(f"The meaning of life is {42}")
 ```
-This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the console.
+This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.
 
 ## 1. How to Cast 
 
@@ -44,7 +44,7 @@ Casting in python is therefore done using constructor functions:
 
 ### 1.1 Examples
 
-Try these in the console:
+Try these in the terminal:
 
 ```python
 int(1)           # Creates an int with value 1
@@ -93,7 +93,7 @@ bool(None)       # Creates a bool with value False
 
 ***
 # === TASK ===
-Write a program in **main.py** so that it outputs the following to the console for a given X and Y.
+Create a new Python file and write a program that outputs the following to the terminal for a given X and Y.
 ``` The result of multiplying X by Y is X*Y ```
 
 For example, for 2.1 and 3:

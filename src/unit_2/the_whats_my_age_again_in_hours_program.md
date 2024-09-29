@@ -23,7 +23,7 @@ Print out the user's age in hours
 Please try to understand how this program works and match it with the pseudocode above. 
 
 
-To pass the test paste the code into **main.py**
+Copy and paste this code into a new file to play around with it.
 
 ## 1. The Complete Program
 ```python

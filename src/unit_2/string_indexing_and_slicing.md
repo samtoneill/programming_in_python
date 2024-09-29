@@ -129,7 +129,7 @@ print(str1[-4:-2]) # prints out character 11 and 12. Same as str1[11:13]
 
 ***
 # === TASK===
-Copy the following into **main.py**.
+Copy the following into a new Python file.
 ```python
 # DO NOT EDIT THESE TWO LINES
 firstname = input("Please enter a first name: \n")  # leave this alone!

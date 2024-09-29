@@ -1,16 +1,16 @@
 # String Methods  
 
-  Python has a number of built-in methods that you can use on strings to do simple transformations.
+Python has a number of built-in methods that you can use on strings to do simple transformations.
 
-  You can see a comprehensive list via the link in the **References**.
+You can see a comprehensive list via the link in the **References**.
 
-  ## 1. What is a Method?
+## 1. What is a Method?
 
-  A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.
+A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.
 
 For now, if we have a string we can call a method using the ``.`` notation and we will get back a new string.
 
-For example, type the following into the console,
+For example, type the following into the terminal,
 
 ```python
 "hello world".upper()
@@ -56,7 +56,7 @@ Take a look at the following link - [W3Schools - Python String Methods](https://
 ***
 # === TASK ===
 
-Copy the following into **main.py**.
+Copy the following into a new Python file.
 ```python
 sentence = input("Please enter a sentence:\n")
 
