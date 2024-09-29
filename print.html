@@ -90,7 +90,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item affix "><a href="programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item "><a href="unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item affix "><a href="programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item "><a href="unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="unit_2/numbers.html"><strong aria-hidden="true">2.2.</strong> Numbers</a></li><li class="chapter-item "><a href="unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings</a></li><li class="chapter-item "><a href="unit_2/casting.html"><strong aria-hidden="true">2.4.</strong> Casting</a></li><li class="chapter-item "><a href="unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item "><a href="unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
@@ -487,7 +487,7 @@ print("Hello World!"  )
 <p>This is a mini-program and is presented to help you understand a concept.
 This is a very simple program that asks the user to input their name and their age.</p>
 <p>It then says hello back to the user.</p>
-<p>You will need to create a new file and paste this into <strong>main.py</strong> to play around with this.</p>
+<p>You will need to create a new file and paste this in to have a play.</p>
 <p>You will see two squares in the right corner of the code snippet below when you hover over it with your mouse. Click this and the whole snippet will be copied.</p>
 <p><em><strong>Please note that you can't run snippets that try to take input, you will have to paste these into a Python interpreter.</strong></em></p>
 <pre><code class="language-python">name = input("Hello, what is your name?\n")
@@ -552,6 +552,833 @@ print(f"{x} + 5 = {x+5}")
 </code></pre>
 <p>I have seen students try to solve this with an <code>if</code> statement (we haven't even introduced this yet!). Please don't do this, your program should handle any number and print out the result of multiplying it by <code>10</code>. The two examples above are just two particular cases.</p>
 <p>HINT: You will need to cast the input to an <code>int</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="unit-2---basic-elements-of-python"><a class="header" href="#unit-2---basic-elements-of-python">Unit 2 - Basic Elements of Python</a></h1>
+<p>This unit looks at the basic elements of Python. It is really important that you get a good handle on these elements. That does not mean you have to memorise them, but you should understand them.</p>
+<p>Programmers regularly switch languages and look up things. Your secret programming weapon is Google! You will find almost unlimited resources on Python, but knowing the right words to use in a search will certainly help you.</p>
+<p>The lessons in this unit are:</p>
+<ul>
+<li>Variables and Assignment</li>
+<li>Statements vs Expressions</li>
+<li>Numbers</li>
+<li>Strings</li>
+<li>Casting</li>
+<li>String Indexing and Slicing</li>
+<li>String Methods</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="variables-and-assignment"><a class="header" href="#variables-and-assignment">Variables and Assignment</a></h1>
+<p><strong>Variables</strong> are one of the most important things in programming languages. They allow us to assign a name to an object so we can store it for use later on in our program.</p>
+<h2 id="1-assignment"><a class="header" href="#1-assignment">1. Assignment</a></h2>
+<p>We assign an object to a <strong>variable</strong> using the assignment operator <code>=</code>. For example,</p>
+<pre><code class="language-python">pi = 3.14
+</code></pre>
+<p>assigns <code>3.14</code> to the <strong>variable</strong> named <code>pi</code>.</p>
+<p>We can then use the variable in our programs. Consider the following program,</p>
+<pre><code class="language-python">pi = 3.14
+radius = 6
+circumference = 2 * pi * radius
+print(circumference)
+</code></pre>
+<p>this will print the value of the circumference of the circle with radius 6.</p>
+<p>The point is that the line <code>circumference = 2 * pi * radius</code> now used the variables <code>pi</code> and <code>radius</code>  to calculate the value of the <code>circumference</code>.</p>
+<p>The following image illustrates the binding of the variables to the objects in memory. Note it isn't really how Python works internally, but it is good enough as a mental picture.</p>
+<p><img src="unit_2/assets/variable_assignment.png" alt="Variable Assignment" title="Variable Assignment" /></p>
+<h2 id="2-reassignment"><a class="header" href="#2-reassignment">2. Reassignment</a></h2>
+<p>Python lets you reassign a variable to another object.</p>
+<p>The following code,</p>
+<pre><code class="language-python">pi = 3.14
+radius = 6
+circumference = 2 * pi * radius
+print(f"The circle with radius = {radius} has circumference = {circumference}")
+
+radius = 0
+
+print(f"The circle with radius = {radius} has circumference = {circumference}")
+</code></pre>
+<p>will output,</p>
+<pre><code>The circle with radius = 6 has circumference = 37.68
+The circle with radius = 0 has circumference = 37.68
+</code></pre>
+<p>because we reassigned the <strong>variable</strong> <code>radius</code> to the value <code>0</code>, but we did not recalculate the <code>circumference</code>.</p>
+<p>The following depicts the reassignment of the variable <code>radius</code>.
+<img src="unit_2/assets/variable_reassignment.png" alt="Variable Reassignment" title="Variable Assignment" />
+Image reproduced from Chapter 2: Introduction to Computation and Programming Using Python.</p>
+<h2 id="3-objects-in-memory"><a class="header" href="#3-objects-in-memory">3. Objects in Memory</a></h2>
+<p>Python stores objects in memory and when you assign a variable it binds that variable to the location of the object in memory.</p>
+<p>You can find the unique id of an object by using the <code>id()</code> function. This refers to the object's memory address and will be different each time you run the program.</p>
+<p>Input the following two lines into the terminal, remember to press enter after each line:</p>
+<pre><code class="language-python">pi = 3.14
+</code></pre>
+<pre><code class="language-python">id(pi)
+</code></pre>
+<p>For now the <code>id()</code> function is a bit of a novelty. We will see later on that it can prove essential in debugging programs when we are editing mutable (changeable) types like lists.</p>
+<p><em><strong>Note that two objects can have the same id if one object has been removed from memory (Python automatically cleans up objects that are no longer used). Essentially the unique id is being re-used.</strong></em></p>
+<hr />
+<h1 id="-task--6"><a class="header" href="#-task--6">=== TASK ===</a></h1>
+<p>This should be relatively simple, consider it a freebie.</p>
+<p>Copy the following code into a new Python file.</p>
+<pre><code class="language-python">pi = 3.14
+radius = 6
+circumference = 2 * pi * radius
+print(f"The circle with radius = {radius} has circumference = {circumference}")
+
+# Reassign radius to the value 15
+# Reassign circumference to the circumference of the circule with radius 15
+# In addition to the existing print statement, print out the new circumference.
+
+</code></pre>
+<ul>
+<li>Reassign <code>radius</code> to the value <code>15</code></li>
+<li>Reassign <code>circumference</code> to the circumference of the circule with radius <code>15</code></li>
+<li>In addition to the existing <code>print</code> statement, print out the new circumference.</li>
+</ul>
+<p>The output of the program should be:</p>
+<pre><code>The circle with radius = 6 has circumference = 37.68
+The circle with radius = 15 has circumference = 94.2
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="numbers"><a class="header" href="#numbers">Numbers</a></h1>
+<p>Python has three numeric types:</p>
+<ul>
+<li><code>int</code></li>
+<li><code>float</code></li>
+<li><code>complex</code></li>
+</ul>
+<p>Unless you are doing something specifically mathematical you will only use <code>int</code> and <code>float</code>. So we will cover just these in this lesson.</p>
+<h2 id="1-ints-and-floats"><a class="header" href="#1-ints-and-floats">1. ints and floats</a></h2>
+<p>The following table provides a summary of <code>int</code> and <code>float</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Data Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>int</code></td><td>An integer. There is no upper or lower limit to how high or low it can be (Python 3).</td></tr>
+<tr><td><code>float</code></td><td>A decimal number. A double-precision floating-point number, equivalent to double in many other programming languages.</td></tr>
+</tbody></table>
+</div>
+<h3 id="11-int"><a class="header" href="#11-int">1.1 int</a></h3>
+<p>An <code>int</code> (integer) is simply a whole number such as <code>5</code> or <code>-100</code>. If you assign a whole number to a variable, python will automatically know that the type of object is an <code>int</code>.</p>
+<p>Type the following two lines in the terminal:</p>
+<pre><code class="language-python">a = 10
+type(a)
+</code></pre>
+<p>You will see that the output confirms that <code>a</code> is of type <code>int</code>.</p>
+<h3 id="12-float"><a class="header" href="#12-float">1.2 float</a></h3>
+<p>An <code>float</code> (floating point number) is a number containing one or more decimals, such as <code>5.3</code> or <code>-100.43</code>. If you assign a decimal number to a variable, python will automatically know that the type of object is an <code>float</code>.</p>
+<p>Type the following two lines in the terminal:</p>
+<pre><code class="language-python">a = 10.6
+type(a)
+</code></pre>
+<p>You will see that the output confirms that <code>a</code> is of type <code>float</code>.</p>
+<p>You can find out the minimum and maximum float using</p>
+<pre><code class="language-python">import sys
+print(sys.float_info.min)
+print(sys.float_info.max)
+</code></pre>
+<p>On the Repl.it systems it is
+<code>-2.2250738585072014e+308</code> to <code>1.7976931348623157e+308</code>. Which is approximately <code>-2.23*(10**308)</code> to <code>1.80*(10**308)</code></p>
+<p>That is astronomically big!</p>
+<h3 id="13-dynamic-typing"><a class="header" href="#13-dynamic-typing">1.3 Dynamic Typing</a></h3>
+<p>You can combine an <code>int</code> and a <code>float</code>. Python will internally understand to convert the <code>int</code> to a <code>float</code> so that you can combine two floats.</p>
+<p>For example, type the following into the terminal,</p>
+<pre><code class="language-python">a = 1 + 3.3
+print(a)
+type(a)
+</code></pre>
+<p>the first line is adding an <code>int</code> and a <code>float</code> which results in an object of type <code>float</code> with the value <code>4.3</code>.</p>
+<h2 id="2-arithmetic-operators"><a class="header" href="#2-arithmetic-operators">2. Arithmetic Operators</a></h2>
+<p>Number objects can be combined with the following arithmetic operators.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>+</code></td><td>Addition</td><td><code>x + y</code></td></tr>
+<tr><td><code>-</code></td><td>Subtraction</td><td><code>x - y</code></td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>x * y</code></td></tr>
+<tr><td><code>/</code></td><td>Division</td><td><code>x / y</code></td></tr>
+<tr><td><code>%</code></td><td>Modulus</td><td><code>x % y</code></td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td><td><code>x ** y</code></td></tr>
+<tr><td><code>//</code></td><td>Floor Division</td><td><code>x // y</code></td></tr>
+</tbody></table>
+</div>
+<p>All of <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> will be familiar to you. However, <code>%</code>, <code>**</code> and <code>//</code> may not be.</p>
+<h4 id="201-modulus-"><a class="header" href="#201-modulus-">2.0.1 Modulus (<code>%</code>)</a></h4>
+<p>The modulus operator is very useful for testing if a whole number is divisible by another whole number. It is an implementation of modulo (clock) arithmetic in mathematics.</p>
+<p>If a number is divisible by another the output of <code>x % y</code> will be <code>0</code> (<code>x</code> and <code>y</code> can be positive or negative).</p>
+<pre><code class="language-python">10 % 3 # output is 1 (not divisible)
+10 % 2 # output is 0 (divisible)
+14 % 4 # output is 2 (not divisible)
+14 % 7 # output is 0 (divisible)
+</code></pre>
+<p>You will see this in computational mathematics, for more info look at
+<a href="https://realpython.com/python-modulo-operator/">Modulus Operator - Real Python</a></p>
+<p>It can also be used to find the remainder, but be careful, this doesn't work in all circumstances. I would always use <code>math.remainder()</code>.</p>
+<pre><code class="language-python">import math # imports extra maths stuff
+print(math.remainder(10, 3)) # remainder of 10/3 is 1
+print(10 % 3) # output is 1. (% WORKS)
+
+print(math.remainder(-10, 3)) # remainder of 10/3 is 1
+print(-10 % 3) # output is 2. (% DOES NOT WORK)
+
+print(math.remainder(10, -3)) # remainder of 10/3 is -1
+print(10 % -3) # output is -2. (% DOES NOT WORK)
+
+print(math.remainder(-10, -3)) # remainder of 10/3 is -1
+print(-10 % -3) # output is -1. (% WORKS)
+</code></pre>
+<p>So it works when both numbers are positive or both numbers are negative.</p>
+<p>My advice is don't use it for the remainder.</p>
+<h4 id="202-exponentiation-"><a class="header" href="#202-exponentiation-">2.0.2 Exponentiation (<code>**</code>)</a></h4>
+<p>The exponentiation operator <code>**</code> takes the number <code>x</code> (called the base) to the power of <code>y</code> (called the exponent).</p>
+<pre><code class="language-python">2**3 # Evaluates to 8 (i.e. 2*2*2)
+2**4 # Evaluates to 16 (i.e. 2*2*2*2)
+5**2 # Evaluates to 25 (i.e. 5*5)
+5**3 # Evaluates to 125 (i.e. 5*5*5)
+</code></pre>
+<h4 id="203-floor-division-"><a class="header" href="#203-floor-division-">2.0.3 Floor Division (<code>//</code>)</a></h4>
+<p>The floor division operator <code>//</code> takes the number <code>x/y</code> and rounds it down.</p>
+<p>For example,</p>
+<p><code>10/4 </code> is <code>2.5</code> rounded down is <code>2</code>.
+So,</p>
+<pre><code class="language-python">10//4 # Evaluates to 2
+</code></pre>
+<p><code>-10/4 </code> is <code>-2.5</code> rounded down is <code>-3</code>.
+So,</p>
+<pre><code class="language-python">-10//4 #Evaluates to -3
+</code></pre>
+<h3 id="21-order-of-operations"><a class="header" href="#21-order-of-operations">2.1 Order of Operations</a></h3>
+<p>When using arithmetic operators you need to be aware of the order in which Python evaluates an operator. This is known as the operator precedence.</p>
+<p>For example,</p>
+<pre><code class="language-python">3 + 5 * 2
+</code></pre>
+<p>is <code>16</code> right? If you enter this into the terminal you will get <code>13</code>. Well done if you spotted this.</p>
+<p>This is because the multiplication <code>*</code> operator has higher precedence than the addition <code>+</code> operator. Python is doing the following</p>
+<pre><code># This is not code, we are manually evaluating to see how Python works with this expression
+
+3 + 5 * 2     # (Evaluate 5 * 2)
+3 + 10        # (Evaluate 3 + 10)
+13            # (Final Object)
+</code></pre>
+<p>If you want to force the <code>3 + 5</code> to be evaluated first, then you need to use parentheses.</p>
+<pre><code class="language-python">(3 + 5) * 2
+</code></pre>
+<p>This now evaluates to <code>16</code>. Try it in the terminal.</p>
+<p>The following table gives the arithmetic operator precedence. Higher entries have higher precedence.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th></tr></thead><tbody>
+<tr><td><code>()</code></td><td>Parentheses</td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td></tr>
+<tr><td><code>*</code>, <code>/</code>, <code>%</code>, <code>//</code></td><td>Multiplication, Division, Modulus, Floor Division</td></tr>
+<tr><td><code>+</code>, <code>-</code></td><td>Addition, Subtraction</td></tr>
+</tbody></table>
+</div>
+<h3 id="22-left-to-right-evaluation"><a class="header" href="#22-left-to-right-evaluation">2.2 Left-to-right Evaluation</a></h3>
+<p>You will notice from the table that some operators have the same precedence as each.</p>
+<p>What happens then with the following:</p>
+<pre><code class="language-python">5 - 2 + 1
+</code></pre>
+<p>If you try this in the terminal you will get the answer <code>4</code>. However, this could have been read as either <code>3 + 1</code> or <code>5 - 3</code> depending on whether you evaluated the <code>-</code> or <code>+</code> first.</p>
+<p>Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:</p>
+<pre><code># This is not code, we are manually evaluating to see how Python works with this expression
+
+5 - 2 + 1     # (Evaluate 5 - 2)
+3 + 1         # (Evaluate 3 + 1)
+4             # (Final Object)
+</code></pre>
+<h2 id="3-comparison-operators"><a class="header" href="#3-comparison-operators">3. Comparison Operators</a></h2>
+<p>You can also compare two numbers and they will result in a <code>bool</code> object. Either <code>True</code> or <code>False</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>Equal</td><td><code>x == y</code></td></tr>
+<tr><td><code>!=</code></td><td>Not equal</td><td><code>x != y</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>x &gt; y</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>x &lt; y</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>x &gt;= y</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>x &lt;= y</code></td></tr>
+</tbody></table>
+</div>
+<p>For example, the following expressions evaluate to:</p>
+<div class="table-wrapper"><table><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>3 &lt; 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>3 &gt; 3</code></td><td><code>False</code></td></tr>
+<tr><td><code>3 &gt;= 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>3 == 5</code></td><td><code>False</code></td></tr>
+<tr><td><code>3 != 5</code></td><td><code>True</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="31-order-of-precedence"><a class="header" href="#31-order-of-precedence">3.1 Order of Precedence</a></h3>
+<p>All the comparison operators given above have lower precedence than the arithmetic operators.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th></tr></thead><tbody>
+<tr><td><code>()</code></td><td>Parentheses</td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td></tr>
+<tr><td><code>*</code>, <code>/</code>, <code>%</code>, <code>//</code></td><td>Multiplication, Division, Modulus, Floor Division</td></tr>
+<tr><td><code>+</code>, <code>-</code></td><td>Addition, Subtraction</td></tr>
+<tr><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>Comparison Operators</td></tr>
+</tbody></table>
+</div>
+<p>Therefore something like the following expression,</p>
+<pre><code class="language-python">3 + 5 == 3 * 5
+</code></pre>
+<p>is evaluated as follows:</p>
+<pre><code class="language-python"># This is not code, we are manually evaluating to see how Python works with this expression
+3 + 5 == 3 * 5   # Evaluate 3 + 5
+8 == 3 * 5       # Evaluate 3 * 5
+8 == 15          # Evaluate 8 == 15
+False
+</code></pre>
+<p><em><strong>Note: I would always want to convey my intention and not rely on the order of precedence, it is easy to forget. So I would rewrite the above as:</strong></em></p>
+<pre><code class="language-python">(3 + 5) == (3 * 5)
+</code></pre>
+<p>This is identical, but it tells the reader more explicitly that the stuff in the parentheses is evaluated first.</p>
+<hr />
+<h1 id="-task--7"><a class="header" href="#-task--7">=== TASK ===</a></h1>
+<p>Copy the following code into a new Python file.</p>
+<pre><code class="language-python"># DO NOT TOUCH THE FOLLOWING LINES 4, 5 and 6
+# THESE ARE USED FOR THE TESTS. 
+
+a = int(input("Please enter a number: ")) # leave this line alone
+b = int(input("Please enter a number: ")) # leave this line alone
+c = int(input("Please enter a number: ")) # leave this line alone
+
+# TASK 1. 
+# print out the type of 10.3 + 5
+
+# TASK 2.
+# print(a + b * c) # Correct this so that the ``+`` is evaluated first
+# print(a**b+c)    # Correct this so that the exponent is b+c
+
+# TASK 3. 
+# print the output of a &lt; b
+
+# TASK 4. 
+# print the output of (a &lt; b) == (a &lt;= b)
+</code></pre>
+<p>This reads in three whole numbers and stores them in variables <code>a</code>, <code>b</code> and <code>c</code>. Try running the code and it will ask you for three numbers.</p>
+<ol>
+<li>
+<p>Print the type of <code>10.3 + 5</code></p>
+</li>
+<li>
+<p>Fix the following two lines:</p>
+</li>
+</ol>
+<pre><code>print(a + b * c) # Correct this so that the ``+`` is evaluated first
+print(a**b+c)    # Correct this so that the exponent is b+c
+</code></pre>
+<ol start="3">
+<li>
+<p>Print the result of <code>a &lt; b</code></p>
+</li>
+<li>
+<p>Print the result of <code>(a &lt; b) == (a &lt;= b)</code></p>
+</li>
+</ol>
+<hr />
+<h1 id="references-1"><a class="header" href="#references-1">References</a></h1>
+<p><a href="https://www.w3schools.com/python/python_operators.asp">W3schools Python Operators</a></p>
+<p><a href="https://www.programiz.com/python-programming/precedence-associativity">Precedence and Associativity of Operators in Python</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="strings"><a class="header" href="#strings">Strings</a></h1>
+<p>This lesson introduces you to the basics of strings in Python.</p>
+<p>Python has a built-in datatype <code>str</code> known as a string, you can think of this as a piece of text.</p>
+<h2 id="1-basic-printing-of-strings"><a class="header" href="#1-basic-printing-of-strings">1. Basic Printing of Strings</a></h2>
+<p>Strings can be printed to the terminal using the python <code>print()</code> function (we will explore functions in detail later in the course).</p>
+<p>For example:</p>
+<pre><code class="language-python">print("hello world!")
+</code></pre>
+<p>Prints <code>hello world!</code> to the terminal.</p>
+<p>Whatever is contained between the brackets will be printed out to the terminal using double quotes <code>""</code>.</p>
+<h2 id="2-quotes"><a class="header" href="#2-quotes">2. Quotes</a></h2>
+<p>In Python strings can be enclosed in either single quotes <code>'...'</code> or double quotes <code>"..."</code></p>
+<p>For example:</p>
+<pre><code class="language-python">print('hello world!')
+</code></pre>
+<p>Also prints <code>hello world!</code> to the terminal as per section 1.</p>
+<p><em><strong>NOTE: Although we can use both, please stick to double quotes as most languages represent strings with double quotes!</strong></em></p>
+<h2 id="3-escape-characters"><a class="header" href="#3-escape-characters">3. Escape Characters</a></h2>
+<pre><code>My first program was "Hello World!" in Python
+</code></pre>
+<p>Try the following in the <strong>terminal</strong>.</p>
+<pre><code class="language-python">print("My first program was "Hello World!" in Python")
+</code></pre>
+<p>You will see a <code>SyntaxError: invalid syntax</code>, this is the Python interpreter telling you that it does not understand the code you have entered. If you look closely you will see that it is pointing to the <code>H</code>, the character after the second <code>""</code>. This is because it is illegal to put a double quote character <code>"</code> within a string.</p>
+<p>To fix this we need to use an <strong>escape character</strong>, in Python, this is the <code>\</code> (backslash) followed by a particular character.</p>
+<p>Amend the previous line of code to include backslashes for the quotes in the string.</p>
+<pre><code class="language-python">print("My first program was \"Hello World!\" in Python")
+</code></pre>
+<p>If you run this you will now get the desired output <code>My first program was "Hello World!" in Python</code>.</p>
+<p>There are a number of special escape characters in Python, you can look them up. We will just look at the following:</p>
+<div class="table-wrapper"><table><thead><tr><th>Name</th><th>Escape Character</th></tr></thead><tbody>
+<tr><td>tab</td><td><code>\t</code></td></tr>
+<tr><td>new line</td><td><code>\n</code></td></tr>
+<tr><td>backslash</td><td><code>\\</code></td></tr>
+<tr><td>single quotation mark</td><td><code>\'</code> (You only need to use this when the string in enclosed is single quotation marks.)</td></tr>
+<tr><td>double quotation mark</td><td><code>\"</code> (You only need to use this when the string in enclosed is double quotation marks.)</td></tr>
+</tbody></table>
+</div>
+<p>For example,</p>
+<pre><code class="language-python">print("My first program was \"Hello World!\" in Python\n\nPython is cool!")
+</code></pre>
+<p>prints out :</p>
+<pre><code>My first program was "Hello World!" in Python
+  
+Python is cool!
+</code></pre>
+<h2 id="4-multiline-strings"><a class="header" href="#4-multiline-strings">4. Multiline Strings</a></h2>
+<p>Multiline strings let us write multiple lines in a string without escape characters or multiple print statements. In Python, they start with <code>'''</code> or <code>"""</code> and end the same way.</p>
+<pre><code class="language-python">numbers = '''3
+5
+6
+7
+'''  
+print(numbers)
+</code></pre>
+<p>The above will print out the following to the terminal.</p>
+<pre><code>3
+5
+6
+7
+</code></pre>
+<p>If you have an escape character in your multiline string and you want this to appear in the terminal you should escape it with another <code>\</code>.</p>
+<p>For example,</p>
+<pre><code class="language-python">print('''This is a multiline string.
+
+The tab escape character in python is \t.
+''')
+</code></pre>
+<p>will result in the output:</p>
+<pre><code>This is a multiline string.
+
+print('''This is a multiline string.
+
+The tab escape character in python is   .
+''')
+</code></pre>
+<p>i.e. it will put a tab into the output. To get <code>\t</code> to show up you need to escape it with another <code>\</code> as follows:</p>
+<pre><code class="language-python">print('''This is a multiline string.
+
+The tab escape character in python is \\t.
+''')
+</code></pre>
+<p><em><strong>NOTE: This is the same in a normal string. To output an escape character as text you should escape it!</strong></em></p>
+<h2 id="5-concatenating-strings"><a class="header" href="#5-concatenating-strings">5. Concatenating Strings</a></h2>
+<p>To concatenate, or combine, strings you can use the <code>+</code> operator.</p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "Hello"
+str2 = "World!"
+
+print(str1 + str2)
+</code></pre>
+<p>results in the output:</p>
+<pre><code>HelloWorld!
+</code></pre>
+<p>To get the standard <code>Hello World!</code> we could do the following.</p>
+<pre><code class="language-python">str1 = "Hello"
+str2 = "World!"
+
+print(str1 + " " + str2)
+</code></pre>
+<p>Note that you can also just concatenate strings within the print function:</p>
+<pre><code class="language-python">print("Hello" + " " + "World")
+</code></pre>
+<h2 id="6-formatting-strings"><a class="header" href="#6-formatting-strings">6. Formatting Strings</a></h2>
+<p>We can also combine strings using the <code>format()</code> method.</p>
+<p>The <code>format()</code> method takes the passed arguments and puts them in the string where the placeholders <code>{}</code> are:</p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "string 1"
+str2 = "string 2"
+print("Hello {} and hello {}.".format(str1, str2))
+</code></pre>
+<p>results in the output:</p>
+<pre><code>Hello string 1 and hello string 2.
+</code></pre>
+<p>We can also achieve this using index numbers starting at <code>{0}</code></p>
+<pre><code class="language-python">str1 = "string 1"
+str2 = "string 2"
+print("Hello {0} and hello {1}.".format(str1, str2))
+</code></pre>
+<p>This is especially useful if you wish to repeat strings stored in variables.</p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "string 1"
+str2 = "string 2"
+print("Hello {0} and hello {1}.\nBye {0} and bye {1}.".format(str1, str2))
+</code></pre>
+<p>results in the output:</p>
+<pre><code>Hello string 1 and hello string 2.
+Bye string 1 and bye string 2.
+</code></pre>
+<h2 id="7-f-strings"><a class="header" href="#7-f-strings">7. f-Strings</a></h2>
+<p>Since Python 3.6 you can use f-Strings (formatted string literals), we will use these throughout the course, but you should understand how to use the others in case someone else has written code using them.</p>
+<p>We can achieve the previous output by doing the following:</p>
+<pre><code class="language-python">str1 = "string 1"
+str2 = "string 2"
+print(f"Hello {str1} and hello {st2}.\nBye {str1} and bye {str2}.")
+</code></pre>
+<p>which again results in the output:</p>
+<pre><code>Hello string 1 and hello string 2.
+Bye string 1 and bye string 2.
+</code></pre>
+<p>Note that in front of the string we put an <code>f</code>. This tells python that anything in curly braces should be evaluated. So in the example above, the values of <code>str1</code> and <code>str2</code> are substituted into the string.</p>
+<hr />
+<h1 id="-task--8"><a class="header" href="#-task--8">=== TASK ===</a></h1>
+<p>Create a new Python file.</p>
+<ol>
+<li>
+<p>Print <code>Programming in Python</code> to the terminal.  </p>
+</li>
+<li>
+<p>Print <code>Programming in Python with single quotes</code> to the terminal using single quotes <code>''</code>.</p>
+</li>
+<li>
+<p>Print the following to the terminal.</p>
+</li>
+</ol>
+<pre><code>I know how to put "quotes" into a string.
+  
+And put in new lines!
+</code></pre>
+<ol start="4">
+<li>Using a multiline string print</li>
+</ol>
+<pre><code>I am using a multiline string to:
+- print multiple lines 
+- without the use of the escape character \n
+</code></pre>
+<p>to the terminal.</p>
+<ol start="5">
+<li>Create the following strings and store them in the variables <code>str1</code> and <code>str2</code></li>
+</ol>
+<pre><code class="language-python">str1 = "string 1"
+str2 = "string 2"
+</code></pre>
+<p>Print <code>Hi, I am string 1 and I am string 2!</code> to the terminal using string concatenation.</p>
+<ol start="6">
+<li>Print <code>string 1 is before string 2 and string 2 is after string 1</code> to the terminal using f-strings.</li>
+</ol>
+<p>The entire output of the program should be as follows:</p>
+<pre><code>Programming in Python
+Programming in Python with single quotes
+I know how to put "quotes" into a string.
+
+And put in new lines!
+I am using a multiline string to:
+- print multiple lines
+- without the use of the escape character \n
+Hi, I am string 1 and I am string 2!
+string 1 is before string 2 and string 2 is after string 1
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="casting"><a class="header" href="#casting">Casting</a></h1>
+<p>It is very common that you will need to convert one data type to another.</p>
+<p>Type the following into the terminal:</p>
+<pre><code class="language-python">print("The meaning of life is " + 42)
+</code></pre>
+<p>You will the following <code>TypeError</code>:</p>
+<p><code>TypeError: can only concatenate str (not "int") to str</code></p>
+<p>This is because you are trying to add a <code>str</code> and an <code>int</code>. Python does not know how to do this. To correct this you need to do something called casting.</p>
+<p>The following code casts (converts) the <code>int</code> to a <code>str</code> using the constructor function <code>str()</code>:</p>
+<pre><code class="language-python">print("The meaning of life is " + str(42))
+</code></pre>
+<p>If you try this you will see that it works.</p>
+<p>Type <code>str(42)</code> into the terminal on its own and you will see that it returns the <code>str</code> <code>'42'</code> (note it uses single quotes, but that is the same as double quotes in Python!).</p>
+<p>Note that we could have done the following:</p>
+<pre><code class="language-python">print(f"The meaning of life is {42}")
+</code></pre>
+<p>This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.</p>
+<h2 id="1-how-to-cast"><a class="header" href="#1-how-to-cast">1. How to Cast</a></h2>
+<p>Casting in python is therefore done using constructor functions:</p>
+<div class="table-wrapper"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>int()</code></td><td>Constructs an integer number from an integer, a float (by removing all decimals), or a string (providing the string represents a whole number)</td></tr>
+<tr><td><code>float()</code></td><td>Constructs a float number from an integer, a float, or a string (providing the string represents a float or an integer)</td></tr>
+<tr><td><code>str()</code></td><td>Constructs a string from a wide variety of data types, including strings, integers, floats, and booleans</td></tr>
+<tr><td><code>bool()</code></td><td>Constructs a boolean from a wide variety of data types, including strings, integers, floats, and booleans</td></tr>
+</tbody></table>
+</div>
+<h3 id="11-examples"><a class="header" href="#11-examples">1.1 Examples</a></h3>
+<p>Try these in the terminal:</p>
+<pre><code class="language-python">int(1)           # Creates an int with value 1
+int("2")         # Creates an int with value 2
+int(4.3)         # Creates an int with value 4
+int(True)        # Creates an int with value 1
+int(False)       # Creates an int with value 0
+</code></pre>
+<pre><code class="language-python">float(1)         # Creates a float with value 1.0
+float("2")       # Creates a float with value 2.0
+float("3.142")   # Creates a float with value 3.142
+float(4.3)       # Creates a float with value 4.3
+float(True)      # Creates a float with value 1.0
+float(False)     # Creates a float with value 0.0
+</code></pre>
+<pre><code class="language-python">str(1)           # Creates a str with value '1'
+str("3.142")     # Creates a str with value '3.142'
+str(4.3)         # Creates a str with value '4.3'
+str(True)        # Creates a str with value 'True'
+str(False)       # Creates a str with value 'False'
+</code></pre>
+<p><code>bool()</code> can throw up some unexpected results unless you understand what it is doing.</p>
+<p>You might think that <code>bool("0")</code> would result in <code>False</code>, it doesn't!</p>
+<p>Python treats everything as <code>True</code> other than <code>False</code>, <code>0</code>, an empty string <code>""</code> and some other things we have yet to encounter, empty lists, dictionaries, tuples, and the <code>None</code> keyword which represents no value at all (more on that later).</p>
+<pre><code class="language-python">bool(1)          # Creates a bool with value True
+bool("3.142")    # Creates a bool with value True
+bool(4.3)        # Creates a bool with value True
+bool("0")        # Creates a bool with value True
+bool(True)       # Creates a bool with value True
+bool(False)      # Creates a bool with value False
+bool(0)          # Creates a bool with value False
+bool("")         # Creates a bool with value False
+bool([])         # Creates a bool with value False
+bool({})         # Creates a bool with value False
+bool(())         # Creates a bool with value False
+bool(None)       # Creates a bool with value False
+</code></pre>
+<hr />
+<h1 id="-task--9"><a class="header" href="#-task--9">=== TASK ===</a></h1>
+<p>Create a new Python file and write a program that outputs the following to the terminal for a given X and Y.
+<code>The result of multiplying X by Y is X*Y</code></p>
+<p>For example, for 2.1 and 3:</p>
+<pre><code>Please enter a number:
+2.1
+Please enter another number:
+3
+The result of multiplying 2.1 by 3.0 is 6.3
+</code></pre>
+<p>For example, for 5.2 and 3.4:</p>
+<pre><code>Please enter a number:
+5.2
+Please enter another number:
+3.4
+The result of multiplying 5.2 by 3.4 is 17.68
+</code></pre>
+<p><em><strong>Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.</strong></em></p>
+<hr />
+<h2 id="references-2"><a class="header" href="#references-2">References</a></h2>
+<p><a href="https://www.w3schools.com/python/python_casting.asp">W3Schools - Python Casting</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-whats-my-age-again-in-hours-program"><a class="header" href="#the-whats-my-age-again-in-hours-program">The What's My Age Again (in Hours)? Program</a></h1>
+<p>The following program is named after the pop-punk classic by <strong>Blink 182 - What's My Age Again</strong> off the album <strong>Enema of the State</strong>.</p>
+<p>The program asks the user for the hour, day, month, and year of their birth.</p>
+<p>It then outputs the person's age in hours.</p>
+<p>Here is a plan for our program.</p>
+<p>In pseudocode:</p>
+<pre><code>Ask the user for the hour, day, month and, year of birth
+
+Compute the difference between the current date and time and the user's birth
+
+Convert the difference into hours
+
+Print out the user's age in hours
+</code></pre>
+<p>Please try to understand how this program works and match it with the pseudocode above.</p>
+<p>Copy and paste this code into a new file to play around with it.</p>
+<h2 id="1-the-complete-program"><a class="header" href="#1-the-complete-program">1. The Complete Program</a></h2>
+<pre><code class="language-python">import datetime
+
+hour = int(input("What hour (24hr) were you born?\n"))
+day = int(input("What day (number) of the month were you born?\n"))
+month = int(input("What number month were you born?\n"))
+year = int(input("What year were you born?\n"))
+
+# create a new datetime object with user input
+birth_datetime = datetime.datetime(year, month, day, hour)
+# get current datetime
+current_datetime = datetime.datetime.now()
+# compute the difference
+diff = current_datetime - birth_datetime
+
+# convert days (*24) and seconds (/3600) to hours and sum 
+hours = diff.days*24 + diff.seconds/3600
+
+print(f"Your age in hours is {round(hours)}.")
+</code></pre>
+<p>How would you estimate that the output is actually correct?</p>
+<p>You should try and do a calculation to convince yourself that this works properly.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="string-methods"><a class="header" href="#string-methods">String Methods</a></h1>
+<p>Python has a number of built-in methods that you can use on strings to do simple transformations.</p>
+<p>You can see a comprehensive list via the link in the <strong>References</strong>.</p>
+<h2 id="1-what-is-a-method"><a class="header" href="#1-what-is-a-method">1. What is a Method?</a></h2>
+<p>A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.</p>
+<p>For now, if we have a string we can call a method using the <code>.</code> notation and we will get back a new string.</p>
+<p>For example, type the following into the terminal,</p>
+<pre><code class="language-python">"hello world".upper()
+</code></pre>
+<p>returns the new string:</p>
+<pre><code class="language-python">"HELLO WORLD"
+</code></pre>
+<p>Here we called the <code>upper()</code> method on the <code>str</code> object <code>"hello world"</code> and it gave us back the <code>str</code> <code>"HELLO WORLD"</code>.</p>
+<h3 id="11-be-careful"><a class="header" href="#11-be-careful">1.1 Be Careful</a></h3>
+<p>String methods return new strings, consider the following code:</p>
+<pre><code class="language-python">a = "hello world"    # (assign "hello world" to variable a)
+a.upper()            # (call upper() on variable a)
+print(a)             # (print a)
+</code></pre>
+<p>will output</p>
+<pre><code>hello world
+</code></pre>
+<p>This is because it returns a new string, it does NOT change the original string. So <code>a</code> is left as <code>"hello world"</code>.</p>
+<p>We would either have to do the following to print out the upper case version,</p>
+<pre><code class="language-python">a = "hello world"    # (assign "hello world" to variable a)
+print(a.upper())     # (print out the result of calling upper() on variable a)
+</code></pre>
+<p>or,</p>
+<pre><code class="language-python">a = "hello world"    # (assign "hello world" to variable a)
+b = a.upper()        # (call upper() on variable a and assign result to variable b)
+print(b)             # (print b)
+</code></pre>
+<h2 id="12-familiarise-yourself"><a class="header" href="#12-familiarise-yourself">1.2 Familiarise Yourself</a></h2>
+<p>Take a look at the following link - <a href="https://www.w3schools.com/python/python_ref_string.asp">W3Schools - Python String Methods</a> and try some of these out. You will need some of them for the <strong>TASK</strong>.</p>
+<hr />
+<h1 id="-task--10"><a class="header" href="#-task--10">=== TASK ===</a></h1>
+<p>Copy the following into a new Python file.</p>
+<pre><code class="language-python">sentence = input("Please enter a sentence:\n")
+
+print(sentence)
+</code></pre>
+<p>Amend the code so that the inputted sentence is then printed out as</p>
+<ol>
+<li>upper case</li>
+<li>lower case</li>
+<li>first character of each word is upper case</li>
+</ol>
+<p>For example,</p>
+<pre><code>Please enter a sentence:
+The quick brown fox jumps over the lazy dog
+THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG
+the quick brown fox jumps over the lazy dog
+The Quick Brown Fox Jumps Over The Lazy Dog
+</code></pre>
+<p><em><strong>Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.</strong></em></p>
+<hr />
+<h1 id="references-3"><a class="header" href="#references-3">References</a></h1>
+<p><a href="https://www.w3schools.com/python/python_ref_string.asp">W3Schools - Python String Methods</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="string-indexing-and-slicing"><a class="header" href="#string-indexing-and-slicing">String Indexing and Slicing</a></h1>
+<p>A string is a sequence of characters representing Unicode characters.</p>
+<p>For example the string <code>"Helloworld"</code> can be thought of like this.</p>
+<p><img src="unit_2/assets/helloworld_string.png" alt="Hello World String" /></p>
+<p>Unlike many programming languages, Python does not have a character type and a character is just a string (<code>str</code>) of length <code>1</code>.</p>
+<h2 id="1-string-indexing"><a class="header" href="#1-string-indexing">1. String Indexing</a></h2>
+<p>You can access elements of the string using square brackets <code>[]</code> and the index of the position you wish to access.</p>
+<p>Note indexing starts at <code>0</code>. So the first character has an index of <code>0</code>.</p>
+<p><img src="unit_2/assets/helloworld_string_indexing.png" alt="String indexing" /></p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[0]) # prints the first character "S"
+print(str1[4]) # prints the 5th character "n"
+</code></pre>
+<h3 id="11-indexerror"><a class="header" href="#11-indexerror">1.1 IndexError</a></h3>
+<p>If you try the following:</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[15]) # IndexError
+</code></pre>
+<p>You will get an exception as there is no 16th character (index 15 tries to access the 16th character).</p>
+<pre><code>Traceback (most recent call last):
+  File "&lt;stdin&gt;", line 1, in &lt;module&gt;
+IndexError: string index out of range
+</code></pre>
+<h3 id="12-negative-indexing"><a class="header" href="#12-negative-indexing">1.2 Negative Indexing</a></h3>
+<p>We can also access the characters of the string from the end.</p>
+<p><img src="unit_2/assets/helloworld_string_negative_indexing.png" alt="String indexing" /></p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[-1]) # prints the last character "g"
+print(str1[-2]) # prints the second to last character "n"
+</code></pre>
+<h3 id="13-length-of-a-string"><a class="header" href="#13-length-of-a-string">1.3 Length of a String</a></h3>
+<p>The <code>len()</code> function will return the length of the string.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(len("String Indexing")) # prints 15
+</code></pre>
+<h2 id="2-string-slicing"><a class="header" href="#2-string-slicing">2. String Slicing</a></h2>
+<p>We can easily get substrings from a given string by using string slicing.</p>
+<p>For example, we can get <code>"Index"</code> from the string <code>"String Indexing"</code>.</p>
+<p>The following gets the characters from position 7 to position 11 (12 not included)</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[7:12]) # prints Index
+</code></pre>
+<p><strong>Basically you specify the start index and the end index (not included), separated by a colon, to return a part of the string.</strong></p>
+<h3 id="21-start-to-a-given-position"><a class="header" href="#21-start-to-a-given-position">2.1 Start to a Given Position</a></h3>
+<p>You can get all characters from the start to a given position by:</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[0:6]) # prints String
+## OR
+print(str1[:6]) # prints String
+</code></pre>
+<p>The second way is very common and is shorthand for the start index <code>0</code>.</p>
+<h3 id="22-a-given-position-to-the-end"><a class="header" href="#22-a-given-position-to-the-end">2.2 A Given Position to the End</a></h3>
+<p>You can get all characters from a given position to the end of the string using.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[4:15]) # prints ng Indexing
+## OR
+print(str1[4:])   # prints ng Indexing
+</code></pre>
+<p>The second way is quite common and it means we don't need to know the length of the string!</p>
+<p>Otherwise, in general you would need to do the following</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[4:len(str1)]) # same as str1[4:15] or str1[4:]
+</code></pre>
+<h3 id="23-negative-slicing"><a class="header" href="#23-negative-slicing">2.3 Negative Slicing</a></h3>
+<p>You can also slice using negative indexing.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[-3:]) # prints out the last 3 characters - "ing"
+print(str1[-4:-2]) # prints out character 11 and 12. Same as str1[11:13]
+</code></pre>
+<hr />
+<h1 id="-task"><a class="header" href="#-task">=== TASK===</a></h1>
+<p>Copy the following into a new Python file.</p>
+<pre><code class="language-python"># DO NOT EDIT THESE TWO LINES
+firstname = input("Please enter a first name: \n")  # leave this alone!
+surname = input("Please enter a surname: \n")  # leave this alone!
+
+# -------------------------------------------------------
+
+# Edit the following line so that it prints out the first character of the first name
+print(f"The first character of the first name is {firstname}")
+
+# Edit the following line so that it prints out the last character of the surname (negative indexing)
+print(f"The last character of the surname is {surname}")
+
+# Edit the following line so that it prints the initials of the person. e.g. Mary Smith would result in M.S
+print(f"The person's initials are {firstname}.{surname}")
+
+# Edit the following line so that it prints the first 3 characters of the first name. For example Mary would print out Mar
+print(f"The first 3 characters of the first name are {firstname}")
+
+# Edit the following line so that it prints the last 4 characters of the surname
+print(f"The last 4 characters of the surname are {surname}")
+</code></pre>
+<ol>
+<li>Edit the following line so that it prints out the first character of the first name</li>
+</ol>
+<pre><code class="language-python">print(f"The first character of the first name is {firstname}")
+</code></pre>
+<ol start="2">
+<li>Edit the following line so that it prints out the last character of the surname (negative indexing)</li>
+</ol>
+<pre><code class="language-python">print(f"The last character of the surname is {surname}")
+</code></pre>
+<ol start="3">
+<li>Edit the following line so that it prints the initials of the person. e.g. Mary Smith would result in M.S</li>
+</ol>
+<pre><code class="language-python">print(f"The person's initials are {firstname}.{surname}")
+</code></pre>
+<ol start="4">
+<li>Edit the following line so that it prints the first 3 characters of the first name. For example, Mary would print out Mar</li>
+</ol>
+<pre><code class="language-python">print(f"The first 3 characters of the first name are {firstname}")
+</code></pre>
+<ol start="5">
+<li>Edit the following line so that it prints the last 4 characters of the surname (note we assume for simplicity that the surname contains at least 4 characters, what happens if it is less than 4?)</li>
+</ol>
+<pre><code class="language-python">print(f"The last 4 characters of the surname are {surname}")
+</code></pre>
+<p>An example of the correct program for the input <code>Mary Smith</code> is given below.</p>
+<pre><code>Please enter a first name:
+Mary 
+Please enter a surname:
+Smith
+The first character of the first name is M
+The last character of the surname is h
+The person's initials are M.S
+The first 3 characters of the first name are Mar
+The last 4 characters of the surname are mith
+</code></pre>
+<hr />
 
                     </main>
 

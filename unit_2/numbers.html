@@ -1,0 +1,459 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Numbers - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/highlight.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item expanded "><a href="../unit_2/numbers.html" class="active"><strong aria-hidden="true">2.2.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.4.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="numbers"><a class="header" href="#numbers">Numbers</a></h1>
+<p>Python has three numeric types:</p>
+<ul>
+<li><code>int</code></li>
+<li><code>float</code></li>
+<li><code>complex</code></li>
+</ul>
+<p>Unless you are doing something specifically mathematical you will only use <code>int</code> and <code>float</code>. So we will cover just these in this lesson.</p>
+<h2 id="1-ints-and-floats"><a class="header" href="#1-ints-and-floats">1. ints and floats</a></h2>
+<p>The following table provides a summary of <code>int</code> and <code>float</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Data Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>int</code></td><td>An integer. There is no upper or lower limit to how high or low it can be (Python 3).</td></tr>
+<tr><td><code>float</code></td><td>A decimal number. A double-precision floating-point number, equivalent to double in many other programming languages.</td></tr>
+</tbody></table>
+</div>
+<h3 id="11-int"><a class="header" href="#11-int">1.1 int</a></h3>
+<p>An <code>int</code> (integer) is simply a whole number such as <code>5</code> or <code>-100</code>. If you assign a whole number to a variable, python will automatically know that the type of object is an <code>int</code>.</p>
+<p>Type the following two lines in the terminal:</p>
+<pre><code class="language-python">a = 10
+type(a)
+</code></pre>
+<p>You will see that the output confirms that <code>a</code> is of type <code>int</code>.</p>
+<h3 id="12-float"><a class="header" href="#12-float">1.2 float</a></h3>
+<p>An <code>float</code> (floating point number) is a number containing one or more decimals, such as <code>5.3</code> or <code>-100.43</code>. If you assign a decimal number to a variable, python will automatically know that the type of object is an <code>float</code>.</p>
+<p>Type the following two lines in the terminal:</p>
+<pre><code class="language-python">a = 10.6
+type(a)
+</code></pre>
+<p>You will see that the output confirms that <code>a</code> is of type <code>float</code>.</p>
+<p>You can find out the minimum and maximum float using</p>
+<pre><code class="language-python">import sys
+print(sys.float_info.min)
+print(sys.float_info.max)
+</code></pre>
+<p>On the Repl.it systems it is
+<code>-2.2250738585072014e+308</code> to <code>1.7976931348623157e+308</code>. Which is approximately <code>-2.23*(10**308)</code> to <code>1.80*(10**308)</code></p>
+<p>That is astronomically big!</p>
+<h3 id="13-dynamic-typing"><a class="header" href="#13-dynamic-typing">1.3 Dynamic Typing</a></h3>
+<p>You can combine an <code>int</code> and a <code>float</code>. Python will internally understand to convert the <code>int</code> to a <code>float</code> so that you can combine two floats.</p>
+<p>For example, type the following into the terminal,</p>
+<pre><code class="language-python">a = 1 + 3.3
+print(a)
+type(a)
+</code></pre>
+<p>the first line is adding an <code>int</code> and a <code>float</code> which results in an object of type <code>float</code> with the value <code>4.3</code>.</p>
+<h2 id="2-arithmetic-operators"><a class="header" href="#2-arithmetic-operators">2. Arithmetic Operators</a></h2>
+<p>Number objects can be combined with the following arithmetic operators.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>+</code></td><td>Addition</td><td><code>x + y</code></td></tr>
+<tr><td><code>-</code></td><td>Subtraction</td><td><code>x - y</code></td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>x * y</code></td></tr>
+<tr><td><code>/</code></td><td>Division</td><td><code>x / y</code></td></tr>
+<tr><td><code>%</code></td><td>Modulus</td><td><code>x % y</code></td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td><td><code>x ** y</code></td></tr>
+<tr><td><code>//</code></td><td>Floor Division</td><td><code>x // y</code></td></tr>
+</tbody></table>
+</div>
+<p>All of <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> will be familiar to you. However, <code>%</code>, <code>**</code> and <code>//</code> may not be.</p>
+<h4 id="201-modulus-"><a class="header" href="#201-modulus-">2.0.1 Modulus (<code>%</code>)</a></h4>
+<p>The modulus operator is very useful for testing if a whole number is divisible by another whole number. It is an implementation of modulo (clock) arithmetic in mathematics.</p>
+<p>If a number is divisible by another the output of <code>x % y</code> will be <code>0</code> (<code>x</code> and <code>y</code> can be positive or negative).</p>
+<pre><code class="language-python">10 % 3 # output is 1 (not divisible)
+10 % 2 # output is 0 (divisible)
+14 % 4 # output is 2 (not divisible)
+14 % 7 # output is 0 (divisible)
+</code></pre>
+<p>You will see this in computational mathematics, for more info look at
+<a href="https://realpython.com/python-modulo-operator/">Modulus Operator - Real Python</a></p>
+<p>It can also be used to find the remainder, but be careful, this doesn't work in all circumstances. I would always use <code>math.remainder()</code>.</p>
+<pre><code class="language-python">import math # imports extra maths stuff
+print(math.remainder(10, 3)) # remainder of 10/3 is 1
+print(10 % 3) # output is 1. (% WORKS)
+
+print(math.remainder(-10, 3)) # remainder of 10/3 is 1
+print(-10 % 3) # output is 2. (% DOES NOT WORK)
+
+print(math.remainder(10, -3)) # remainder of 10/3 is -1
+print(10 % -3) # output is -2. (% DOES NOT WORK)
+
+print(math.remainder(-10, -3)) # remainder of 10/3 is -1
+print(-10 % -3) # output is -1. (% WORKS)
+</code></pre>
+<p>So it works when both numbers are positive or both numbers are negative.</p>
+<p>My advice is don't use it for the remainder.</p>
+<h4 id="202-exponentiation-"><a class="header" href="#202-exponentiation-">2.0.2 Exponentiation (<code>**</code>)</a></h4>
+<p>The exponentiation operator <code>**</code> takes the number <code>x</code> (called the base) to the power of <code>y</code> (called the exponent).</p>
+<pre><code class="language-python">2**3 # Evaluates to 8 (i.e. 2*2*2)
+2**4 # Evaluates to 16 (i.e. 2*2*2*2)
+5**2 # Evaluates to 25 (i.e. 5*5)
+5**3 # Evaluates to 125 (i.e. 5*5*5)
+</code></pre>
+<h4 id="203-floor-division-"><a class="header" href="#203-floor-division-">2.0.3 Floor Division (<code>//</code>)</a></h4>
+<p>The floor division operator <code>//</code> takes the number <code>x/y</code> and rounds it down.</p>
+<p>For example,</p>
+<p><code>10/4 </code> is <code>2.5</code> rounded down is <code>2</code>.
+So,</p>
+<pre><code class="language-python">10//4 # Evaluates to 2
+</code></pre>
+<p><code>-10/4 </code> is <code>-2.5</code> rounded down is <code>-3</code>.
+So,</p>
+<pre><code class="language-python">-10//4 #Evaluates to -3
+</code></pre>
+<h3 id="21-order-of-operations"><a class="header" href="#21-order-of-operations">2.1 Order of Operations</a></h3>
+<p>When using arithmetic operators you need to be aware of the order in which Python evaluates an operator. This is known as the operator precedence.</p>
+<p>For example,</p>
+<pre><code class="language-python">3 + 5 * 2
+</code></pre>
+<p>is <code>16</code> right? If you enter this into the terminal you will get <code>13</code>. Well done if you spotted this.</p>
+<p>This is because the multiplication <code>*</code> operator has higher precedence than the addition <code>+</code> operator. Python is doing the following</p>
+<pre><code># This is not code, we are manually evaluating to see how Python works with this expression
+
+3 + 5 * 2     # (Evaluate 5 * 2)
+3 + 10        # (Evaluate 3 + 10)
+13            # (Final Object)
+</code></pre>
+<p>If you want to force the <code>3 + 5</code> to be evaluated first, then you need to use parentheses.</p>
+<pre><code class="language-python">(3 + 5) * 2
+</code></pre>
+<p>This now evaluates to <code>16</code>. Try it in the terminal.</p>
+<p>The following table gives the arithmetic operator precedence. Higher entries have higher precedence.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th></tr></thead><tbody>
+<tr><td><code>()</code></td><td>Parentheses</td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td></tr>
+<tr><td><code>*</code>, <code>/</code>, <code>%</code>, <code>//</code></td><td>Multiplication, Division, Modulus, Floor Division</td></tr>
+<tr><td><code>+</code>, <code>-</code></td><td>Addition, Subtraction</td></tr>
+</tbody></table>
+</div>
+<h3 id="22-left-to-right-evaluation"><a class="header" href="#22-left-to-right-evaluation">2.2 Left-to-right Evaluation</a></h3>
+<p>You will notice from the table that some operators have the same precedence as each.</p>
+<p>What happens then with the following:</p>
+<pre><code class="language-python">5 - 2 + 1
+</code></pre>
+<p>If you try this in the terminal you will get the answer <code>4</code>. However, this could have been read as either <code>3 + 1</code> or <code>5 - 3</code> depending on whether you evaluated the <code>-</code> or <code>+</code> first.</p>
+<p>Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:</p>
+<pre><code># This is not code, we are manually evaluating to see how Python works with this expression
+
+5 - 2 + 1     # (Evaluate 5 - 2)
+3 + 1         # (Evaluate 3 + 1)
+4             # (Final Object)
+</code></pre>
+<h2 id="3-comparison-operators"><a class="header" href="#3-comparison-operators">3. Comparison Operators</a></h2>
+<p>You can also compare two numbers and they will result in a <code>bool</code> object. Either <code>True</code> or <code>False</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>Equal</td><td><code>x == y</code></td></tr>
+<tr><td><code>!=</code></td><td>Not equal</td><td><code>x != y</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Greater than</td><td><code>x &gt; y</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Less than</td><td><code>x &lt; y</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>x &gt;= y</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>x &lt;= y</code></td></tr>
+</tbody></table>
+</div>
+<p>For example, the following expressions evaluate to:</p>
+<div class="table-wrapper"><table><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>3 &lt; 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>3 &gt; 3</code></td><td><code>False</code></td></tr>
+<tr><td><code>3 &gt;= 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>3 == 5</code></td><td><code>False</code></td></tr>
+<tr><td><code>3 != 5</code></td><td><code>True</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="31-order-of-precedence"><a class="header" href="#31-order-of-precedence">3.1 Order of Precedence</a></h3>
+<p>All the comparison operators given above have lower precedence than the arithmetic operators.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operator</th><th>Name</th></tr></thead><tbody>
+<tr><td><code>()</code></td><td>Parentheses</td></tr>
+<tr><td><code>**</code></td><td>Exponentiation</td></tr>
+<tr><td><code>*</code>, <code>/</code>, <code>%</code>, <code>//</code></td><td>Multiplication, Division, Modulus, Floor Division</td></tr>
+<tr><td><code>+</code>, <code>-</code></td><td>Addition, Subtraction</td></tr>
+<tr><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td><td>Comparison Operators</td></tr>
+</tbody></table>
+</div>
+<p>Therefore something like the following expression,</p>
+<pre><code class="language-python">3 + 5 == 3 * 5
+</code></pre>
+<p>is evaluated as follows:</p>
+<pre><code class="language-python"># This is not code, we are manually evaluating to see how Python works with this expression
+3 + 5 == 3 * 5   # Evaluate 3 + 5
+8 == 3 * 5       # Evaluate 3 * 5
+8 == 15          # Evaluate 8 == 15
+False
+</code></pre>
+<p><em><strong>Note: I would always want to convey my intention and not rely on the order of precedence, it is easy to forget. So I would rewrite the above as:</strong></em></p>
+<pre><code class="language-python">(3 + 5) == (3 * 5)
+</code></pre>
+<p>This is identical, but it tells the reader more explicitly that the stuff in the parentheses is evaluated first.</p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Copy the following code into a new Python file.</p>
+<pre><code class="language-python"># DO NOT TOUCH THE FOLLOWING LINES 4, 5 and 6
+# THESE ARE USED FOR THE TESTS. 
+
+a = int(input("Please enter a number: ")) # leave this line alone
+b = int(input("Please enter a number: ")) # leave this line alone
+c = int(input("Please enter a number: ")) # leave this line alone
+
+# TASK 1. 
+# print out the type of 10.3 + 5
+
+# TASK 2.
+# print(a + b * c) # Correct this so that the ``+`` is evaluated first
+# print(a**b+c)    # Correct this so that the exponent is b+c
+
+# TASK 3. 
+# print the output of a &lt; b
+
+# TASK 4. 
+# print the output of (a &lt; b) == (a &lt;= b)
+</code></pre>
+<p>This reads in three whole numbers and stores them in variables <code>a</code>, <code>b</code> and <code>c</code>. Try running the code and it will ask you for three numbers.</p>
+<ol>
+<li>
+<p>Print the type of <code>10.3 + 5</code></p>
+</li>
+<li>
+<p>Fix the following two lines:</p>
+</li>
+</ol>
+<pre><code>print(a + b * c) # Correct this so that the ``+`` is evaluated first
+print(a**b+c)    # Correct this so that the exponent is b+c
+</code></pre>
+<ol start="3">
+<li>
+<p>Print the result of <code>a &lt; b</code></p>
+</li>
+<li>
+<p>Print the result of <code>(a &lt; b) == (a &lt;= b)</code></p>
+</li>
+</ol>
+<hr />
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://www.w3schools.com/python/python_operators.asp">W3schools Python Operators</a></p>
+<p><a href="https://www.programiz.com/python-programming/precedence-associativity">Precedence and Associativity of Operators in Python</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_2/variables_and_assignment.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_2/strings.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_2/variables_and_assignment.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_2/strings.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Casting - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/highlight.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.2.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings</a></li><li class="chapter-item expanded "><a href="../unit_2/casting.html" class="active"><strong aria-hidden="true">2.4.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="casting"><a class="header" href="#casting">Casting</a></h1>
+<p>It is very common that you will need to convert one data type to another.</p>
+<p>Type the following into the terminal:</p>
+<pre><code class="language-python">print("The meaning of life is " + 42)
+</code></pre>
+<p>You will the following <code>TypeError</code>:</p>
+<p><code>TypeError: can only concatenate str (not "int") to str</code></p>
+<p>This is because you are trying to add a <code>str</code> and an <code>int</code>. Python does not know how to do this. To correct this you need to do something called casting.</p>
+<p>The following code casts (converts) the <code>int</code> to a <code>str</code> using the constructor function <code>str()</code>:</p>
+<pre><code class="language-python">print("The meaning of life is " + str(42))
+</code></pre>
+<p>If you try this you will see that it works.</p>
+<p>Type <code>str(42)</code> into the terminal on its own and you will see that it returns the <code>str</code> <code>'42'</code> (note it uses single quotes, but that is the same as double quotes in Python!).</p>
+<p>Note that we could have done the following:</p>
+<pre><code class="language-python">print(f"The meaning of life is {42}")
+</code></pre>
+<p>This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.</p>
+<h2 id="1-how-to-cast"><a class="header" href="#1-how-to-cast">1. How to Cast</a></h2>
+<p>Casting in python is therefore done using constructor functions:</p>
+<div class="table-wrapper"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>int()</code></td><td>Constructs an integer number from an integer, a float (by removing all decimals), or a string (providing the string represents a whole number)</td></tr>
+<tr><td><code>float()</code></td><td>Constructs a float number from an integer, a float, or a string (providing the string represents a float or an integer)</td></tr>
+<tr><td><code>str()</code></td><td>Constructs a string from a wide variety of data types, including strings, integers, floats, and booleans</td></tr>
+<tr><td><code>bool()</code></td><td>Constructs a boolean from a wide variety of data types, including strings, integers, floats, and booleans</td></tr>
+</tbody></table>
+</div>
+<h3 id="11-examples"><a class="header" href="#11-examples">1.1 Examples</a></h3>
+<p>Try these in the terminal:</p>
+<pre><code class="language-python">int(1)           # Creates an int with value 1
+int("2")         # Creates an int with value 2
+int(4.3)         # Creates an int with value 4
+int(True)        # Creates an int with value 1
+int(False)       # Creates an int with value 0
+</code></pre>
+<pre><code class="language-python">float(1)         # Creates a float with value 1.0
+float("2")       # Creates a float with value 2.0
+float("3.142")   # Creates a float with value 3.142
+float(4.3)       # Creates a float with value 4.3
+float(True)      # Creates a float with value 1.0
+float(False)     # Creates a float with value 0.0
+</code></pre>
+<pre><code class="language-python">str(1)           # Creates a str with value '1'
+str("3.142")     # Creates a str with value '3.142'
+str(4.3)         # Creates a str with value '4.3'
+str(True)        # Creates a str with value 'True'
+str(False)       # Creates a str with value 'False'
+</code></pre>
+<p><code>bool()</code> can throw up some unexpected results unless you understand what it is doing.</p>
+<p>You might think that <code>bool("0")</code> would result in <code>False</code>, it doesn't!</p>
+<p>Python treats everything as <code>True</code> other than <code>False</code>, <code>0</code>, an empty string <code>""</code> and some other things we have yet to encounter, empty lists, dictionaries, tuples, and the <code>None</code> keyword which represents no value at all (more on that later).</p>
+<pre><code class="language-python">bool(1)          # Creates a bool with value True
+bool("3.142")    # Creates a bool with value True
+bool(4.3)        # Creates a bool with value True
+bool("0")        # Creates a bool with value True
+bool(True)       # Creates a bool with value True
+bool(False)      # Creates a bool with value False
+bool(0)          # Creates a bool with value False
+bool("")         # Creates a bool with value False
+bool([])         # Creates a bool with value False
+bool({})         # Creates a bool with value False
+bool(())         # Creates a bool with value False
+bool(None)       # Creates a bool with value False
+</code></pre>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Create a new Python file and write a program that outputs the following to the terminal for a given X and Y.
+<code>The result of multiplying X by Y is X*Y</code></p>
+<p>For example, for 2.1 and 3:</p>
+<pre><code>Please enter a number:
+2.1
+Please enter another number:
+3
+The result of multiplying 2.1 by 3.0 is 6.3
+</code></pre>
+<p>For example, for 5.2 and 3.4:</p>
+<pre><code>Please enter a number:
+5.2
+Please enter another number:
+3.4
+The result of multiplying 5.2 by 3.4 is 17.68
+</code></pre>
+<p><em><strong>Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.</strong></em></p>
+<hr />
+<h2 id="references"><a class="header" href="#references">References</a></h2>
+<p><a href="https://www.w3schools.com/python/python_casting.asp">W3Schools - Python Casting</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_2/strings.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_2/the_whats_my_age_again_in_hours_program.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_2/strings.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_2/the_whats_my_age_again_in_hours_program.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

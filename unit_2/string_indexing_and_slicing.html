@@ -1,0 +1,363 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>String Indexing and Slicing.md - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/highlight.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.2.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.3.</strong> Strings</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.4.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.5.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.6.</strong> String Methods.md</a></li><li class="chapter-item expanded "><a href="../unit_2/string_indexing_and_slicing.html" class="active"><strong aria-hidden="true">2.7.</strong> String Indexing and Slicing.md</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="string-indexing-and-slicing"><a class="header" href="#string-indexing-and-slicing">String Indexing and Slicing</a></h1>
+<p>A string is a sequence of characters representing Unicode characters.</p>
+<p>For example the string <code>"Helloworld"</code> can be thought of like this.</p>
+<p><img src="assets/helloworld_string.png" alt="Hello World String" /></p>
+<p>Unlike many programming languages, Python does not have a character type and a character is just a string (<code>str</code>) of length <code>1</code>.</p>
+<h2 id="1-string-indexing"><a class="header" href="#1-string-indexing">1. String Indexing</a></h2>
+<p>You can access elements of the string using square brackets <code>[]</code> and the index of the position you wish to access.</p>
+<p>Note indexing starts at <code>0</code>. So the first character has an index of <code>0</code>.</p>
+<p><img src="assets/helloworld_string_indexing.png" alt="String indexing" /></p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[0]) # prints the first character "S"
+print(str1[4]) # prints the 5th character "n"
+</code></pre>
+<h3 id="11-indexerror"><a class="header" href="#11-indexerror">1.1 IndexError</a></h3>
+<p>If you try the following:</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[15]) # IndexError
+</code></pre>
+<p>You will get an exception as there is no 16th character (index 15 tries to access the 16th character).</p>
+<pre><code>Traceback (most recent call last):
+  File "&lt;stdin&gt;", line 1, in &lt;module&gt;
+IndexError: string index out of range
+</code></pre>
+<h3 id="12-negative-indexing"><a class="header" href="#12-negative-indexing">1.2 Negative Indexing</a></h3>
+<p>We can also access the characters of the string from the end.</p>
+<p><img src="assets/helloworld_string_negative_indexing.png" alt="String indexing" /></p>
+<p>For example,</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[-1]) # prints the last character "g"
+print(str1[-2]) # prints the second to last character "n"
+</code></pre>
+<h3 id="13-length-of-a-string"><a class="header" href="#13-length-of-a-string">1.3 Length of a String</a></h3>
+<p>The <code>len()</code> function will return the length of the string.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(len("String Indexing")) # prints 15
+</code></pre>
+<h2 id="2-string-slicing"><a class="header" href="#2-string-slicing">2. String Slicing</a></h2>
+<p>We can easily get substrings from a given string by using string slicing.</p>
+<p>For example, we can get <code>"Index"</code> from the string <code>"String Indexing"</code>.</p>
+<p>The following gets the characters from position 7 to position 11 (12 not included)</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[7:12]) # prints Index
+</code></pre>
+<p><strong>Basically you specify the start index and the end index (not included), separated by a colon, to return a part of the string.</strong></p>
+<h3 id="21-start-to-a-given-position"><a class="header" href="#21-start-to-a-given-position">2.1 Start to a Given Position</a></h3>
+<p>You can get all characters from the start to a given position by:</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[0:6]) # prints String
+## OR
+print(str1[:6]) # prints String
+</code></pre>
+<p>The second way is very common and is shorthand for the start index <code>0</code>.</p>
+<h3 id="22-a-given-position-to-the-end"><a class="header" href="#22-a-given-position-to-the-end">2.2 A Given Position to the End</a></h3>
+<p>You can get all characters from a given position to the end of the string using.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[4:15]) # prints ng Indexing
+## OR
+print(str1[4:])   # prints ng Indexing
+</code></pre>
+<p>The second way is quite common and it means we don't need to know the length of the string!</p>
+<p>Otherwise, in general you would need to do the following</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[4:len(str1)]) # same as str1[4:15] or str1[4:]
+</code></pre>
+<h3 id="23-negative-slicing"><a class="header" href="#23-negative-slicing">2.3 Negative Slicing</a></h3>
+<p>You can also slice using negative indexing.</p>
+<pre><code class="language-python">str1 = "String Indexing"
+
+print(str1[-3:]) # prints out the last 3 characters - "ing"
+print(str1[-4:-2]) # prints out character 11 and 12. Same as str1[11:13]
+</code></pre>
+<hr />
+<h1 id="-task"><a class="header" href="#-task">=== TASK===</a></h1>
+<p>Copy the following into a new Python file.</p>
+<pre><code class="language-python"># DO NOT EDIT THESE TWO LINES
+firstname = input("Please enter a first name: \n")  # leave this alone!
+surname = input("Please enter a surname: \n")  # leave this alone!
+
+# -------------------------------------------------------
+
+# Edit the following line so that it prints out the first character of the first name
+print(f"The first character of the first name is {firstname}")
+
+# Edit the following line so that it prints out the last character of the surname (negative indexing)
+print(f"The last character of the surname is {surname}")
+
+# Edit the following line so that it prints the initials of the person. e.g. Mary Smith would result in M.S
+print(f"The person's initials are {firstname}.{surname}")
+
+# Edit the following line so that it prints the first 3 characters of the first name. For example Mary would print out Mar
+print(f"The first 3 characters of the first name are {firstname}")
+
+# Edit the following line so that it prints the last 4 characters of the surname
+print(f"The last 4 characters of the surname are {surname}")
+</code></pre>
+<ol>
+<li>Edit the following line so that it prints out the first character of the first name</li>
+</ol>
+<pre><code class="language-python">print(f"The first character of the first name is {firstname}")
+</code></pre>
+<ol start="2">
+<li>Edit the following line so that it prints out the last character of the surname (negative indexing)</li>
+</ol>
+<pre><code class="language-python">print(f"The last character of the surname is {surname}")
+</code></pre>
+<ol start="3">
+<li>Edit the following line so that it prints the initials of the person. e.g. Mary Smith would result in M.S</li>
+</ol>
+<pre><code class="language-python">print(f"The person's initials are {firstname}.{surname}")
+</code></pre>
+<ol start="4">
+<li>Edit the following line so that it prints the first 3 characters of the first name. For example, Mary would print out Mar</li>
+</ol>
+<pre><code class="language-python">print(f"The first 3 characters of the first name are {firstname}")
+</code></pre>
+<ol start="5">
+<li>Edit the following line so that it prints the last 4 characters of the surname (note we assume for simplicity that the surname contains at least 4 characters, what happens if it is less than 4?)</li>
+</ol>
+<pre><code class="language-python">print(f"The last 4 characters of the surname are {surname}")
+</code></pre>
+<p>An example of the correct program for the input <code>Mary Smith</code> is given below.</p>
+<pre><code>Please enter a first name:
+Mary 
+Please enter a surname:
+Smith
+The first character of the first name is M
+The last character of the surname is h
+The person's initials are M.S
+The first 3 characters of the first name are Mar
+The last 4 characters of the surname are mith
+</code></pre>
+<hr />
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_2/string_methods.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_2/string_methods.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
