@@ -356,7 +356,7 @@ print(type(x))          # prints out &lt;class 'bool'&gt;
 <p>We will cover operators for numbers, strings, and bools in their respective lessons in this unit.</p>
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
 <p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
-<p>Try typing the following into the <strong>main.py</strong> and running:</p>
+<p>Try typing the following into the terminal or a Python file:</p>
 <pre><code class="language-python">help(str)
 </code></pre>
 <p>You will need to click in the terminal and press <code>Ctrl + c</code> to exit this.</p>
@@ -509,9 +509,9 @@ print(f"Hello {name}, your age is {age}.")
 <pre><code class="language-python">input("Please enter something:\n")
 </code></pre>
 <p>will print out <code>Please enter something</code> and then a blank line (this is because of the <code>\n</code> escape character in the string).</p>
-<p>The user can then enter something. Try this in <strong>main.py</strong></p>
+<p>The user can then enter something. Try this in a Python file.</p>
 <h2 id="2-storing-user-input"><a class="header" href="#2-storing-user-input">2. Storing User Input</a></h2>
-<p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update <strong>main.py</strong> as follows:</p>
+<p>The above code does not store the input that the user enters. To do this you need to assign it to a <strong>variable</strong>. Update the Python file as follows:</p>
 <pre><code class="language-python">input_string = input("Please enter something:\n")
 print(f"You entered - {input_string}")
 </code></pre>
@@ -530,7 +530,7 @@ print(f"{x} + 5 = {x+5}")
 </code></pre>
 <p>The above code asks for a number, then casts the <code>str</code> to an <code>int</code> and then prints the result of adding <code>5</code> to the number.</p>
 <p>Note that the line <code>print(f"{x} + 5 = {x+5}")</code> places the contents of <code>x</code> into the curly braces.</p>
-<p>What happens if you don't enter a number? Copy the code into <strong>main.py</strong> and have a play with this.</p>
+<p>What happens if you don't enter a number? Copy the code into a Python file and have a play with this.</p>
 <p>NOTE: We could have done the casting in one line.</p>
 <pre><code class="language-python">x = int(input("Please enter a number:\n"))
 print(f"{x} + 5 = {x+5}")
