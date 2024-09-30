@@ -14,11 +14,11 @@ input("Please enter something:\n")
 
 will print out ``Please enter something`` and then a blank line (this is because of the ``\n`` escape character in the string). 
 
-The user can then enter something. Try this in **main.py**
+The user can then enter something. Try this in a Python file.
 
 ## 2. Storing User Input
 
-The above code does not store the input that the user enters. To do this you need to assign it to a **variable**. Update **main.py** as follows:
+The above code does not store the input that the user enters. To do this you need to assign it to a **variable**. Update the Python file as follows:
 
 ```python
 input_string = input("Please enter something:\n")
@@ -53,7 +53,7 @@ The above code asks for a number, then casts the ``str`` to an ``int`` and then 
 
 Note that the line `print(f"{x} + 5 = {x+5}")` places the contents of `x` into the curly braces. 
 
-What happens if you don't enter a number? Copy the code into **main.py** and have a play with this.
+What happens if you don't enter a number? Copy the code into a Python file and have a play with this.
 
 NOTE: We could have done the casting in one line.
 
