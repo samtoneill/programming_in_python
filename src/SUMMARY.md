@@ -13,6 +13,7 @@
     - [Simple IO](./unit_1/simple_IO.md)
 - [Unit 2 - The Basics Elements of Python](./unit_2/unit_2.md)
     - [Variables and Assignment](./unit_2/variables_and_assignment.md)
+    - [Statements vs Expressions](./unit_2/statements_vs_expressions.md)
     - [Numbers](./unit_2/numbers.md)
     - [Strings](./unit_2/strings.md)
     - [Casting](./unit_2/casting.md)
