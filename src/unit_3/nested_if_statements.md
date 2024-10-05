@@ -101,4 +101,3 @@ Your number is NOT divisible by 3 and 5.
 
 **HINT: We learned how you can test if a number is divisible by 2 in the Lesson: If ... Else Statement earlier in this unit.**
 ***
-***Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.***

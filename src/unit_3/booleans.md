@@ -190,13 +190,12 @@ We can consider the result of combining two ``bool`` variables ``p`` and ``q``. 
 ***
 # === TASK ===
 
-For this program you should fix the single line instructed. You should also just run the tests directly to see if it works
+For this program you should fix the single line instructed. 
 
 Copy the following code into a new Python file.
 
 ```python
-# DO NOT TOUCH THESE LINES. THEY ARE USED BY THE TESTS
-# If you want to test this program, when you hit Run, enter values of True or False via the console
+# DO NOT TOUCH THESE LINES. THEY ARE USED FOR THE INPUT
 is_raining = bool(int(input()))
 no_hat = bool(int(input()))
 #######################################################
@@ -205,7 +204,7 @@ no_hat = bool(int(input()))
 
 # e.g takes_umbrella = is_raining or no_hat
 
-# Note you only have to fix this line to pass the tests. No if statements etc.. required!
+# Note you only have to fix this line. No if statements etc.. required!
 
 takes_umbrella = True
 

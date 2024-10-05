@@ -115,7 +115,6 @@ Please enter another number:
 3.4
 The result of multiplying 5.2 by 3.4 is 17.68
 ```
-***Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.***
 ***
 
 ## References

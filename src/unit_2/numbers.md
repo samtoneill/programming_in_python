@@ -280,7 +280,7 @@ Copy the following code into a new Python file.
 
 ```python
 # DO NOT TOUCH THE FOLLOWING LINES 4, 5 and 6
-# THESE ARE USED FOR THE TESTS. 
+# THESE ARE USED FOR THE INPUT. 
 
 a = int(input("Please enter a number: ")) # leave this line alone
 b = int(input("Please enter a number: ")) # leave this line alone

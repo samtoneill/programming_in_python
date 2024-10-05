@@ -119,5 +119,4 @@ Please enter a number:
 0
 Your number is zero!
 ```
-***Note that to pass the tests you must have exactly the output above, apart from the numbers which will differ depending on what the user inputs.***
 ***

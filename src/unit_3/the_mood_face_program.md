@@ -135,7 +135,6 @@ This is exactly the same program but slightly shorter.
 
 We make one final change to the program to ask the user for a number between ``1`` and ``3`` instead of randomly generating the number. 
 
-**This final program will pass the input/output test**
 ```python
 # Mood Computer
 # Demonstrates the elif clause
