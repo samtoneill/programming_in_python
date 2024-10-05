@@ -22,24 +22,6 @@ jobs:
       uses: peaceiris/actions-mdbook@v2
       with:
           mdbook-version: 'latest'
-
-    # comment out the next 3 steps if you wish to revert back to normal syntax highlighting and not an interactive repl
-    - name: Cache mdBook-repl installation
-      id: cache-mdbook-repl
-      uses: actions/cache@v4
-      with:
-        path: ~/.cargo/bin/mdbook-repl
-        key: mdbook-repl-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
-        restore-keys: |
-          mdbook-repl-${{ runner.os }}-
-      
-    - name: Install mdBook-repl
-      if: ${{ steps.cache-mdbook-repl.outputs.cache-hit != 'true' }}
-      continue-on-error: true
-      run: cargo install mdbook-repl
-
-    - name: Verify mdbook-repl installation
-      run: mdbook-repl --version
       
     - name: Build the book
       run: mdbook build
