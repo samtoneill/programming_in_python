@@ -192,7 +192,7 @@ We can consider the result of combining two ``bool`` variables ``p`` and ``q``. 
 
 For this program you should fix the single line instructed. You should also just run the tests directly to see if it works
 
-Copy the following code into **main.py**.
+Copy the following code into a new Python file.
 
 ```python
 # DO NOT TOUCH THESE LINES. THEY ARE USED BY THE TESTS
@@ -233,7 +233,7 @@ For example, on days that it is raining and Sam is not wearing a hat the variabl
 * ``takes_umbrella = True``
 &nbsp;
 
-``is_raining`` and ``no_hat`` have been set up for you in **main.py**. Combine them with logical operators to get the correct value of ``takes_umbrella``.
+``is_raining`` and ``no_hat`` have been set up for you. Combine them with logical operators to get the correct value of ``takes_umbrella``.
 
 HINT: You should consider the truth table and fill in the missing entries. This will then give you a hint to what the expression should be.
 

@@ -55,7 +55,7 @@ code before if statement
 code after if statement
 ```
 
-Copy and paste the following program into main.py and experiment by entering different numbers.
+Copy and paste the following program into a Python file and experiment by entering different numbers.
 
 ```python
 # get some input from the user and store as an int
@@ -96,7 +96,7 @@ code before if statement
 code after if statement
 ```
 
-Try copying the code below into **main.py** and running the program. Think about the following:
+Try copying the code below into a Python file and running the program. Think about the following:
 
 1. What happens with different ``int`` values of ``x``?
 2. What happens if ``x`` is not an ``int``, for example of type ``str``?
@@ -170,7 +170,7 @@ if not x < 10 :
 ```
 Here the boolean expression (test) is ``not x < 0``. This will first evaluate ``x < 0`` and then take a ``not`` of the result. e.g. if ``x = 11`` then ``x < 10`` is ``False``, therefore ``not x < 10`` is ``True``. 
 
-Try out these programs in **main.py** and make sure you understand what they do.
+Try out these programs and make sure you understand what they do.
 
 ***
 # === TASK ===

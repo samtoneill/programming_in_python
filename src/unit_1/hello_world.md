@@ -8,19 +8,15 @@ Python lets you output text to the **Terminal**.
 
 You can output a piece of text using the ```print()``` function (more on functions later in the course).
 
-Normally we will write out python programs in a source file (script) named **main.py** which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
-
-For a good portion of this course, we will be putting our code within a single file and we will normally stick to the convention of naming it **main.py**.
+Normally we will write out python programs in a source file (script) which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
 
 ## 1. Hello World!
 
-For now, we can output a piece of text to the terminal by putting the following line into **main.py**. 
+For now, we can output a piece of text to the terminal by putting the following line into a Python file.
 
 ```python
 print("Hello World!")
 ```
-
-***Note the code above is runnable by clicking the little play button on the right side of the code snippet (if you can't see it on you computer hover over the code snippet with your mouse). This is for ease of use within the book, but for bigger bits of code you should really run them properly in an IDE or online Python interpreter.***
 
 Once you have added this line, hit the Run button at the top of Visual Studio Code.
 
@@ -30,12 +26,12 @@ You should then see ```Hello World!``` outputted to the **terminal**.
 
 ### 1.1 Wow! What Just Happened?
 
-When you hit the "Run" button, Python reads your code from `main.py` and immediately executes it, showing the result in the terminal. Python is an interpreted language, which means that you don’t need to compile your code before running it.
+When you hit the "Run" button, Python reads your code from the source file and immediately executes it, showing the result in the terminal. Python is an interpreted language, which means that you don’t need to compile your code before running it.
 
-If you would like to execute **main.py** manually without the run button. Go to the **Terminal** and type:
+If you would like to execute manually without the run button. Go to the **Terminal** and type:
 
 ```
-python main.py
+python <NAME OF YOUR FILE>.py
 ```
 
 This will then convert your code for execution and then run it.

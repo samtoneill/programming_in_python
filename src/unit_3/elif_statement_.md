@@ -32,7 +32,7 @@ If ``x`` is greater than ``y`` then ``x < y`` is ``False`` and the ``elif`` part
 
 What about if ``x`` and ``y`` are equal?
 
-Copy the code above into **main.py** and experiment with different values of `x` and `y`.
+Copy the code above into a Python file and experiment with different values of `x` and `y`.
 
 ### 1.2 Example - if ... elif ..else
 
@@ -88,7 +88,7 @@ else:
 
 ```
 
-I suggest trying each of these programs out in **main.py**.
+I suggest trying each of these programs out in Python.
 
 ***Note that this is not the most efficient way to do this, we can either use the newer match statement available since Python 3.10 (version). We could also do a similar thing using lists***
 

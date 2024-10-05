@@ -4,7 +4,7 @@ This is an example mini-program to demonstrate the use of an ``elif`` statement.
 
 The program generates a random number between 1 and 3 and then prints out a given mood face.
 
-Work through the three sections, once you understand the program in **Section 3, you should paste it into main.py** so that it passes the input/output tests.
+Work through the three sections.
 
 ## 1. The Random Mood Program
 

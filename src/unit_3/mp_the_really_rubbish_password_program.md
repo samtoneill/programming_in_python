@@ -6,8 +6,6 @@ The aim is to ask the user for a password and if the password matches the secret
 
 Feel free to play around with the program as much as you like. 
 
-Once you understand the program you should paste it into **main.py** so that it passes the input/output tests.
-
 Planning our program in pseudocode.
 
 ```

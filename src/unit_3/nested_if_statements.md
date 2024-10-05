@@ -18,7 +18,7 @@ if x > 100:
     print("but not above 150!")
 ```
 
-As ``x = 101`` the first program will first execute the statement ``print("Above 100, ", end="")`` and then execute the statement ``print("but not above 150!")``. Try different values of x by pasting the code above into **main.py**.
+As ``x = 101`` the first program will first execute the statement ``print("Above 100, ", end="")`` and then execute the statement ``print("but not above 150!")``. Try different values of x by pasting the code above into a Python file.
 
 If we compare this with:
 
