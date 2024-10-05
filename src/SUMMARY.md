@@ -20,7 +20,7 @@
     - [The What's My Age Again (in Hours) Program](./unit_2/the_whats_my_age_again_in_hours_program.md)
     - [String Methods](./unit_2/string_methods.md)
     - [String Indexing and Slicing](./unit_2/string_indexing_and_slicing.md)    
-[Unit 3 - Branching and Decisions](./unit_3/unit_3.md)
+- [Unit 3 - Branching and Decisions](./unit_3/unit_3.md)
     - [If ... Else Statement](./unit_3/if_..._else_statement.md)
     - [MP The Really Rubbish Password Program](./unit_3/mp_the_really_rubbish_password_program.md)
     - [Elif Statement ](./unit_3/elif_statement_.md)
