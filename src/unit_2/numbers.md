@@ -316,6 +316,15 @@ print(a**b+c)    # Correct this so that the exponent is b+c
 4. Print the result of ``(a < b) == (a <= b)``
 ***
 
+If you enter `2`, `3` and `2` into your program then `a=2`, `b=3` and `c=2`. If you have made the above changes correctly, your program should output:
+
+```
+<class 'float'>
+10
+32
+True
+True
+```
 
 # References
 
