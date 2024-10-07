@@ -10,6 +10,8 @@ We can test another condition after the first condition as follows:
 
 ### 1.1 Example - if ... elif 
 
+Remember from **Nested If Statements** that we can do the following:
+
 ```python
 # change these to experiment with the if..elif block
 x = 4
@@ -63,7 +65,46 @@ You should think about this and realise that there are three possibilities.
 If the first two are ``False``, then it must be that ``x`` is equal to ``y``. We don't need a test, we can just the ``else`` statement.
 
 
-### 1.3 Example - multiple elif statements
+### 1.3 The Connection with if ... else
+
+The program from the last section:
+
+```python
+# change these to experiment with the if..elif..else block
+x = 4
+y = 5
+
+if x < y:
+  # block of code
+  print("x is less than y")
+elif x > y:
+  # block of code
+  print("x is greater than y")
+else:
+  # block of code
+  print("x is equal to y")
+```
+
+Can be rewritten in terms of just ``if`` and ``else`` statements:
+
+```python
+# change these to experiment with the if..elif..else block
+x = 4
+y = 5
+
+if x < y:
+  # block of code
+  print("x is less than y")
+else:         # You can see from these two lines where elif gets it's name, it is doing the same as else if!
+  if x > y:
+    # block of code
+    print("x is greater than y")
+  else:
+    # block of code
+    print("x is equal to y")
+```
+
+### 1.4 Example - Multiple elif statements
 
 Another example is testing to see if the first letter of someone's name begins with a vowel.
 
