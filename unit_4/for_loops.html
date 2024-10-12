@@ -1,0 +1,401 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>For Loops - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="../unit_2/statements_vs_expressions.html"><strong aria-hidden="true">2.2.</strong> Statements vs Expressions</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.3.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.4.</strong> Strings</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.5.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.6.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.7.</strong> String Methods</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.8.</strong> String Indexing and Slicing</a></li></ol></li><li class="chapter-item "><a href="../unit_3/unit_3.html"><strong aria-hidden="true">3.</strong> Unit 3 - Branching and Decisions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_3/if_..._else_statement.html"><strong aria-hidden="true">3.1.</strong> If ... Else Statement</a></li><li class="chapter-item "><a href="../unit_3/mp_the_really_rubbish_password_program.html"><strong aria-hidden="true">3.2.</strong> MP The Really Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_3/nested_if_statements.html"><strong aria-hidden="true">3.3.</strong> Nested if Statements</a></li><li class="chapter-item "><a href="../unit_3/elif_statement_.html"><strong aria-hidden="true">3.4.</strong> Elif Statement </a></li><li class="chapter-item "><a href="../unit_3/the_mood_face_program.html"><strong aria-hidden="true">3.5.</strong> The Mood Face Program</a></li><li class="chapter-item "><a href="../unit_3/booleans.html"><strong aria-hidden="true">3.6.</strong> Booleans</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_4/unit_4.html"><strong aria-hidden="true">4.</strong> Unit 4 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_4/while_loops.html"><strong aria-hidden="true">4.1.</strong> While Loops</a></li><li class="chapter-item "><a href="../unit_4/the_number_guessing_game.html"><strong aria-hidden="true">4.2.</strong> The Number Guessing Game</a></li><li class="chapter-item "><a href="../unit_4/the_less_rubbish_password_program.html"><strong aria-hidden="true">4.3.</strong> The Less Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_4/ranges_and_lists.html"><strong aria-hidden="true">4.4.</strong> Ranges and Lists</a></li><li class="chapter-item expanded "><a href="../unit_4/for_loops.html" class="active"><strong aria-hidden="true">4.5.</strong> For Loops</a></li><li class="chapter-item "><a href="../unit_4/break_and_continue.html"><strong aria-hidden="true">4.6.</strong> Break and Continue</a></li><li class="chapter-item "><a href="../unit_4/the_sum_numbers_program.html"><strong aria-hidden="true">4.7.</strong> The Sum Numbers Program</a></li><li class="chapter-item "><a href="../unit_4/the_check_valid_input_program.html"><strong aria-hidden="true">4.8.</strong> The Check Valid Input Program</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="for-loops"><a class="header" href="#for-loops">For Loops</a></h1>
+<p>The other main way of looping Python is by using a <code>for</code> loop.</p>
+<h2 id="1-structure-of-a-for-loop"><a class="header" href="#1-structure-of-a-for-loop">1. Structure of a For Loop</a></h2>
+<p>A <code>for</code> loop in python is structured as follows:</p>
+<pre><code class="language-python">for x in &lt;iterable&gt;:
+  ## do something
+</code></pre>
+<p>Both ranges and lists are iterables which means we can loop over them.</p>
+<h3 id="11-for-loop-with-a-list"><a class="header" href="#11-for-loop-with-a-list">1.1 For Loop with a List</a></h3>
+<p>A list is a collection of objects. They don't have to be of the same type.</p>
+<p>The following 3 examples show a for loop that loops over each item in the list and prints out that item.</p>
+<h4 id="example-111---list-of-numbers"><a class="header" href="#example-111---list-of-numbers">Example 1.1.1 - List of numbers</a></h4>
+<pre><code class="language-python">for x in [1,6,-23]:
+  print(x)
+</code></pre>
+<pre><code>1
+6
+-23
+</code></pre>
+<p>The following animation shows how this works.</p>
+<p><img src="assets/for_gif.gif" alt="For loop" /></p>
+<h4 id="example-112---list-of-strings"><a class="header" href="#example-112---list-of-strings">Example 1.1.2 - List of strings</a></h4>
+<p>The following loops over a list of strings,</p>
+<pre><code class="language-python">for x in ["Citreon", "Ford", "Audi", "Mercedes"]:
+  print(x)
+</code></pre>
+<p>and outputs.</p>
+<pre><code>Citreon
+Ford
+Audi
+Mercedes
+</code></pre>
+<p>We can also do this by first assigning the list to a variable and then using this in our for loop.</p>
+<pre><code class="language-python">cars = ["citreon", "ford", "audi", "jaguar"]
+for car in cars:
+ print(car)
+</code></pre>
+<h4 id="example-113---list-of-different-types"><a class="header" href="#example-113---list-of-different-types">Example 1.1.3 - List of different types</a></h4>
+<p>The following loops over a list of different types of objects,</p>
+<pre><code class="language-python">for x in ["Citreon", "Ford", 67, True]:
+  print(x)
+</code></pre>
+<p>and outputs.</p>
+<pre><code>Citreon
+Ford
+67
+True
+</code></pre>
+<h3 id="12-for-loop-with-a-range"><a class="header" href="#12-for-loop-with-a-range">1.2 For Loop with a Range</a></h3>
+<p>It is common to use the <code>range()</code> function to automatically generate a sequence of numbers. Do you really want to type out the entire list?</p>
+<p>It is also faster and more efficient because it does not have to build the list in memory.</p>
+<h4 id="example-121"><a class="header" href="#example-121">Example 1.2.1</a></h4>
+<p>Here <code>range(10)</code> generates the numbers <code>0,1,2,3,4,5,6,7,8,9</code>. You can think of it like the list <code>[0,1,2,3,4,5,6,7,8,9]</code>.</p>
+<p>The program then prints out double of each item in the list.</p>
+<pre><code class="language-python">for i in range(10):
+  print(2*i)
+</code></pre>
+<pre><code>0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+</code></pre>
+<h4 id="example-122"><a class="header" href="#example-122">Example 1.2.2</a></h4>
+<p>Here <code>range(3,10)</code> generates the numbers <code>3,4,5,6,7,8,9</code>. You can think of it like the list <code>[3,4,5,6,7,8,9]</code>.</p>
+<p>The program then prints out each item in the list.</p>
+<pre><code class="language-python">for i in range(3,10):
+  print(i)
+</code></pre>
+<pre><code>3
+4
+5
+6
+7
+8
+9
+</code></pre>
+<h4 id="example-123"><a class="header" href="#example-123">Example 1.2.3</a></h4>
+<p>Here <code>range(3,20,2)</code> generates numbers using a step size of 2 - <code>3,5,7,9,11,13,15,17,19</code>. You can think of it like the list <code>[3,5,7,9,11,13,15,17,19]</code>.</p>
+<p>The program then prints out each item in the list.</p>
+<pre><code class="language-python">for i in range(3,20,2):
+  print(i)
+</code></pre>
+<pre><code>3
+5
+7
+9
+11
+13
+15
+17
+19
+</code></pre>
+<h3 id="13-for-loop-with-underscore"><a class="header" href="#13-for-loop-with-underscore">1.3 For Loop with Underscore</a></h3>
+<p>If you are not using the counter variable in the <code>for</code> loop, it is convention to use an <code>_</code> (underscore).</p>
+<pre><code class="language-python">for _ in range(10):
+  print("Hello")
+</code></pre>
+<p>The above will print out <code>Hello</code> <code>10</code> times.</p>
+<h2 id="2-nested-for-loops"><a class="header" href="#2-nested-for-loops">2. Nested For Loops</a></h2>
+<p>Just as we did with <code>while</code> loops, we can nest for loops. Here we use an outer <code>for</code> loop and an inner <code>for</code> loop to print out the multiplication tables.</p>
+<pre><code class="language-python">for i in range(1,13):
+  for j in range(1,13):
+    print(f"{i} x {j} = {i*j}")
+</code></pre>
+<p>The animation below demonstrates how this program works, note that instead of printing out the whole table we have limited this to just <code>1</code> and <code>2</code>.</p>
+<pre><code class="language-python">for i in range(1,3):
+  for j in range(1,3):
+    print(f"{i} x {j} = {i*j}")
+</code></pre>
+<p><img src="assets/for_multi_gif.gif" alt="For loop multiplication table" /></p>
+<p>If we compare this to the same program using a <code>while</code> loop, you can see that the <code>for</code> loop version is less verbose and easier to read.</p>
+<pre><code class="language-python">i = 1
+while i &lt; 13:
+  j = 1
+  while j &lt; 13:
+    print(f"{i} x {j} = {i*j}")
+    j += 1
+  i += 1
+</code></pre>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>You can find the length of a string by using the <code>len()</code> function.</p>
+<p>For example:</p>
+<pre><code class="language-python">string1 = "for loop"
+len_string = len(string1)
+print(len_string)
+# note you could do this in one line print(len(string1))
+</code></pre>
+<p>This will output the length of the <code>str</code> <code>"for loop"</code>. That is, <code>8</code>.</p>
+<p>Copy the following into a new Python file:</p>
+<pre><code class="language-python"># Do not touch this line - It is just there to set up the string list from the input
+# string_list will contain a list of strings that have been entered.
+string_list = input("Please enter a list of numbers seperated by a comma.\ne.g. Citreon,Ford,Audi,Mercedes\n").split(',')
+
+print(string_list)
+</code></pre>
+<p>This code will accept a list of comma-separated strings. e.g. <code>Citreon,Ford,Audi,Mercedes</code>.</p>
+<p>If you try running the program and you enter a list of comma-separated strings they will be printed back to the terminal.</p>
+<pre><code>['Citreon','Ford','Audi','Mercedes']
+</code></pre>
+<p>The strings inputted are stored in the <code>list</code> named <code>string_list</code>.</p>
+<p><strong>Amend the program so that it prints out the following for each inputted string.</strong></p>
+<pre><code>The length of the string {string} is {length of string}.
+</code></pre>
+<p>For example, for the string <code>"Ford"</code> the program would print:</p>
+<pre><code>The length of the string Ford is 4.
+</code></pre>
+<p>For the input <code>one,two,three,four,five</code>, the whole program acts as follows:</p>
+<pre><code>Please enter a list of numbers separated by a comma.
+e.g. Citreon,Ford,Audi,Mercedes
+one,two,three,four,five
+The length of the string one is 3.
+The length of the string two is 3.
+The length of the string three is 5.
+The length of the string four is 4.
+The length of the string five is 4.
+</code></pre>
+<p>For the input <code>Citreon,Ford,Audi,Mercedes</code>, the whole program acts as follows:</p>
+<pre><code>Please enter a list of numbers separated by a comma.
+e.g. Citreon,Ford,Audi,Mercedes
+Citreon,Ford,Audi,Mercedes
+The length of the string Citreon is 7.
+The length of the string Ford is 4.
+The length of the string Audi is 4.
+The length of the string Mercedes is 8.
+</code></pre>
+<p><strong>Note that to pass the tests you must have exactly the output above, apart from the input which will differ depending on what the user inputs.</strong></p>
+<hr />
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_4/ranges_and_lists.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_4/break_and_continue.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_4/ranges_and_lists.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_4/break_and_continue.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
