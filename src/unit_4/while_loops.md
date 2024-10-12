@@ -78,7 +78,7 @@ while i < 6:
 This loop will repeat forever! ``i`` will never change its value from ``1`` and therefore the condition ``i < 6`` will forever remain ``True``. 
 
 * What will be the output?
-* Try it in **main.py**. To stop (exit) the program in the **console** press ``Ctrl + c``.
+* Try it in Python. To stop (exit) the program in the **terminal** press ``Ctrl + c``.
 
 
 ## 4. Nested While Loops

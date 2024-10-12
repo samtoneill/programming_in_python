@@ -35,7 +35,7 @@ Currently the function ``add()`` is not implemented correctly.
 
 Try running the unit tests for the test area to the left. It is the one with the big tick. Hopefully, by now you know where it is. 
 
-The tests will now run, but the output will be displayed in the **console**. You may have to click on the **console** to see the output.
+The tests will now run, but the output will be displayed in the **terminal**. You may have to click on the **terminal** to see the output.
 
 You should see the following. 
 ```
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     print(add(1, 2))
 ```
 
-Try running the tests again and looking at the output in the **console**.
+Try running the tests again and looking at the output in the **terminal**.
 
 You should now see the following.
 

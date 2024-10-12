@@ -19,7 +19,7 @@ print(math.pi)
 print(math.sqrt(2.78))
 ```
 
-If you want to see what is in ``math`` you can type ``help(math)`` into the console or use Google!
+If you want to see what is in ``math`` you can type ``help(math)`` into the terminal or use Google!
 
 ```python
 import datetime

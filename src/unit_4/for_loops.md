@@ -200,7 +200,7 @@ print(len_string)
 This will output the length of the ``str`` ``"for loop"``. That is, ``8``.
 
 
-Copy the following into **main.py**:
+Copy the following into a new Python file:
 
 ```python
 # Do not touch this line - It is just there to set up the string list from the input
@@ -212,7 +212,7 @@ print(string_list)
 
 This code will accept a list of comma-separated strings. e.g. ``Citreon,Ford,Audi,Mercedes``.
 
-If you try running the program and you enter a list of comma-separated strings they will be printed back to the console.
+If you try running the program and you enter a list of comma-separated strings they will be printed back to the terminal.
 
 ```
 ['Citreon','Ford','Audi','Mercedes']

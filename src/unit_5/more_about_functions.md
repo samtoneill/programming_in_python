@@ -102,8 +102,8 @@ You have already met a bunch of Python functions.
 
 | Function | Input | Returns| Purpose| Example  |
 |--|--|--|--|--|
-|``print()``|``str`` to output to the console. |``None``| Prints the input to the console. | ``print("Hello World")`` |
-| ``input()`` |``str`` to output to the console. | ``str`` entered by the user. | Prints the input to the console and returns what the user inputted as a string | ``input("Please enter your name:\n")`` |
+|``print()``|``str`` to output to the terminal. |``None``| Prints the input to the terminal. | ``print("Hello World")`` |
+| ``input()`` |``str`` to output to the terminal. | ``str`` entered by the user. | Prints the input to the terminal and returns what the user inputted as a string | ``input("Please enter your name:\n")`` |
 | ``int()`` | ``str`` representation of a whole number, e.g.``"5"`` | ``int`` conversion of input. e.g. ``5`` | Converts a ``str`` to an ``int`` if possible. If not throws ``ValueError`` | ``int("5")`` | 
 
 ### 1.5 The NotImplementedError
@@ -304,5 +304,5 @@ The table below gives the return values of the functions for different calls.
 | ``get_character("This is a string", 3)`` | ``"i"`` |
 | ``get_character("Hello World", 5)`` | ``"o"`` |
 
-**I suggest you test the above work correctly in the console, you should not rely on the tests as the feedback may not be useful.**
+**I suggest you test the above work correctly in the terminal, you should not rely on the tests as the feedback may not be useful.**
 *** 

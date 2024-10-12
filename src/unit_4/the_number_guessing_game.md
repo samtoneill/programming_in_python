@@ -6,7 +6,6 @@ The basic aim is a simple game to ask the user to guess a number between 1 and 1
 
 Feel free to play around with the program as much as you like. 
 
-Once you understand the program given in Section 1, you should paste the program into **main.py** so that it passes the input/output tests. 
 
 Note: You will need to set the ``secret_guess`` to ``4``.
 

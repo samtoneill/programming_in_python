@@ -191,7 +191,7 @@ For example,
 | ``4`` | ``0`` | ``True`` |
 | ``7`` | ``1`` | ``False`` |
 
-I suggest you try some even and odd examples out in the console if you don't understand this.
+I suggest you try some even and odd examples out in the terminal if you don't understand this.
 
 E.g. Try:
 

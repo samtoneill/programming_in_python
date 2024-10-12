@@ -123,7 +123,7 @@ Python has many built-in functions. You can find an extensive list below.
 
 One of these functions is ``help()`` which will display the docstring of a function.
 
-Try the following in the console:
+Try the following in the terminal:
 
 ```python
 help(abs)
@@ -212,7 +212,7 @@ Run the code in **main.py** and then type
 help(add)
 ```
 
-into the console.
+into the terminal.
 
 You will see that you get the docstring for the function. 
 
@@ -222,5 +222,5 @@ For now, it doesn't matter how it works, but the docstring does tell us what it 
 
 Add a line of code to the bottom of **main.py** that prints out the docstring for ``find_root`` by using the ``help()`` function. Make sure you don't use any indentation so that the code isn't inside a function.
 
-Think carefully, ``help()`` is a function that prints out to the console and returns ``None``.
+Think carefully, ``help()`` is a function that prints out to the terminal and returns ``None``.
 ***

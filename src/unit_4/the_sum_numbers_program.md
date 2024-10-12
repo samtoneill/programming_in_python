@@ -6,8 +6,6 @@ The aim is to ask the user for a series of numbers. If the user enters ``0``, th
 
 Feel free to play around with the program as much as you like. 
 
-Once you understand the program you should paste either program into **main.py** so that it passes the input/output tests.
-
 The first program uses a ``break`` to exit the ``while`` loop. Notice that the ``while`` condition is always ``True``. So the ``break`` is essential to exit.
 ```python
 # The Sum Numbers Program

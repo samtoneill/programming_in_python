@@ -9,7 +9,7 @@ my_bool = True
 type(my_bool)
 ```
 
-The above code assigns the value ``True`` to ``my_bool`` and then checks the type. Try this in the console and you will see that ``my_bool`` is now an object of type ``<class 'bool'>``.
+The above code assigns the value ``True`` to ``my_bool`` and then checks the type. Try this in the terminal and you will see that ``my_bool`` is now an object of type ``<class 'bool'>``.
 
 ## 1. Boolean Expressions
 

@@ -53,7 +53,7 @@ It serves to demonstrate that a function is just a machine that does something t
 
 ## 4. Example Function: Print Hello Name 
 
-The final two examples are quite common. The first has an input, but no output. It takes in a person's name (e.g ``"Emily"``) and prints ``"Hello Emily"`` to the console.
+The final two examples are quite common. The first has an input, but no output. It takes in a person's name (e.g ``"Emily"``) and prints ``"Hello Emily"`` to the terminal.
 
 We will talk about this and its relationship to Python's ``None``.
 

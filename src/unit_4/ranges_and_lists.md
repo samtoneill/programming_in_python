@@ -34,7 +34,7 @@ Citreon
 67
 ```
 
-Try creating your own ``list`` in the console and printing some of its elements.
+Try creating your own ``list`` in the  and printing some of its elements.
 
 For now, we will not discuss more about lists until later in the course. It suffices to know that they store multiple values and are **heterogeneous** (a fancy way of saying they can store different types). 
 
@@ -62,7 +62,7 @@ Ranges can take either:
 
 In some ways a ``range`` behaves like a ``list``, however, to save space, Python doesn't create the ``list``.
 
-If you type the following into the console, you will see that the object type of a ``range`` is a ``range``!
+If you type the following into the terminal, you will see that the object type of a ``range`` is a ``range``!
 
 ```python
 a = range(10)
@@ -77,7 +77,7 @@ So ``range(10)`` is the same as both ``range(0,10)`` and ``range(0,10,1)``.
 
 ## 2.1 Convert a Range to a List
 
-If you try and print a ``range`` you won't get the numbers. Try the following in the console,
+If you try and print a ``range`` you won't get the numbers. Try the following in the terminal.
 
 ```python
 a = range(10)
@@ -94,7 +94,7 @@ You can convert the range to a list using the ``list()`` function.
 a = list(range(2, 10)) # converts the range to a list [2,3,4,5,6,7,8,9]
 print(a)
 ```
-If you run the following code in the console or **main.py** you will get the output:
+If you run the following code in the terminal or a Python file you will get the output:
 
 ```
 [2,3,4,5,6,7,8,9]

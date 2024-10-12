@@ -4,7 +4,6 @@ The following mini-program demonstrates the use of ``try``..``except``.
 
 We will look at exceptions in more detail later on; however, it is important to see ``try`` and ``except`` early on.
 
-To pass the tests paste the program in Section 2 into **main.py**.
 
 ## 1. A Program That Fails
 Consider the following program.

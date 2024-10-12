@@ -170,7 +170,7 @@ print(hetti) # Hi my name is Hetti and I am feeling fine
 print(olga) # Hi my name is Olga and I am squashed
 print(bob) # Hi my name is Bob and I am feeling fine
 ```
-Which would output the following to the console.
+Which would output the following to the terminal.
 
 ```
 Hi my name is Hetti and I am feeling fine

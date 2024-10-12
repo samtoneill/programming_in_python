@@ -12,7 +12,7 @@ The ``break`` keyword allows us to exit ("break") out of a loop early. We can do
 
 The following program will stop short of printing the numbers ``0,1,2,3,4,5,6,7,8,9`` and only print ``0,1,2,3,4``. 
 
-If you need to convince yourself, copy and paste this into **main.py**.
+If you need to convince yourself, copy, paste and run this code in Python.
 ```python
 i = 0
 while i < 10:
@@ -55,7 +55,7 @@ The following program will not print out the number ``5``, but all other numbers
 
 So the output will be the numbers ``0,1,2,3,4,6,7,8,9``. Notice that ``5`` is missing.
 
-If you need to convince yourself, copy and paste this into **main.py**.
+If you need to convince yourself, copy, paste and run this in Python.
 ```python
 i = -1
 while i < 9:

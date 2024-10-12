@@ -2,8 +2,6 @@
 
 This is an example mini-program to demonstrate the use of an ``if`` ... ``else`` statement and a ``while`` loop.
 
-Once you understand the complete program given in section 1.1, you should paste it into **main.py** so that it passes the input/output tests.
-
 We previously created a rubbish password program using the following code.
 
 ```python

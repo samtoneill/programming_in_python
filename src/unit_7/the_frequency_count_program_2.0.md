@@ -126,7 +126,7 @@ You can see here that we now have three functions that have the responsibility f
 
 1. ``get_numbers()`` returns the numbers entered by the user
 2. ``frequency_count()`` takes in a list of numbers and counts the frequency. Returns a dictionary.
-3. ``print_frequency_count()`` takes in a dictionary containing the frequency count. Prints out the frequency count to the console.
+3. ``print_frequency_count()`` takes in a dictionary containing the frequency count. Prints out the frequency count to the terminal.
 
 ## Abstraction
 
