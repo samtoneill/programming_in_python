@@ -32,7 +32,7 @@ while not input_valid:
   try:
     num = float(num_string)
     input_valid = True
-  except:
+  except ValueError:
     print("Input is not a valid number.\n")
 
 print(f"{num} + 5 = {num+5}")
