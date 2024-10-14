@@ -205,7 +205,7 @@ Copy the following into a new Python file:
 ```python
 # Do not touch this line - It is just there to set up the string list from the input
 # string_list will contain a list of strings that have been entered.
-string_list = input("Please enter a list of numbers seperated by a comma.\ne.g. Citreon,Ford,Audi,Mercedes\n").split(',')
+string_list = input("Please enter a list of numbers separated by a comma.\ne.g. Citreon,Ford,Audi,Mercedes\n").split(',')
 
 print(string_list)
 ```
