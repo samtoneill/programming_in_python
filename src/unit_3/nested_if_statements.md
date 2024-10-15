@@ -65,7 +65,7 @@ Using **nested if statements**, write a program that asks the user for a whole n
 ``Your number is divisible by 3 and 5.``
 * If the number is divisible by 3 and **NOT** 5 it should print out
  
-``Your number is divisible by 3 and NOT 5.``
+``Your number is divisible by 3 and NOT by 5.``
 * If the number is **NOT** divisible by and by 5 it should print out
  
 ``Your number is NOT divisible by 3 and is divisible by 5.``
@@ -84,7 +84,7 @@ Your number is divisible by 3 and 5.
 ```
 Please enter a number:
 12
-Your number is divisible by 3 and NOT 5.
+Your number is divisible by 3 and NOT by 5.
 ```
 
 ```
