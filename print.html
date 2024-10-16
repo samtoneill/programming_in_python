@@ -1705,7 +1705,7 @@ if x &gt; 100:
 <ul>
 <li>If the number is divisible by 3 and <strong>NOT</strong> 5 it should print out</li>
 </ul>
-<p><code>Your number is divisible by 3 and NOT 5.</code></p>
+<p><code>Your number is divisible by 3 and NOT by 5.</code></p>
 <ul>
 <li>If the number is <strong>NOT</strong> divisible by and by 5 it should print out</li>
 </ul>
@@ -1721,7 +1721,7 @@ Your number is divisible by 3 and 5.
 </code></pre>
 <pre><code>Please enter a number:
 12
-Your number is divisible by 3 and NOT 5.
+Your number is divisible by 3 and NOT by 5.
 </code></pre>
 <pre><code>Please enter a number:
 20
@@ -2254,7 +2254,7 @@ print("Program has ended!")
 
 program_over = False
 
-while program_over:
+while not program_over:
     input_string = input("Please enter a number:\n")
     num = int(input_string)
     if num == 0:
