@@ -57,7 +57,7 @@ After a number is entered, we use an ``if`` statement to test if the number ente
 
 program_over = False
 
-while program_over:
+while not program_over:
     input_string = input("Please enter a number:\n")
     num = int(input_string)
     if num == 0:
