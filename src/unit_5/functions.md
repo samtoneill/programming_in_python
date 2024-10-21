@@ -34,7 +34,7 @@ Note that the ``return`` keyword is how you return (output) something from a fun
 
 ``add_five()`` is now a function that you can call with different values of ``x``. e.g. ``add_five(10)``
 
-Try running the following code in **main.py**,
+Try running the following code,
 
 ```python
 def add_five(x):
@@ -140,7 +140,7 @@ The reason is that the unit tests import your code and anything outside the ``if
 
 Create a function that tests whether a number is odd or even. 
 
-Copy the following into **main.py**.
+Copy the following into a new Python file.
 
 ```python
 def odd_test(x):

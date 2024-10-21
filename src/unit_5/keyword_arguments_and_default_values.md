@@ -221,7 +221,7 @@ By default your function when called without the **keyword argument**  ``multipl
 6
 7
 ```
-Copy the following into `main.py` to get started.
+Copy the following into a new Python file to get started.
 
 ```python
 def print_list():

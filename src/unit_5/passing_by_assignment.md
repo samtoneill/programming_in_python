@@ -168,7 +168,7 @@ if __name__ == "__main__":
 
 ``func_three()`` adds the original list and the list ``[4]``. This creates a new list and we return it. This means we can use it outside of our function.
 
-I would experiment with these in **main.py** to make sure you understand what is going on.
+I would experiment with these in [Python Tutor](https://pythontutor.com/) to make sure you understand what is going on.
 
 ### 3.3 To Return or Not To Return
 
@@ -240,7 +240,7 @@ print(list_one) # prints out [0,2,3,4]
 ``` 
 reflects the changes made because the new object returned by ``new_list_item_one()`` was reassigned to ``list_one``.
 
-To get you started copy the following into **main.py**
+To get you started copy the following into a new Python file.
 ```python
 import copy
 

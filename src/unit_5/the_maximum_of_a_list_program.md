@@ -94,5 +94,3 @@ You can type the following into the Python Interactive Shell to get help informa
 ```python
 help(max)
 ```
-  
-You can pass the tests by copying and pasting the program in Section 3 into **main.py**.

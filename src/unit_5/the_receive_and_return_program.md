@@ -96,10 +96,3 @@ OK, so our code now looks more verbose, but it is much clearer to someone else w
 Sometimes functions are complicated and giving the person reading it a good specification is important.
 
 How this is done can differ between projects and programmers, but in larger codebases, it is very important as programmers may come and go or hundreds or thousands of programmers may work on a single codebase.
-
-*** 
-# === TASK ===
-
-It is enough to paste the complete program in Section 1 into **main.py** to pass the tests.
-
-***

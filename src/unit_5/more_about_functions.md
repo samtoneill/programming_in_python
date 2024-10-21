@@ -1,6 +1,6 @@
 # More About Functions
 
-***HINT: I would copy and past examples into main.py to make sure you understand them.***
+***HINT: I would copy and past examples into a Python interpreter to make sure you understand them.***
 
 ***This is one of the most important lessons on functions. Please make sure you understand all 3 of the following.***
 
@@ -50,7 +50,7 @@ This is interesting as it takes an input ``name`` and does something with the in
 
 Be careful though, this function does return something, it returns the ``None`` keyword which represents no value.
 
-Copy this bit of code into **main.py** and you will see this for yourself
+Run the following code and you will see this for .
 
 ```python
 def print_hello(name):
@@ -132,7 +132,7 @@ if __name__ == "__main__":
     print(f"The number of numbers in the list is {length(num_list)}") # This line will fail
 ```
 
-If you try this in **main.py** you will get the output.
+If you try this in a Python file, e.g. one named **main.py** you will get the output.
 
 ```
 The total of the list is 23
@@ -171,7 +171,7 @@ if __name__ == "__main__":
 ```
 The ``length()`` function has a pass statement and will now return ``None``. 
 
-Try this in **main.py**
+Try this in a [Python Tutor](https://pythontutor.com/)
 
 ## 2. Parameters vs Arguments
 
@@ -266,12 +266,12 @@ if __name__ == "__main__":
     print(z)  # prints 25
 ```
 
-You can try this in **main.py** and see that ``y`` and ``z`` are different values because the order of composition was changed.
+You can try this in [Python Tutor](https://pythontutor.com/) and see that ``y`` and ``z`` are different values because the order of composition was changed.
 
 ***
 # === TASK ===
 
-Copy the following into **main.py**. You will need to remove the ``raise NotImplementedError`` and replace it with your own code. Make sure you read the whole of task.
+Copy the following into a new Python file. You will need to remove the ``raise NotImplementedError`` and replace it with your own code. Make sure you read the whole of task.
 
 ```python
 def reverse(str_to_reverse):

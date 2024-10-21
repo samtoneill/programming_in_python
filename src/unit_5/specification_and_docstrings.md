@@ -141,7 +141,7 @@ Clearly when working with others and on a shared codebase documenting is importa
 
 ***
 # === TASK ===
-Copy the following into **main.py**. You won't have to understand this code to pass the task, but you will need to read on.
+Copy the following into a new Python file. You won't have to understand this code to pass the task, but you will need to read on.
 
 ```python
 def add(x, y):
@@ -206,21 +206,11 @@ if __name__ == "__main__":
 
 The built-in ``help()`` function allows us to print out the docstring of a function. 
 
-Run the code in **main.py** and then type 
-
-```python
-help(add)
-```
-
-into the terminal.
-
-You will see that you get the docstring for the function. 
-
 You will also see a more complicated function called ``find_root``. 
 
 For now, it doesn't matter how it works, but the docstring does tell us what it does and requires a longer description.
 
-Add a line of code to the bottom of **main.py** that prints out the docstring for ``find_root`` by using the ``help()`` function. Make sure you don't use any indentation so that the code isn't inside a function.
+Add a line of code to the bottom that prints out the docstring for ``find_root`` by using the ``help()`` function. Make sure you don't use any indentation so that the code isn't inside a function.
 
 Think carefully, ``help()`` is a function that prints out to the terminal and returns ``None``.
 ***
