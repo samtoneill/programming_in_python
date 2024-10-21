@@ -1,0 +1,386 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Keyword Arguments and Default Values - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="../unit_2/statements_vs_expressions.html"><strong aria-hidden="true">2.2.</strong> Statements vs Expressions</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.3.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.4.</strong> Strings</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.5.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.6.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.7.</strong> String Methods</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.8.</strong> String Indexing and Slicing</a></li></ol></li><li class="chapter-item "><a href="../unit_3/unit_3.html"><strong aria-hidden="true">3.</strong> Unit 3 - Branching and Decisions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_3/if_..._else_statement.html"><strong aria-hidden="true">3.1.</strong> If ... Else Statement</a></li><li class="chapter-item "><a href="../unit_3/mp_the_really_rubbish_password_program.html"><strong aria-hidden="true">3.2.</strong> MP The Really Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_3/nested_if_statements.html"><strong aria-hidden="true">3.3.</strong> Nested if Statements</a></li><li class="chapter-item "><a href="../unit_3/elif_statement_.html"><strong aria-hidden="true">3.4.</strong> Elif Statement </a></li><li class="chapter-item "><a href="../unit_3/the_mood_face_program.html"><strong aria-hidden="true">3.5.</strong> The Mood Face Program</a></li><li class="chapter-item "><a href="../unit_3/booleans.html"><strong aria-hidden="true">3.6.</strong> Booleans</a></li></ol></li><li class="chapter-item "><a href="../unit_4/unit_4.html"><strong aria-hidden="true">4.</strong> Unit 4 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_4/while_loops.html"><strong aria-hidden="true">4.1.</strong> While Loops</a></li><li class="chapter-item "><a href="../unit_4/the_number_guessing_game.html"><strong aria-hidden="true">4.2.</strong> The Number Guessing Game</a></li><li class="chapter-item "><a href="../unit_4/the_less_rubbish_password_program.html"><strong aria-hidden="true">4.3.</strong> The Less Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_4/ranges_and_lists.html"><strong aria-hidden="true">4.4.</strong> Ranges and Lists</a></li><li class="chapter-item "><a href="../unit_4/for_loops.html"><strong aria-hidden="true">4.5.</strong> For Loops</a></li><li class="chapter-item "><a href="../unit_4/break_and_continue.html"><strong aria-hidden="true">4.6.</strong> Break and Continue</a></li><li class="chapter-item "><a href="../unit_4/the_sum_numbers_program.html"><strong aria-hidden="true">4.7.</strong> The Sum Numbers Program</a></li><li class="chapter-item "><a href="../unit_4/the_check_valid_input_program.html"><strong aria-hidden="true">4.8.</strong> The Check Valid Input Program</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_5/unit_5.html"><strong aria-hidden="true">5.</strong> Unit 5 - Functions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_5/passing_unit_tests.html"><strong aria-hidden="true">5.1.</strong> Passing Unit Tests</a></li><li class="chapter-item "><a href="../unit_5/functions.html"><strong aria-hidden="true">5.2.</strong> Functions</a></li><li class="chapter-item "><a href="../unit_5/more_about_functions.html"><strong aria-hidden="true">5.3.</strong> More About Functions</a></li><li class="chapter-item "><a href="../unit_5/the_maximum_of_a_list_program.html"><strong aria-hidden="true">5.4.</strong> The Maximum of a List Program</a></li><li class="chapter-item "><a href="../unit_5/scope.html"><strong aria-hidden="true">5.5.</strong> Scope</a></li><li class="chapter-item expanded "><a href="../unit_5/keyword_arguments_and_default_values.html" class="active"><strong aria-hidden="true">5.6.</strong> Keyword Arguments and Default Values</a></li><li class="chapter-item "><a href="../unit_5/specification_and_docstrings.html"><strong aria-hidden="true">5.7.</strong> Specification and Docstrings</a></li><li class="chapter-item "><a href="../unit_5/the_receive_and_return_program.html"><strong aria-hidden="true">5.8.</strong> The Receive and Return Program</a></li><li class="chapter-item "><a href="../unit_5/passing_by_assignment.html"><strong aria-hidden="true">5.9.</strong> Passing by Assignment</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="keyword-arguments-and-default-values"><a class="header" href="#keyword-arguments-and-default-values">Keyword Arguments and Default Values</a></h1>
+<h2 id="1-parameters-and-arguments"><a class="header" href="#1-parameters-and-arguments">1. Parameters and Arguments</a></h2>
+<p>To date, our functions have just had parameters such as:</p>
+<pre><code class="language-python">def print_name_age(name, age):
+    print(f"Hello {name}, your age is {age}")
+</code></pre>
+<p>This function takes two parameters; <code>name</code> and <code>age</code>. When we call the function we can provide arguments (values) to the function that are bound to the parameters.</p>
+<p>So <code>print_name_age("Jimi", 27)</code> will bind <code>name = Jimi</code> and <code>age = 27</code>. These are then used in the <code>print</code> statement.</p>
+<p>Formally these are known as <strong>positional</strong> parameters because you call the function and pass the arguments in the correct position.</p>
+<h2 id="2-keyword-arguments-and-default-values"><a class="header" href="#2-keyword-arguments-and-default-values">2. Keyword Arguments and Default Values</a></h2>
+<p>Python provides another way of defining the parameters of a function called <strong>keyword arguments</strong>.</p>
+<p>You can think of these as optional arguments, you will though need to give them a default value.</p>
+<p>Let's look at an example from Guttag, J.V. (2021).</p>
+<pre><code class="language-python">def print_name(first_name, last_name, reverse = False):
+    if reverse:
+        print(f"{last_name}, {first_name}")
+    else:
+        print(f"{first_name}, {last_name}")
+</code></pre>
+<p><code>print_name()</code> is now a function whereby the third parameter is a <strong>keyword argument</strong> with a default value of <code>False</code>.</p>
+<p>This means we can leave out the <strong>keyword argument</strong>. We can just call using the two positional parameters <code>first_name</code> and <code>last_name</code>. Inside the function <code>reverse</code> will take on the default value of <code>False</code>.</p>
+<pre><code class="language-python">print_name("Jimi", "Hendrix")  # prints out Jimi, Hendrix
+</code></pre>
+<p>We can also choose to call the function and overwrite the value of the <strong>keyword argument</strong>, for example we can tell the function to set <code>reverse</code> to <code>False</code>.</p>
+<pre><code class="language-python">print_name("Jimi", "Hendrix", reverse = True)  # prints out Hendrix, Jimi
+</code></pre>
+<p>which prints out <code>Hendrix, Jimi</code> because reverse is <code>True</code>.</p>
+<p>There is also nothing stopping you setting <code>reverse</code> to <code>False</code>, this is perfectly legal, but not necessary.</p>
+<pre><code class="language-python">print_name("Jimi", "Hendrix", reverse = False)  # prints out Jimi, Hendrix
+</code></pre>
+<h3 id="21-order-matters"><a class="header" href="#21-order-matters">2.1 Order matters.</a></h3>
+<p>You can't put <strong>keyword arguments</strong> before positional parameters.</p>
+<p>The following is illegal in Python:</p>
+<pre><code class="language-python">def print_name(reverse = False, first_name, last_name):
+    if reverse:
+        print(f"{last_name}, {first_name}")
+    else:
+        print(f"{first_name}, {last_name}")
+</code></pre>
+<h3 id="22-another-simple-example"><a class="header" href="#22-another-simple-example">2.2 Another Simple Example</a></h3>
+<p>Let's say you want a <code>price()</code> function that calculates discounted price.</p>
+<p>This has an obvious default, that is, no discount.</p>
+<p>Here is a function that reflects this. Note that discount is a percentage between <code>0</code> and <code>100</code>.</p>
+<pre><code class="language-python">def calculate_price(price, discount=0):
+    """ returns new price with discount applied"""
+    return price * (1 - discount/100)
+
+if __name__ == "__main__":
+    print(calculate_price(30)) # will just return 30. No discount 
+    print(calculate_price(30, discount=50)) # will just return 15. 50% discount on the price
+</code></pre>
+<p>We could extend this to add an optional tax argument.</p>
+<pre><code class="language-python">def calculate_price(price, discount=0, tax=20):
+    """ returns new price with discount applied and tax"""
+    total_before_tax = price * (1 - discount/100)
+    total_after_tax = total_before_tax * (1 + tax/100)
+    return total_after_tax
+
+if __name__ == "__main__":
+    print(calculate_price(30)) # will just return 36. No discount, tax=20
+    print(calculate_price(30, discount=50)) # will return 18. 50% discount on the price, tax=20
+    print(calculate_price(30, discount=50, tax=25)) # will return 18.75. 50% discount on the price, tax=25
+</code></pre>
+<h2 id="3-a-few-more-keyword-arguments"><a class="header" href="#3-a-few-more-keyword-arguments">3. A Few More Keyword Arguments</a></h2>
+<p>Just to complete the picture. Here is a function with two <strong>keyword arguments</strong>. You can have any number of <strong>keyword arguments</strong>.</p>
+<pre><code class="language-python">def print_person(first_name, last_name, reverse=True, age=None):
+    if reverse:
+        print(f"{last_name}, {first_name}")
+    else:
+        print(f"{first_name}, {last_name}")
+    
+    if age:
+        print(f"Aged {age}.")
+</code></pre>
+<p>We can call this function a number of different ways.</p>
+<pre><code class="language-python">print("Jimi", "Hendrix") # Prints Jimi, Hendrix
+</code></pre>
+<pre><code class="language-python">print("Jimi", "Hendrix", age = 27) 
+# Prints 
+# Jimi, Hendrix
+# Aged 27.
+</code></pre>
+<pre><code class="language-python">print("Jimi", "Hendrix", age = 27, reverse = True) 
+# Prints 
+# Hendrix, Jimi
+# Aged 27.
+</code></pre>
+<p>Some of you may have spotted in the last example that <code>age</code> and <code>reverse</code> are given in a different order to the function definition.</p>
+<p>This is deliberate, once you have given the positional arguments, you can give the <strong>keyword arguments</strong> in any order.</p>
+<h2 id="4-mutable-keyword-arguments-do-not-use"><a class="header" href="#4-mutable-keyword-arguments-do-not-use">4. Mutable Keyword Arguments (DO NOT USE)</a></h2>
+<p>Consider the following code:</p>
+<pre><code class="language-python">def test_keyword_mutability(list_one=[]):
+    list_one.append("sam")
+    return list_one
+
+if __name__ == "__main__":
+    test_keyword_mutability()
+    test_keyword_mutability()
+</code></pre>
+<p>We would expect this to print out:</p>
+<pre><code>['sam']
+['sam']
+</code></pre>
+<p>Instead it will print out:</p>
+<pre><code>['sam']
+['sam', 'sam']
+</code></pre>
+<p>This wasn't the intention, this is because the keyword argument <code>list_one=[]</code> is mutable and Python stores it the when the function is defined, not when it is called.</p>
+<p>We can correct this by doing the following:</p>
+<pre><code class="language-python">def test_keyword_mutability(list_one=None):
+    if list_one is None:
+        list_one = []
+    list_one.append("sam")
+    return list_one
+
+if __name__ == "__main__":
+  test_keyword_mutability()
+  test_keyword_mutability()
+</code></pre>
+<pre><code>['sam']
+['sam']
+</code></pre>
+<p>Much better!</p>
+<p>For more information you can see this link:</p>
+<p><a href="https://florimond.dev/en/posts/2018/08/python-mutable-defaults-are-the-source-of-all-evil/">Python Mutable Defaults Are The Source of All Evil</a></p>
+<p><a href="https://docs.python-guide.org/writing/gotchas/">Common Gotchas</a></p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Write a function called <code>print_list</code> that prints the multiple of each item in the list</p>
+<p>For example <code>print_list([4,1,6,7], multiple = 2)</code></p>
+<pre><code>8
+2
+12
+14
+</code></pre>
+<p>For example <code>print_list([4,1,6,7], multiple = 3)</code></p>
+<pre><code>12
+3
+18
+21
+</code></pre>
+<p>By default your function when called without the <strong>keyword argument</strong>  <code>multiple</code>, i.e. <code>print_list([4,1,6,7])</code> should output:</p>
+<pre><code>4
+1
+6
+7
+</code></pre>
+<p>Copy the following into a new Python file to get started.</p>
+<pre><code class="language-python">def print_list():
+    pass
+
+if __name__ == "__main__":
+    print_list([4,1,6,7], multiple = 2)
+    print_list([4,1,6,7], multiple = 3)
+    print_list([4,1,6,7])
+</code></pre>
+<p><strong>Note: Due to the way that the tests are written for this task, an incorrect solution may result in the tests looking as though they are "hanging". Refresh the page to reattempt the test after considering why your solution may be incorrect.</strong></p>
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p>Guttag, J.V. (2021). Introduction to Computation and Programming Using Python, Third Edition (3rd ed.). MIT Press.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_5/scope.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_5/specification_and_docstrings.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_5/scope.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_5/specification_and_docstrings.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
