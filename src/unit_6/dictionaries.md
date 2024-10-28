@@ -342,6 +342,23 @@ There are a number of built in methods you can use on a dictionary. You have alr
 *** 
 # === TASK ===
 
+Copy the following into a new Python file to get started.
+
+```python
+def add_from_list(d, items_to_add):
+    pass
+  
+if __name__ == "__main__":
+    test_dict = {
+        "a":1,
+        "b":2
+    }
+    print(test_dict) # prints {'a':1, 'b':2}
+    items_to_add = [("e", 5), ("z", 26)]
+    add_from_list(test_dict, items_to_add)
+    print(test_dict) # prints {'a':1, 'b':2, 'e':5, 'z':26}
+```
+
 The function ``add_from_list()``, should take in a dictionary and a list of tuples and then add these as key value pairs to the dictionary. It should not return anything.
 
 For example,
@@ -362,22 +379,6 @@ for x,y in [(1,2), (5,1), (2,3)]:
     print(x,y)
 ```
 
-Copy the following into a new Python file to get started.
-
-```python
-def add_from_list(d, items_to_add):
-    pass
-  
-if __name__ == "__main__":
-    test_dict = {
-        "a":1,
-        "b":2
-    }
-    print(test_dict) # prints {'a':1, 'b':2}
-    items_to_add = [("e", 5), ("z", 26)]
-    add_from_list(test_dict, items_to_add)
-    print(test_dict) # prints {'a':1, 'b':2, 'e':5, 'z':26}
-```
 ***
 
 # References
