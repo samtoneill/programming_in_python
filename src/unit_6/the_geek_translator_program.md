@@ -10,7 +10,7 @@ It is a simple word translator program.
 
 **My main issue with this program is that it is hard to read. I would generally consider moving the functionality into functions to make it clearer what the main body of the program does. It would be worth rewriting this as an exercise.**
 
-Copy the following into **main.py** and run the code to see what it does and to pass the tests.
+Run the code to see what it does.
 
 ```python
 # Geek Translator

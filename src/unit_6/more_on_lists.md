@@ -284,7 +284,21 @@ If you need the original list intact then you need to copy the original list bef
 
 *** 
 # === TASK ===
-In **main.py** there is a function called ``change_list()`` that you need to update.
+
+Copy and paste the following into a new Python file to get started.
+```python
+def change_list(my_list):
+    pass
+
+if __name__ == "__main__":
+    fruit_list = ["Pear", "Orange", "Peach", "Apple"]
+    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+    new_fruit_list = change_list(fruit_list)
+    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+    print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
+```
+
+There is a function called ``change_list()`` that you need to update.
 
 The function should remove the second item, add "Banana" to the list and then sort the list. 
 
@@ -297,18 +311,5 @@ print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
 new_fruit_list = change_list(fruit_list)
 print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
 print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
-```
-
-Copy the following into **main.py** to get started.
-```python
-def change_list(my_list):
-    pass
-
-if __name__ == "__main__":
-    fruit_list = ["Pear", "Orange", "Peach", "Apple"]
-    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
-    new_fruit_list = change_list(fruit_list)
-    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
-    print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
 ```
 ***

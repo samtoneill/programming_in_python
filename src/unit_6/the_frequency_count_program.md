@@ -115,4 +115,3 @@ for key, value in sorted(count_dict.items()):
     print(f"The count for {key} is: {value}")
 ```
 
-Copy this final program into **main.py** to pass the tests.

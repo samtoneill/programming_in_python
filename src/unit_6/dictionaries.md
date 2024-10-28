@@ -362,7 +362,7 @@ for x,y in [(1,2), (5,1), (2,3)]:
     print(x,y)
 ```
 
-Copy the following into **main.py** to get started.
+Copy the following into a new Python file to get started.
 
 ```python
 def add_from_list(d, items_to_add):

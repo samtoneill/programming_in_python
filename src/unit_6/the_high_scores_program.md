@@ -10,7 +10,7 @@ It is a simple high scores program, not exactly useful without a game attached t
 
 Note the use of ``choice = None``. This is useful to get the program started when we don't yet have a user defined ``choice``.
 
-Copy the following into **main.py** and run the code to see what it does.
+Run the code to see what it does.
 ```python
 # High Scores 1.0
 # Demonstrates list methods

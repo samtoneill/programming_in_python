@@ -373,7 +373,7 @@ The second should be called ``num_characters`` which takes in a list of a list o
 num_characters([["Hello", "World"], ["You", "say", "you", "want", "a", "revolution"], ["It's", "fine", "to", "celebrate", "success", "but", "it", "is", "more", "important", "to", "heed", "the", "lessons", "of", "failure"]]) # return 105
 ```
 
-Copy the following into **main.py** to get started.
+Copy and paste the following into a new Python file to get started.
 
 ```python
 def longest_word(string_list):

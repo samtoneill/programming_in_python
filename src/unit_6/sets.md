@@ -107,7 +107,8 @@ I suggest you use these when you are studying sets in computational mathematics.
 
 ***
 # === TASK ===
-Copy the following into **main.py**.
+Copy and paste the following into a new Python file to get started.
+
 ```python
 def items_in_both(a,b):
     pass

@@ -177,7 +177,20 @@ print(car_tuple) # prints ("Ford", "Mercedes", "Ferrari")
 
 *** 
 # === TASK ===
-In **main.py** there is a function called ``tuple_search()`` that you need to update.
+
+Copy and paste the following into a new Python file to get started.
+
+```python
+def tuple_search(t, search_index):
+    pass
+
+if __name__ == "__main__":
+    # main code
+    spaghetti_soup = ("a", "b", "g", "c", "a", "z", "g", "a", "g", "y")
+    print(tuple_search(spaghetti_soup, "g")) # should print (3, 2)
+```
+
+There is a function called ``tuple_search()`` that you need to update.
 
 The function should count the number of times an item occurs in the tuple and the index (position) of the first of these occurences.
 
@@ -191,16 +204,6 @@ tuple_search(spaghetti_soup, "g")
 ```
 Should return ``(3, 2)``
 
-Copy and paste the following into **main.py** to get started.
-```python
-def tuple_search(t, search_index):
-    pass
-
-if __name__ == "__main__":
-    # main code
-    spaghetti_soup = ("a", "b", "g", "c", "a", "z", "g", "a", "g", "y")
-    print(tuple_search(spaghetti_soup, "g")) # should print (3, 2)
-```
 ***
 
 # References 

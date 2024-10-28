@@ -20,7 +20,7 @@ scores = [("Sam", 3), (Bradley, 9999), ...]
 
 Clearly I lost!
 
-The following program shows how to use this to extend the listing/adding scores functionality. Copy and paste this into **main.py** to see it working.
+The following program shows how to use this to extend the listing/adding scores functionality. Run the code to see how it works.
 
 You might want to consider rewriting the whole program for practice.
 

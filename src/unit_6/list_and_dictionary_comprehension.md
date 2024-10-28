@@ -388,7 +388,7 @@ You should update the function ``sum_div_3(n)`` so that it returns the correct s
 
 For example, ``sum_div_3(12)`` should sum up ``3,6,9`` and ``12`` which totals to ``30``.
 
-Copy and paste the following into **main.py**.
+Copy and paste the following into a new Python file to get started.
 ```python
 def sum_div_3(n):
     """you should update div_by_3_list to generate the list of numbers divisible by 3 and return their sum.
