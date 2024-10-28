@@ -1,0 +1,452 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>More on Lists - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item affix "><a href="../programming_in_python.html">Programming in Python</a></li><li class="chapter-item affix "><a href="../running_code.html">Executing Code and Completing Exercises</a></li><li class="chapter-item affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item "><a href="../unit_1/unit_1.html"><strong aria-hidden="true">1.</strong> Unit 1 - Getting Started</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_1/hello_world.html"><strong aria-hidden="true">1.1.</strong> Hello World</a></li><li class="chapter-item "><a href="../unit_1/comments.html"><strong aria-hidden="true">1.2.</strong> Comments</a></li><li class="chapter-item "><a href="../unit_1/objects_types.html"><strong aria-hidden="true">1.3.</strong> Objects, Types, Operators and Expressions</a></li><li class="chapter-item "><a href="../unit_1/basic_exceptions.html"><strong aria-hidden="true">1.4.</strong> Basic Exceptions</a></li><li class="chapter-item "><a href="../unit_1/indentation_white_space_and_blank_lines.html"><strong aria-hidden="true">1.5.</strong> Indentation, WhiteSpace and Blank Lines</a></li><li class="chapter-item "><a href="../unit_1/hello_user.html"><strong aria-hidden="true">1.6.</strong> Hello User</a></li><li class="chapter-item "><a href="../unit_1/simple_IO.html"><strong aria-hidden="true">1.7.</strong> Simple IO</a></li></ol></li><li class="chapter-item "><a href="../unit_2/unit_2.html"><strong aria-hidden="true">2.</strong> Unit 2 - The Basics Elements of Python</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_2/variables_and_assignment.html"><strong aria-hidden="true">2.1.</strong> Variables and Assignment</a></li><li class="chapter-item "><a href="../unit_2/statements_vs_expressions.html"><strong aria-hidden="true">2.2.</strong> Statements vs Expressions</a></li><li class="chapter-item "><a href="../unit_2/numbers.html"><strong aria-hidden="true">2.3.</strong> Numbers</a></li><li class="chapter-item "><a href="../unit_2/strings.html"><strong aria-hidden="true">2.4.</strong> Strings</a></li><li class="chapter-item "><a href="../unit_2/casting.html"><strong aria-hidden="true">2.5.</strong> Casting</a></li><li class="chapter-item "><a href="../unit_2/the_whats_my_age_again_in_hours_program.html"><strong aria-hidden="true">2.6.</strong> The What's My Age Again (in Hours) Program</a></li><li class="chapter-item "><a href="../unit_2/string_methods.html"><strong aria-hidden="true">2.7.</strong> String Methods</a></li><li class="chapter-item "><a href="../unit_2/string_indexing_and_slicing.html"><strong aria-hidden="true">2.8.</strong> String Indexing and Slicing</a></li></ol></li><li class="chapter-item "><a href="../unit_3/unit_3.html"><strong aria-hidden="true">3.</strong> Unit 3 - Branching and Decisions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_3/if_..._else_statement.html"><strong aria-hidden="true">3.1.</strong> If ... Else Statement</a></li><li class="chapter-item "><a href="../unit_3/mp_the_really_rubbish_password_program.html"><strong aria-hidden="true">3.2.</strong> MP The Really Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_3/nested_if_statements.html"><strong aria-hidden="true">3.3.</strong> Nested if Statements</a></li><li class="chapter-item "><a href="../unit_3/elif_statement_.html"><strong aria-hidden="true">3.4.</strong> Elif Statement </a></li><li class="chapter-item "><a href="../unit_3/the_mood_face_program.html"><strong aria-hidden="true">3.5.</strong> The Mood Face Program</a></li><li class="chapter-item "><a href="../unit_3/booleans.html"><strong aria-hidden="true">3.6.</strong> Booleans</a></li></ol></li><li class="chapter-item "><a href="../unit_4/unit_4.html"><strong aria-hidden="true">4.</strong> Unit 4 - Iteration (Loops)</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_4/while_loops.html"><strong aria-hidden="true">4.1.</strong> While Loops</a></li><li class="chapter-item "><a href="../unit_4/the_number_guessing_game.html"><strong aria-hidden="true">4.2.</strong> The Number Guessing Game</a></li><li class="chapter-item "><a href="../unit_4/the_less_rubbish_password_program.html"><strong aria-hidden="true">4.3.</strong> The Less Rubbish Password Program</a></li><li class="chapter-item "><a href="../unit_4/ranges_and_lists.html"><strong aria-hidden="true">4.4.</strong> Ranges and Lists</a></li><li class="chapter-item "><a href="../unit_4/for_loops.html"><strong aria-hidden="true">4.5.</strong> For Loops</a></li><li class="chapter-item "><a href="../unit_4/break_and_continue.html"><strong aria-hidden="true">4.6.</strong> Break and Continue</a></li><li class="chapter-item "><a href="../unit_4/the_sum_numbers_program.html"><strong aria-hidden="true">4.7.</strong> The Sum Numbers Program</a></li><li class="chapter-item "><a href="../unit_4/the_check_valid_input_program.html"><strong aria-hidden="true">4.8.</strong> The Check Valid Input Program</a></li></ol></li><li class="chapter-item "><a href="../unit_5/unit_5.html"><strong aria-hidden="true">5.</strong> Unit 5 - Functions</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_5/passing_unit_tests.html"><strong aria-hidden="true">5.1.</strong> Passing Unit Tests</a></li><li class="chapter-item "><a href="../unit_5/functions.html"><strong aria-hidden="true">5.2.</strong> Functions</a></li><li class="chapter-item "><a href="../unit_5/more_about_functions.html"><strong aria-hidden="true">5.3.</strong> More About Functions</a></li><li class="chapter-item "><a href="../unit_5/the_maximum_of_a_list_program.html"><strong aria-hidden="true">5.4.</strong> The Maximum of a List Program</a></li><li class="chapter-item "><a href="../unit_5/scope.html"><strong aria-hidden="true">5.5.</strong> Scope</a></li><li class="chapter-item "><a href="../unit_5/keyword_arguments_and_default_values.html"><strong aria-hidden="true">5.6.</strong> Keyword Arguments and Default Values</a></li><li class="chapter-item "><a href="../unit_5/specification_and_docstrings.html"><strong aria-hidden="true">5.7.</strong> Specification and Docstrings</a></li><li class="chapter-item "><a href="../unit_5/the_receive_and_return_program.html"><strong aria-hidden="true">5.8.</strong> The Receive and Return Program</a></li><li class="chapter-item "><a href="../unit_5/passing_by_assignment.html"><strong aria-hidden="true">5.9.</strong> Passing by Assignment</a></li></ol></li><li class="chapter-item expanded "><a href="../unit_6/unit_6.html"><strong aria-hidden="true">6.</strong> Unit 6 - Lists, Tuples, Sets, and Dictionaries</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../unit_6/lists.html"><strong aria-hidden="true">6.1.</strong> Lists</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_program.html"><strong aria-hidden="true">6.2.</strong> The High Scores Program</a></li><li class="chapter-item expanded "><a href="../unit_6/more_on_lists.html" class="active"><strong aria-hidden="true">6.3.</strong> More on Lists</a></li><li class="chapter-item "><a href="../unit_6/tuples.html"><strong aria-hidden="true">6.4.</strong> Tuples</a></li><li class="chapter-item "><a href="../unit_6/the_high_scores_2.0_program.html"><strong aria-hidden="true">6.5.</strong> The High Scores 2 Program</a></li><li class="chapter-item "><a href="../unit_6/sets.html"><strong aria-hidden="true">6.6.</strong> Sets</a></li><li class="chapter-item "><a href="../unit_6/dictionaries.html"><strong aria-hidden="true">6.7.</strong> Dictionaries</a></li><li class="chapter-item "><a href="../unit_6/the_geek_translator_program.html"><strong aria-hidden="true">6.8.</strong> The Geek Translator Program</a></li><li class="chapter-item "><a href="../unit_6/the_frequency_count_program.html"><strong aria-hidden="true">6.9.</strong> The Frequency Count Program</a></li><li class="chapter-item "><a href="../unit_6/list_and_dictionary_comprehension.html"><strong aria-hidden="true">6.10.</strong> List and Dictionary Comprehension</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="more-on-lists"><a class="header" href="#more-on-lists">More on Lists</a></h1>
+<p>Please carefully read this lesson, it is very important!</p>
+<p>I highly recommend you copy and paste code snippets into <a href="https://pythontutor.com/">Python Tutor</a>.</p>
+<p>It visualises what is happening and will really aid your understanding!</p>
+<h2 id="1-copy-and-deep-copy"><a class="header" href="#1-copy-and-deep-copy">1. Copy and Deep Copy</a></h2>
+<h3 id="11-copying-a-list"><a class="header" href="#11-copying-a-list">1.1. Copying a List</a></h3>
+<p>Copying a list is a bit stickier than you might imagine!</p>
+<p>Lists are stored using some things called references.</p>
+<p>The variable (name) stores the list location in memory.</p>
+<pre><code class="language-python">list1 = [1,2,3]
+list2 = list1 # copies the reference to list1
+print(f"List 1 = {list1}")
+print(f"List 2 = {list2}")
+list2.append(4) # this will update both list1 and list2
+print(f"List 1 = {list1}") # prints [1,2,3,4]
+print(f"List 2 = {list2}") # prints [1,2,3,4]
+</code></pre>
+<p>The above copies the reference to the list object. We can check this by using the <code>id()</code> function.</p>
+<pre><code class="language-python">id(list1) # something like 140416978254080
+id(list2) # will be the same id as above 140416978254080
+</code></pre>
+<p>To copy a list we use the <code>copy()</code> method.</p>
+<pre><code class="language-python">list1 = [1,2,3]
+list2 = list1.copy() # copies the list to a new object and store
+print(f"List 1 = {list1}")
+print(f"List 2 = {list2}")
+list2.append(4) # this will update both list1 and list2
+print(f"List 1 = {list1}") # prints [1,2,3]
+print(f"List 2 = {list2}") # prints [1,2,3,4]
+</code></pre>
+<p>Now you will see that <code>list1</code> is not updated when you append to <code>list2</code>.</p>
+<p>Again we can check this with:</p>
+<pre><code class="language-python">id(list1) # something like 140416978254080
+id(list2) # will be a different id e.g. 140404308187456
+</code></pre>
+<h3 id="12-deep-copying-a-list"><a class="header" href="#12-deep-copying-a-list">1.2. Deep Copying a List</a></h3>
+<p>There is a caveat. When we have a list of lists, the <code>copy()</code> method will create copies of the lists, but not new copies of the items in the list.</p>
+<p>Again, I strongly suggest that you copy this into <a href="https://pythontutor.com/">Python Tutor</a> and visually understand what is happening.</p>
+<p>For example,</p>
+<pre><code class="language-python">demo_list = [[1],2,3]
+copy_list = demo_list.copy()
+
+print(id(demo_list)) # these ids will be different
+print(id(copy_list))
+
+# print item 1 ids
+print(id(demo_list[0])) # these ids are the same
+print(id(copy_list[0]))
+
+# print item 2 ids
+print(id(demo_list[1])) # these ids are the same
+print(id(copy_list[1]))
+
+# print item 3 ids
+print(id(demo_list[2])) # these ids are the same
+print(id(copy_list[2]))
+</code></pre>
+<p>Because the item at index 0 is actually a list and is mutable (see the next section). Changing the items in this list will be reflected in both the orginal list and the copy of the list.</p>
+<p>For example,</p>
+<pre><code class="language-python">demo_list = [[1],2,3]
+copy_list = demo_list.copy() # do a shallow copy
+
+demo_list[0][0] = "Sam" # change the first item in the first item (this is a list)
+
+print(demo_list) # prints [["Sam"],2,3]
+print(copy_list) # prints [["Sam"],2,3]
+</code></pre>
+<p>Yikes, this updated both lists! Be careful.</p>
+<p>To fix this you can use the <code>deepcopy()</code> function. You will need to import the copy module.</p>
+<pre><code class="language-python">import copy
+demo_list = [[1],2,3]
+copy_list = copy.deepcopy(demo_list) # do a deep copy
+
+demo_list[0][0] = "Sam" # change the first item in the first item (this is a list)
+
+print(demo_list) # prints [["Sam"],2,3]
+print(copy_list) # prints [[1],2,3]
+</code></pre>
+<p>Try running the above code in <a href="https://pythontutor.com/">Python Tutor</a> to get a better understanding of this.</p>
+<h2 id="2-immutable-vs-mutable"><a class="header" href="#2-immutable-vs-mutable">2. Immutable vs Mutable</a></h2>
+<p>Python differs from other programming languages in that everything is an object.</p>
+<p>Some of these objects are immutable (cannot be changed) and some are mutable (can be changed).</p>
+<p>Immutable and mutable types are common in most languages and how these are dealt with differs.</p>
+<h3 id="21-immutable-types"><a class="header" href="#21-immutable-types">2.1. Immutable Types</a></h3>
+<p>An immutable type is something that once created cannot be changed. Immutable types you have seen in Python are <code>str</code>, <code>float</code>, <code>int</code> and <code>bool</code>.</p>
+<p>Consider the following example which uses <code>int</code>. Here we also use the <code>is</code> keyword to see if <code>x</code> and <code>y</code> are the same object in memory.</p>
+<pre><code class="language-python">x = 1
+y = x
+print(x is y) # prints True. They are the same object in memory
+
+y += 1
+print(x) # prints 1
+print(y) # prints 2
+print(x is y) # prints False. They are now different objects in memory
+</code></pre>
+<p>The first <code>print(x is y)</code> prints <code>True</code> because <code>x</code> and <code>y</code> are both attached to the same immutable object <code>1</code>.</p>
+<p>The reason the second <code>print(x is y)</code> prints <code>False</code> is because to start with <code>x</code> and <code>y</code> are attached to the immutable object <code>1</code>; however, when we add <code>1</code> to <code>y</code> Python creates a new object and reassigns <code>y</code> to <code>2</code>.</p>
+<p>Now <code>x</code> points to the object <code>1</code> in memory and <code>y</code> points to the object <code>2</code> in memory. Different objects!</p>
+<h3 id="22-mutable-types"><a class="header" href="#22-mutable-types">2.2. Mutable Types</a></h3>
+<p>Lists are mutable. If we do something similar to the above we get a very different result.</p>
+<p>Consider the following example which uses <code>list</code>. Here we also use the <code>is</code> keyword to see if <code>list_one</code> and <code>list_two</code> are the same object in memory.</p>
+<pre><code class="language-python">list_one = [1,2,3]
+list_two = list_one
+list_two.append(4)
+
+print(list_one) # prints [1,2,3,4]
+print(list_two) # prints [1,2,3,4]
+print(list_one is list_two) # prints True. They are the same object in memory
+</code></pre>
+<p>When we assign <code>list_two = list_one</code> both names are pointing to the same object <code>[1,2,3]</code> in memory.</p>
+<p>When we call the append method, we add <code>4</code> to the end of the list <code>[1,2,3]</code>. Both <code>list_one</code> and <code>list_two</code> still point to the same list which is now <code>[1,2,3,4]</code>. Hence <code>print(list_one is list_two)</code> prints <code>True</code>.</p>
+<p>We can stop this from happening by using a copy.</p>
+<p>Here we assign <code>list_two</code> to a copy of the object <code>[1,2,3]</code> in memory. This now means that <code>list_one</code> points to one object <code>[1,2,3]</code> and <code>list_two</code> points to a separate object <code>[1,2,3]</code>.</p>
+<pre><code class="language-python">list_one = [1,2,3]
+list_two = list_one.copy() # now we create a copy 
+list_two.append(4) 
+
+print(list_one) # prints [1,2,3]
+print(list_two) # prints [1,2,3,4]
+print(list_one is list_two) # prints False. They are now different objects in memory
+</code></pre>
+<p>The <code>append()</code> method is now only called on the object attached to <code>list_two</code> and therefore the object attached to <code>list_one</code> is not updated. Hence <code>print(list_one is list_two)</code> prints <code>False</code>.</p>
+<h2 id="3-passing-by-assignment"><a class="header" href="#3-passing-by-assignment">3. Passing by Assignment</a></h2>
+<p><strong>WARNING: This is really fundamental and can cause major bugs and errors if you don't understand it.</strong></p>
+<p>This section is repeated from Unit 5, but it is so fundamental I want to present it again.</p>
+<p>When we pass arguments to functions, what we are actually doing is binding objects to the parameters of the function.</p>
+<h3 id="31-passing-an-immutable-type"><a class="header" href="#31-passing-an-immutable-type">3.1 Passing an Immutable Type</a></h3>
+<p>In Python, a variable is just a name (label) that can be attached to an object. When we pass an object to a function, the function parameter is attached to the passed object</p>
+<p>In the example below <code>x</code> will be attached to whatever is passed into the function <code>add_one()</code>. If you pass in an immutable object, as soon as you try to update the object it will create a new object to reflect the changes.</p>
+<p>Remember immutable objects can't be changed.</p>
+<p>The following example illustrates this. We pass in a number that is attached to <code>num</code> and then add <code>1</code>. Because we are trying to change an immutable object, we have to create a new object. However, we don't return anything and reassign, so the original variable <code>num_one</code> is not changed.</p>
+<pre><code class="language-python">def add_one(num):
+    num += 1 # add one to the local variable x
+
+num_one = 1
+print(num_one) # prints 1 
+add_one(num_one)
+print(num_one) # prints 1
+</code></pre>
+<p>We can reflect the changes by returning the result and reassigning it to <code>num_one</code>.</p>
+<pre><code class="language-python">def add_one(num):
+    num += 1
+    return num # return the new object created by adding 1
+
+num_one = 1
+print(num_one) # prints 1
+num_one = add_one(num_one) # reassign x1 to the result of add_one()
+print(num_one) # prints 2
+</code></pre>
+<h3 id="32-passing-a-mutable-type"><a class="header" href="#32-passing-a-mutable-type">3.2 Passing a Mutable Type</a></h3>
+<p>Try running the code snippets in <a href="https://pythontutor.com/">Python Tutor</a> to get a better understanding of the following.</p>
+<p>When you pass a mutable object to a function and change it you are updating the original object. That is, doing something to the object passed to the function doesn't create a new copy, it operates on the same object!</p>
+<p>Here is a simple example that adds <code>4</code> to the end of a list.</p>
+<pre><code class="language-python">def func_one(items):
+    """ append 4 to the list. """
+    # append adds to the end of the list
+    items.append(4)
+
+list_one = [1, 2, 3]
+func_one(list_one) # call func_one with list_one
+print(list_one) # prints [1,2,3,4] - this has been updated by the function call
+</code></pre>
+<p>The object attached to variable <code>list_one</code> is first passed to <code>func_one()</code> and the variable <code>items</code> is attached to the object.</p>
+<p>The function then adds <code>4</code> to the end of the list using the <code>append()</code> method. What happens here is both <code>list_one</code> and <code>items</code> point to the mutable list. When it is updated, both are updated as they point to the same object.</p>
+<p>Below are some more examples that illustrate passing a list to a function.</p>
+<pre><code class="language-python">def func_one(items):
+    """append 4 to the list."""
+    # append adds to the end of the list
+    items.append(4)
+
+def func_two(items):
+    """add the list and [4]"""
+    # this creates a new object by adding the lists items and [4]
+    items = items + [4]
+
+def func_three(items):
+    """add the list and [4]"""
+    # again this creates a new object by adding the lists items and [4]
+    items = items + [4]
+    # however this time we return the new object
+    return items
+
+list_one = [1, 2, 3]
+func_one(list_one)  # call func_one with list_one
+print(list_one)  # prints [1,2,3,4] - this has been updated by the function call
+
+list_one = [1, 2, 3]
+func_two(list_one)  # call func_two
+print(list_one)  # prints [1,2,3] - this has not been updated by the function call
+
+list_one = [1, 2, 3]
+list_two = func_three(list_one)  # call func_three and bind to the variable list_two
+print(list_two)  # prints [1,2,3,4] - the new object created by the function call
+</code></pre>
+<p><code>func_one()</code> operates on the original list, this means you don't need to return anything. You could choose to return the list here, but there is no point.</p>
+<p><code>func_two()</code> adds the original list and the list <code>[4]</code>. This creates a new list but we do not return it and therefore we lose the new list.</p>
+<p><code>func_three()</code> adds the original list and the list <code>[4]</code>. This creates a new list and we return it. This means we can use it outside of our function.</p>
+<p>I would experiment with these in <a href="https://pythontutor.com/">Python Tutor</a> to make sure you understand what is going on.</p>
+<h3 id="33-to-return-or-not-to-return"><a class="header" href="#33-to-return-or-not-to-return">3.3 To Return or Not To Return</a></h3>
+<p>Generally, if you are operating on a mutable object and you don't need to keep a copy of the original then there is no need to return anything.</p>
+<p>If you need the original list intact then you need to copy the original list before you operate on it and return the modified copy. Review Section 1 on Copy and Deep Copy.</p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">def change_list(my_list):
+    pass
+
+if __name__ == "__main__":
+    fruit_list = ["Pear", "Orange", "Peach", "Apple"]
+    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+    new_fruit_list = change_list(fruit_list)
+    print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+    print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
+</code></pre>
+<p>There is a function called <code>change_list()</code> that you need to update.</p>
+<p>The function should remove the second item, add "Banana" to the list and then sort the list.</p>
+<p>The function should return the modified list without affecting the original list.</p>
+<p>An example of how the function should work is given below.</p>
+<pre><code class="language-python">fruit_list = ["Pear", "Orange", "Peach", "Apple"]
+print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+new_fruit_list = change_list(fruit_list)
+print(fruit_list) # prints ["Pear", "Orange", "Peach", "Apple"]
+print(new_fruit_list) # prints ["Apple", "Banana", "Peach", "Pear"]
+</code></pre>
+<hr />
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_6/the_high_scores_program.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_6/tuples.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_6/the_high_scores_program.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_6/tuples.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
