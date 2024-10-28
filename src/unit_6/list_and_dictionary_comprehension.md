@@ -382,12 +382,6 @@ print(student_info_dict)
 ***
 # === TASK ===
 
-Use list comprehension to find the sum of all numbers that are divisable by ``3`` between ``1`` and an upper limit ``n``. If you are struggling, write this in a more "traditional" format first and then convert it to list comprehension.
-
-You should update the function ``sum_div_3(n)`` so that it returns the correct sum.
-
-For example, ``sum_div_3(12)`` should sum up ``3,6,9`` and ``12`` which totals to ``30``.
-
 Copy and paste the following into a new Python file to get started.
 ```python
 def sum_div_3(n):
@@ -404,4 +398,11 @@ if __name__ == "__main__":
     print(sum_div_3(100))  # should print 1683
 
 ```
+
+Use list comprehension to find the sum of all numbers that are divisable by ``3`` between ``1`` and an upper limit ``n``. If you are struggling, write this in a more "traditional" format first and then convert it to list comprehension.
+
+You should update the function ``sum_div_3(n)`` so that it returns the correct sum.
+
+For example, ``sum_div_3(12)`` should sum up ``3,6,9`` and ``12`` which totals to ``30``.
+
 ***
