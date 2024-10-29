@@ -86,7 +86,7 @@ The following example illustrates this. We pass in a number that is attached to 
 def add_one(num):
   num += 1 # add one to the local variable x
 
-if __name__ == "__name__":
+if __name__ == "__main__":
     num_one = 1
     print(num_one) # prints 1 
     add_one(num_one)
@@ -99,7 +99,7 @@ def add_one(num):
   num += 1
   return num # return the new object created by adding 1
 
-if __name__ == "__name__":
+if __name__ == "__main__":
     num_one = 1
     print(num_one) # prints 1
     num_one = add_one(num_one) # reassign x1 to the result of add_one()
