@@ -375,7 +375,7 @@ if __name__ == "__main__":
     print(num_characters(test_string2)) # should print 20
 ```
 
-The first function is called ``longest_word`` which takes in a list of a list of strings and returns the longest word in any of the lists. In the case of equal length words, return the first word you encounter.
+The first function is called ``longest_word`` which takes in a list of a list of strings and returns the longest word in any of the lists. In the case of equal length words, return the first word you encounter. In the case of no words, e.g. an empty list ``[]`` return ``None``.
 
 For example:
 
