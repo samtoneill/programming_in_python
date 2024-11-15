@@ -1,6 +1,6 @@
 # Unit 5 - Functions
 
-Functions are such a huge part of programming that we will be spending two weeks (weeks 5 and 7) on this subject. 
+Functions are such a huge part of programming that we will be spending two units (units 5 and 8) on this subject. 
 
 In this unit we will be discussing:
 
