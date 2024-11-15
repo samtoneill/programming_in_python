@@ -184,7 +184,7 @@
 <p>So as not to break this great tradition, let's start our Python journey there!</p>
 <p>Python lets you output text to the <strong>Terminal</strong>.</p>
 <p>You can output a piece of text using the <code>print()</code> function (more on functions later in the course).</p>
-<p>Normally we will write out python programs in a source file (script) which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the <strong>.py</strong> extension.</p>
+<p>Normally we will write out python programs in a source file (script) which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the <code>.py</code> extension.</p>
 <h2 id="1-hello-world"><a class="header" href="#1-hello-world">1. Hello World!</a></h2>
 <p>For now, we can output a piece of text to the terminal by putting the following line into a Python file.</p>
 <pre><code class="language-python">print("Hello World!")
@@ -2844,7 +2844,7 @@ print(f"{num} + 5 = {num+5}")
 <p>If this throws an exception, then we trigger the <code>except</code> block and print out <code>Input is not a valid number.</code>. Note that the line <code>input_valid = True</code> is not executed and thus <code>input_valid</code> remains set to <code>False</code>. Therefore, we ask the user for another number.</p>
 <p>This will continue until the user enters input that does not trigger the exception and <code>input_valid</code> is set to <code>True</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="unit-5---functions"><a class="header" href="#unit-5---functions">Unit 5 - Functions</a></h1>
-<p>Functions are such a huge part of programming that we will be spending two weeks (weeks 5 and 7) on this subject.</p>
+<p>Functions are such a huge part of programming that we will be spending two units (units 5 and 8) on this subject.</p>
 <p>In this unit we will be discussing:</p>
 <ul>
 <li>What a function is</li>
@@ -3106,7 +3106,7 @@ if __name__ == "__main__":
     print(f"The total of the list is {total(num_list)}") # This line will run
     print(f"The number of numbers in the list is {length(num_list)}") # This line will fail
 </code></pre>
-<p>If you try this in a Python file, e.g. one named <strong>main.py</strong> you will get the output.</p>
+<p>If you try this in a Python file you will get the output.</p>
 <pre><code>The total of the list is 23
 Traceback (most recent call last):
   File "main.py", line 14, in &lt;module&gt;
@@ -5616,6 +5616,738 @@ if __name__ == "__main__":
 <p>You should update the function <code>sum_div_3(n)</code> so that it returns the correct sum.</p>
 <p>For example, <code>sum_div_3(12)</code> should sum up <code>3,6,9</code> and <code>12</code> which totals to <code>30</code>.</p>
 <hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="unit-7---modules-and-files"><a class="header" href="#unit-7---modules-and-files">Unit 7 - Modules and Files</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="module-basics"><a class="header" href="#module-basics">Module Basics</a></h1>
+<p>Modules are files that can be imported into your project so you can use pre-built functionality.</p>
+<p>Python comes with a number of built-in modules and you can also install python libraries which contain modules that other programmers have installed, but are not part of standard Python.</p>
+<p>We will use three modules to demonstrate the basics. <code>math</code>,
+<code>datetime</code> and <code>random</code>.</p>
+<h2 id="1-importing-a-module"><a class="header" href="#1-importing-a-module">1. Importing a Module</a></h2>
+<p>You ALWAYS import modules at the top of your python files!</p>
+<pre><code class="language-python"># import the built-in maths module
+import math
+
+print(math.pi)
+print(math.sqrt(2.78))
+</code></pre>
+<p>If you want to see what is in <code>math</code> you can type <code>help(math)</code> into the terminal or use Google!</p>
+<pre><code class="language-python">import datetime
+
+# Uses the now method in the datetime class (more on this later)
+print(datetime.datetime.now())
+</code></pre>
+<pre><code class="language-python">import random
+
+print(random.randint(3, 9)) # rand number between 3 and 9
+
+mylist = ["apple", "banana", "cherry"]
+print(random.choice(mylist)) # randomly picks from mylist
+</code></pre>
+<p>The main point here is you haven't had to do much to get some serious functionality!</p>
+<p>Generally, unless you feel the need, don't recode something that already exists!</p>
+<h3 id="11-importing-part-of-a-module"><a class="header" href="#11-importing-part-of-a-module">1.1 Importing Part of A Module</a></h3>
+<p>We could have chosen to just import the <code>randint()</code> function,</p>
+<pre><code class="language-python"># only import a given function
+from random import randint
+
+print(randint(3, 9)) # rand number between 3 and 9
+</code></pre>
+<p>or multiple functions.</p>
+<pre><code class="language-python"># only import a given function
+from random import randint, choice
+
+print(randint(3, 9)) # rand number between 3 and 9
+
+mylist = ["apple", "banana", "cherry"]
+print(choice(mylist)) # randomly picks from mylist
+</code></pre>
+<p>I would generally avoid doing this! It is harder to tell when a function has come from an external module.</p>
+<h3 id="12-renaming-a-module"><a class="header" href="#12-renaming-a-module">1.2 Renaming a Module</a></h3>
+<p>Sometimes it is useful to give a module an alias (shorten a module name). Again this is something that is done for some modules, if in doubt on how to import a module, just use Google!</p>
+<pre><code class="language-python"># I wouldn't do this!
+import datetime as dt
+
+print(dt.datetime.now())
+</code></pre>
+<p>Ultimately getting used to using modules takes time and experience, but you can always look up how to do these things.</p>
+<p>Normally if I want to do something in Python, I google it and look at some code, there is normally a module either pre-built or as part of an external library that will help.</p>
+<h2 id="2-useful-built-in-modules"><a class="header" href="#2-useful-built-in-modules">2. Useful Built-in Modules</a></h2>
+<p>You can find a complete list of built-in modules via the <a href="https://docs.python.org/3/py-modindex.html" title="Python Docs - Built-in Modules">Python Docs</a>, or a slightly friendlier list of the most common ones via <a href="https://www.w3schools.com/python/python_ref_functions.asp" title="W3schools - Python Built-in Modules">W3Schools</a>.</p>
+<p>Again, Google is your friend. If you can use a built-in module instead of a 3rd party one then you should</p>
+<h2 id="3-libraries"><a class="header" href="#3-libraries">3. Libraries</a></h2>
+<p>Libraries in Python are just a collection of related modules.</p>
+<p>The built-in modules are part of the Python standard library.</p>
+<p>You can install other libraries and use their modules, we have already seen the use of a 3rd party library (a very common one) called <a href="https://matplotlib.org/" title="Matplotlib - Plotting Library">Matplotlib</a>. And we used the pyplot module.</p>
+<pre><code class="language-python"># import LIBRARY.MODULE as NAME
+import matplotlib.pyplot as plt
+</code></pre>
+<p>Here we import the pyplot module from the matplotlib library and give it an alias (name).</p>
+<p>We also import the <a href="https://numpy.org/" title="Numpy - The fundamental package for scientific computing with Python">numpy</a> module as <code>np</code>.</p>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.arange(1,100,0.1)
+y = np.sin(x)
+plt.plot(x,y)
+plt.show()
+</code></pre>
+<p>If you run this code it will give you a plot of the sine function.</p>
+<p><img src="unit_7/assets/sin_plot.png" alt="Sine function plot" /></p>
+<hr />
+<h1 id="-task--32"><a class="header" href="#-task--32">=== TASK ===</a></h1>
+<p>Import the <code>os</code> module</p>
+<p>Amend the function <code>get_current_working_directory()</code> so that it returns the current working directory as a string.</p>
+<p>HINT: Search for "current working directory" on the following URL - <a href="https://docs.python.org/3/library/os.html#module-os">Python Docs - os Module</a></p>
+<p>Implement the functions <code>encode_string()</code> and <code>decode_string()</code> using the <code>base64</code> module so that they encode and decode a string using base64.</p>
+<p>You can find out more via the following URLs. You will be required to read at least one of these links to implement the functions.</p>
+<p><a href="https://www.python-engineer.com/posts/base64-module/">Base64 Encoding</a></p>
+<p><a href="https://www.geeksforgeeks.org/encoding-and-decoding-base64-strings-in-python/#:~:text=In%20Python%20the%20base64%20module,strings%20isn%27t%20base64%20characters.">Encoding and Decoding Base64 Strings in Python - G4G</a></p>
+<p>Copy and paste this into a new Python file to get started.</p>
+<pre><code class="language-python">def get_current_working_directory():
+  pass
+
+def encode_string(str_to_encode):
+  """ Encodes a string using base64"""
+  pass
+
+def decode_string(base64_str_to_decode):
+  """ Decodes a string encoded in base64"""
+  pass
+  
+
+if __name__ == "__main__":
+  print(get_current_working_directory())
+  print(encode_string("Python is a cool programming language!"))
+  # should print UHl0aG9uIGlzIGEgY29vbCBwcm9ncmFtbWluZyBsYW5ndWFnZSE=
+  str_to_decode = "UHl0aG9uIGlzIGEgY29vbCBwcm9ncmFtbWluZyBsYW5ndWFnZSE="
+  print(decode_string(str_to_decode))
+  # should print Python is a cool programming language!
+</code></pre>
+<hr />
+<h1 id="references-13"><a class="header" href="#references-13">References</a></h1>
+<p><a href="https://docs.python.org/3/py-modindex.html" title="Python Docs - Built-in Modules">1. Python Docs - Built-in Modules</a></p>
+<p><a href="https://www.w3schools.com/python/python_ref_functions.asp" title="W3schools - Python Built-in Modules">2. W3schools - Python Built-in Modules</a></p>
+<p><a href="https://matplotlib.org/" title="Matplotlib - Plotting Library">3. Matplotlib - Plotting Library</a></p>
+<p><a href="https://numpy.org/" title="Numpy - The fundamental package for scientific computing with Python">4. Numpy</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="creating-a-module"><a class="header" href="#creating-a-module">Creating a Module</a></h1>
+<p>To create your own module you just need to create a .py file that includes your code. Generally, this will include functions.</p>
+<p>Later we will look at including classes.</p>
+<p>Modules can include both functions and variables.</p>
+<h2 id="1-creating-a-module"><a class="header" href="#1-creating-a-module">1. Creating a Module</a></h2>
+<p>Create a file called <code>calculator1.py</code>.</p>
+<p>Includes two functions and a variable:</p>
+<pre><code class="language-python"># calculator1.py
+
+# terrible approximation of pi
+pi = 3.14
+
+def add(x,y):
+  return x + y
+
+def mul(x,y):
+  return x * y
+
+</code></pre>
+<p>Create another file in the same directory called <code>main.py</code>. We can then use <code>calculator.py</code> in our <code>main.py</code> via an import.</p>
+<pre><code class="language-python"># main.py
+import calculator1 as calc
+
+print(calc.add(3,4)) # use the add function from calc
+print(calc.mul(3,4)) # use the mul function from calc
+print(calc.pi)       # use the pi variable 
+</code></pre>
+<p>For now, it's enough that the module is in the same folder as your <code>main.py</code>. Later we will discuss ways to organise your project.</p>
+<h1 id="2-if-name--__main__"><a class="header" href="#2-if-name--__main__">2. if name == "__main__"</a></h1>
+<p>We have used this during this module already, but now it is time to explain why.</p>
+<p>Now create two new files called <code>calculator2.py</code> and <code>calculator3.py</code>.</p>
+<p><code>calculator2.py</code> should contain the following code.</p>
+<pre><code class="language-python"># calculator2.py
+# terrible approximation of pi
+pi = 3.14
+
+def add(x,y):
+  return x + y
+
+def mul(x,y):
+  return x * y
+
+print(f"These are lines printed inside {__name__}")
+print("For example we might like to test the add function")
+print(add(3, 4))
+</code></pre>
+<p><code>calculator3.py</code> should contain the following code.</p>
+<pre><code class="language-python"># calculator3.py
+# terrible approximation of pi
+pi = 3.14
+
+def add(x,y):
+  return x + y
+
+def mul(x,y):
+  return x * y
+
+if __name__ == "__main__":
+  print(f"These are lines printed inside {__name__}")
+  print("For example we might like to test the add function")
+  print(add(3, 4))
+</code></pre>
+<p>The difference is that <code>calculator3.py</code> has this code contained within the <code>if __name__ == "__main__"</code> block.</p>
+<p><code>__name__</code> is a special reserved name in Python which is used to keep track of the names of the files that are being run and imported.</p>
+<p>The file that you run, normally <code>main.py</code> but it can be any file, takes on the name <code>__main__</code>.</p>
+<p>Try running all of these files and look at the differences in the output.</p>
+<p>Note if you want to run them manually from the terminal you can do by opening the terminal and typing <code>ls</code>. This will list the files in the current directory.</p>
+<p>Type <code>python main.py</code> to run the main file.</p>
+<p>Type <code>python calculator2.py</code> to run the <code>calculator2.py</code> file.</p>
+<p>Type <code>python calculator2.py</code> to run the <code>calculator3.py</code> file.</p>
+<p>You will not that <code>__name__</code> for both <code>calculator2.py</code> and <code>calculator3.py</code> is <code>__main__</code>. This is because it is the starting (main) file being run by Python.</p>
+<p>OK, back to <code>if __name__ == "__main__"</code>.</p>
+<p>What this does is tell python only to run that block of code if you are running <code>calculator3.py</code>.</p>
+<p>Why do this?</p>
+<p>Well, try importing <code>calculator2.py</code> and using it.</p>
+<pre><code class="language-python">import calculator2 as calc
+
+print(calc.add(3,4)) # use the add function from calc
+print(calc.mul(3,4)) # use the mul function from calc
+print(calc.pi)       # use the pi variable 
+</code></pre>
+<p>This will print out the following:</p>
+<pre><code>These are lines printed inside calculator2.py
+For example, we might like to test the add function
+7
+7
+12
+3.14
+</code></pre>
+<p>Oh, dear! It printed out the code that is contained at the bottom of the file as well, really we just wanted to use the functions.</p>
+<p>Now try it with <code>calculator3.py</code>:</p>
+<pre><code class="language-python">import calculator3 as calc
+
+print(calc.add(3,4)) # use the add function from calc
+print(calc.mul(3,4)) # use the mul function from calc
+print(calc.pi)       # use the pi variable 
+</code></pre>
+<p>This will print out the following:</p>
+<pre><code>7
+12
+3.14
+</code></pre>
+<p>Much better! Now it just imported the functions for us to use.</p>
+<p>Try running <code>calculator3.py</code> again.</p>
+<p>This will run the file and print out the following.</p>
+<pre><code>These are lines printed inside __main__
+For example, we might like to test the add function
+7
+</code></pre>
+<p>Notice now that we are running the file itself, so the <code>if __name__ == "__main__"</code> block runs!</p>
+<hr />
+<h1 id="-task--33"><a class="header" href="#-task--33">=== TASK ===</a></h1>
+<p>Create a new file called <code>hello.py</code></p>
+<p>Your module should include two functions called <code>hello()</code> and <code>goodbye()</code> which take in a name and returns a string.</p>
+<p>For example, <code>hello()</code> should operate as follows.</p>
+<pre><code class="language-python">hello("Joe") # returns "Hello Joe"
+print(hello("Joe")) # prints Hello Joe
+</code></pre>
+<p>And, <code>goodbye()</code> should operate as follows.</p>
+<pre><code class="language-python">goodbye("Joe") # returns "Goodbye Joe"
+print(goodbye("Joe")) # prints Goodbye Joe
+</code></pre>
+<p>I have included this code that you can use in <code>main.py</code> to test your module.</p>
+<pre><code class="language-python"># main.py
+import hello
+
+def main():
+  print(hello.hello("Joe")) # prints Hello Joe
+  print(hello.goodbye("Joe")) # prints Goodbye Joe
+
+if __name__ == "__main__":
+  main()
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-calculator-program"><a class="header" href="#the-calculator-program">The Calculator Program</a></h1>
+<p>This is a simple demonstration of a program that acts like a calculator.</p>
+<p>The main point of this program is to demonstrate that all the functionality of the calculator that does that hard work is stored in the module <code>calc.py</code>.</p>
+<p>We then import <code>calc.py</code> using the import statement:</p>
+<p><code>import calc</code></p>
+<p>This allows the main program to then use the functions that are defined (written) in <code>main.py</code></p>
+<p>The tests should just pass if you run them.</p>
+<h2 id="main-file"><a class="header" href="#main-file">Main File</a></h2>
+<pre><code class="language-python"># main.py
+# importing module calc (calc.py)
+import calc
+
+def main():
+  choice = None
+  print("Welcome to the Calculator...")
+  print(f"Did you know the value of Pi is approximately {calc.pi}")
+  while choice != "0":
+    print("""
+  What would you like to do?
+  1. Add
+  2. Subtract
+  3. Multiply
+  4. Divide
+  5. Power
+  6. Nth Root
+    """)
+  
+    choice = input("")
+    if choice in ["1", "2", "3", "4", "5"]:
+      x = float(input("Please enter the first number:\n"))
+      y = float(input("Please enter the second number:\n"))
+      if choice == "1":
+        ans = calc.add(x,y)
+      elif choice == "2":
+        ans = calc.subtract(x,y)
+      elif choice == "3":
+        ans = calc.multiply(x,y)
+      elif choice == "4":
+        ans = calc.divide(x,y)
+      elif choice == "5":
+        ans = calc.power(x,y)
+      if ans:
+        print(f"Answer: {ans}")
+      else:
+        print("Division by 0 is illegal")
+    elif choice == "6":
+      x = float(input("Please enter the first number:\n"))
+      n = int(input("Please enter a whole value for n (nth root):\n"))
+      ans = calc.root(x,n)
+      print(f"Answer: {ans}")
+    else:
+      print("Invalid Option")
+
+if __name__ == "__main__":
+  main()
+</code></pre>
+<h2 id="calc-module"><a class="header" href="#calc-module">Calc Module</a></h2>
+<pre><code class="language-python"># calc.py
+
+pi = 3.14159
+
+def add(x, y):
+  return x + y
+  
+def subtract(x, y):
+  return x - y
+
+def multiply(x,y):
+  return x*y
+  
+def divide(x,y):
+  if not y == 0:
+    return x/y
+  else:
+    return None
+
+def power(x,y):
+  return x**y
+
+def root(x,y, epsilon=0.001):
+  if x &lt; 0 and y % 2 == 0:
+    return None
+  low = min(-1.0, x)
+  high = max(1.0, x)
+  ans = (high + low) / 2.0
+  # check if the answer is close enough
+  while abs(ans**y - x) &gt;= epsilon:
+     if ans**y &lt; x:
+         low = ans
+     else:
+         high = ans
+     ans = (high + low) / 2.0
+  return ans
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="reading-files"><a class="header" href="#reading-files">Reading Files</a></h1>
+<p>Reading and writing to files allows us to start using persistent storage to remember data for our programs.</p>
+<p>In this lesson, we will look at reading from a simple text file (.txt).</p>
+<h2 id="1-opening-a-file"><a class="header" href="#1-opening-a-file">1. Opening a file</a></h2>
+<p>We can open a file using the following.</p>
+<pre><code class="language-python">open(path_to_file, mode)
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>Mode</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>'r'</code></td><td>Open text file for reading text</td></tr>
+<tr><td><code>'w'</code></td><td>Open text file for writing text</td></tr>
+<tr><td><code>'a'</code></td><td>Open text file for appending text</td></tr>
+</tbody></table>
+</div>
+<p>e.g.</p>
+<pre><code class="language-python"># open file in write mode
+ f = open("example.txt", "r")
+</code></pre>
+<p>Here <code>f</code> is now a file object that represents the file. We can now use this to read the contents of the file, write to the file or append to the contents of the file.</p>
+<h3 id="11-relative-and-absolute-paths"><a class="header" href="#11-relative-and-absolute-paths">1.1 Relative and Absolute Paths</a></h3>
+<p>In the above example we are using a relative path and Python will open the file based on what is known as the current working directory. This is normally the directory that the Python file (.py) is run from.</p>
+<p>It can change though. To check you can run the following (try it out).</p>
+<pre><code class="language-python">import os
+print(os.getcwd()) # This uses the os module and returns the current working directory.
+</code></pre>
+<p>We could have given an absolute path e.g. <code>C:\Users\Bob\example.txt</code> if we were running our code on a windows machine and we wanted to read the file from a different directory. If you are using an absolute path on windows, because it uses a <code>\</code> (backslash) in its paths, you should but an <code>r</code> in front of it. This will tell Python not to treat the <code>\</code> as an escape character, i.e. treat it as a raw string.</p>
+<pre><code class="language-python"># open file in write mode
+ f = open(r"C:\Users\Bob\example.txt", "r")
+</code></pre>
+<p>Alternatively you can escape the escape characters.</p>
+<pre><code class="language-python"># open file in write mode
+ f = open("C:\\Users\\Bob\\example.txt", "r")
+</code></pre>
+<h2 id="2-reading-a-file"><a class="header" href="#2-reading-a-file">2. Reading a file</a></h2>
+<h3 id="reading-methods"><a class="header" href="#reading-methods">Reading Methods</a></h3>
+<p>Here are some select methods for reading.</p>
+<div class="table-wrapper"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>read()</code></td><td>Returns the file content.</td></tr>
+<tr><td><code>read(size)</code></td><td>Read the specified number of bytes.</td></tr>
+<tr><td><code>readline()</code></td><td>Returns one line from the file. If you call this multiple times it will return the next line and internally keep track of which line is next.</td></tr>
+<tr><td><code>readlines()</code></td><td>Returns a list of the lines in the file.</td></tr>
+<tr><td><code>close()</code></td><td>Closes the file. This is extremely important for freeing up resources. Always close your file.</td></tr>
+</tbody></table>
+</div>
+<p>You can see other file methods via this link - <a href="https://www.w3schools.com/python/python_ref_file.asp">Python File Methods</a></p>
+<h3 id="read-the-whole-contents"><a class="header" href="#read-the-whole-contents">Read the whole contents</a></h3>
+<p>We can read the whole contents of the file using the <code>read()</code> method.</p>
+<pre><code class="language-python">file = open("example.txt", "r")
+lines = file.read()
+file.close()
+
+print(lines)
+</code></pre>
+<p>You will note the <code>close()</code> method here. This closes the file. You should always close your file when done. Here are some reasons.</p>
+<ul>
+<li>
+<p>It can mean that you have too many things open, and thus more used space in the RAM, this may slow down your program.</p>
+</li>
+<li>
+<p>Changes are not written to the file until it is closed. If you don't explicitly close then you may not see the edits in another part of your program.</p>
+</li>
+<li>
+<p>If you have too many files open, you could run into limits which will throw an error.</p>
+</li>
+<li>
+<p>You become reliant on the garbage collector - though the file in theory will be automatically closed when it is closed is now not up to you.</p>
+</li>
+</ul>
+<h3 id="using-the-context-manager-with"><a class="header" href="#using-the-context-manager-with">Using the context manager <code>with</code></a></h3>
+<p>We can make sure the file is closed by using the <code>with</code> keyword.</p>
+<p><strong>I would strongly advise this.</strong></p>
+<pre><code class="language-python"># this loads all of the lines in the file into a list
+with open('example.txt', "r") as file:
+  # read all the lines and put in a list of containing each line
+  lines = file.readlines()
+
+# print the list of lines
+print(lines)
+</code></pre>
+<h3 id="read-the-file-line-by-line"><a class="header" href="#read-the-file-line-by-line">Read the file line by line</a></h3>
+<p>We can also read the file line by line. The following code reads the whole content of the file and puts each line into a list.</p>
+<p>We can then iterate over the list of lines.</p>
+<pre><code class="language-python"># this loads all of the lines in the file into a list
+with open('example.txt', "r") as file:
+  # read all the lines and put in a list containing each line
+  lines = file.readlines()
+
+# for each of the lines in the list
+for l in lines:
+  # print the line
+  print(l)
+  # print(l.strip()) # if you want to stop python printing a new line after each line
+</code></pre>
+<p>This is fine when we have a small file, but if we have a large volume of data, we may not wish to load the entire file into memory.</p>
+<h3 id="dont-load-the-whole-file-into-memory"><a class="header" href="#dont-load-the-whole-file-into-memory">Don't load the whole file into memory</a></h3>
+<p>One way to combat this is to read the file line by line and do something with each line. Now we are not loading the whole file into memory, just a line at a time.</p>
+<pre><code class="language-python"># this reads the file line by line, without reading it all into memory at once
+with open('example.txt', "r") as file:
+  # read the first line as a string
+  line = file.readline()
+  # while line is not empty
+  while line:
+    # print line
+    print(line)
+    # read the next line
+    line = file.readline()
+</code></pre>
+<h3 id="filenotfounderror"><a class="header" href="#filenotfounderror">FileNotFoundError</a></h3>
+<p>Opening files is a potential source of errors in your program. If the file does not exist and your try to read from it, it will throw an error.</p>
+<pre><code class="language-python"># this loads all of the lines in the file into a list
+with open('example1.txt', "r") as file:
+  # read all the lines and put in a list containing each line
+  lines = file.readlines()
+</code></pre>
+<p>As <code>example1.txt</code> does not exist, this will throw a <code>FileNotFoundError</code>.</p>
+<p>We can deal with this error by using a <code>try..except</code></p>
+<pre><code class="language-python">try:
+  file = open("example1.txt", "r")
+  lines = file.read()
+  print(lines)
+except FileNotFoundError:
+  print("File not found")
+finally:
+  # we close the file in a finally block, this executes regardless of whether the try succeeds or fails. It will always run.
+  file.close()
+</code></pre>
+<p>You will notice an extra keyword here, <code>finally</code>. This executes regardless of whether the try succeeds or fails. It will always run and we always want to make sure the file has been closed!</p>
+<p>However, if you use the context manager <code>with</code> then we don't need the <code>finally</code> because the <code>with</code> keyword will close the file for us if there is an error while reading.</p>
+<pre><code class="language-python">try:
+  with open("example1.txt", "r") as file:
+    lines = file.read()
+    print(lines)
+except FileNotFoundError:
+  print("File not found")
+</code></pre>
+<h1 id="-task--34"><a class="header" href="#-task--34">=== TASK ===</a></h1>
+<p>Amend the function <code>number_of_lines()</code> so that it reads the contents of the file stored at  <code>filename</code> and counts the number of lines in the file. It should then return this number.</p>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">def number_of_lines(filename):
+  """ Write your code here """
+  pass
+
+def main():
+  print(number_of_lines("example.txt")) # prints 3 as example.txt contains 3 lines
+  print(number_of_lines("test.txt"))    # prints 25 as test.txt contains 25 lines
+
+if __name__ == "__main__":
+  main()
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="writing-to-files"><a class="header" href="#writing-to-files">Writing to Files</a></h1>
+<h2 id="1-writing-to-files"><a class="header" href="#1-writing-to-files">1. Writing To Files</a></h2>
+<p>We can write to files in two ways. Either by writing a string or by writing a list of lines.</p>
+<p><strong>WARNING - Writing will overwrite the entire contents of the file.</strong></p>
+<p>We can write a string to the contents of a file using the <code>write</code> method.</p>
+<pre><code class="language-python"># write to the file example.txt
+with open("example.txt", "w") as file:
+  file.write("Write some content to the file")
+</code></pre>
+<p>The contents of the file will now be:</p>
+<pre><code>Write some content to the file
+</code></pre>
+<p>We can also write a list of strings to the file using the <code>writelines()</code> method.</p>
+<pre><code class="language-python">string_list = ["This is a line", "This is another line"]
+
+# write to the file example.txt
+with open("example.txt", "w") as file:
+  file.writelines(string_list)
+</code></pre>
+<p>The contents of the file will now be:</p>
+<pre><code>This is the line
+This is another line
+</code></pre>
+<h2 id="2-appending-to-files"><a class="header" href="#2-appending-to-files">2. Appending To Files</a></h2>
+<p>Appending will append to the end of the file.</p>
+<p>We can append it to a file as follows:</p>
+<pre><code class="language-python"># append some content to the file example.txt
+with open("example.txt", "a") as file:
+  file.write("\nThis is some extra content to append\n")
+</code></pre>
+<p>For example, if the contents of the file are,</p>
+<pre><code>This is the line
+This is another line
+</code></pre>
+<p>then after the append, the contents will be:</p>
+<pre><code>This is the line
+This is another line
+This is some extra content to append
+</code></pre>
+<h3 id="be-careful"><a class="header" href="#be-careful">Be careful</a></h3>
+<p>The following code snippet does the following:</p>
+<ol>
+<li>Writes to the file and prints it out</li>
+<li>Appends to the file and prints it out</li>
+<li>Writes to the file and prints it out (this now overwrites the content produced by 1 and 2)</li>
+</ol>
+<p>You should try this code and make sure you understand what it is doing.</p>
+<pre><code class="language-python">import os
+
+# this is a relative path
+filepath = "example.txt"
+# if you do not use the r for the absolute path on windows, the \ are interpreted as an escape character.
+# filepath = r"C:\Users\Bob\example.txt"
+
+print("The current working directory (the default path for reading/writing/appending) is:\n")
+print(os.getcwd())
+print()
+
+print("\n-----Writing some content-----\n")
+# write to the file example.txt
+with open(filepath, "w") as file:
+  file.write("Write some content to the file")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("-----Reading content after first write-----\n")
+print(lines)
+
+print("\n-----Appending some content-----\n")
+# append some content to the file example.txt
+with open(filepath, "a") as file:
+  file.write("\nThis is some extra content to append\n")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("\n-----Reading content after append-----\n")
+print(lines)
+
+print("\n-----Writing some content-----\n")
+# write some content to the file example.txt. 
+# This will now overwrite the previous content
+with open(filepath, "w") as file:
+  file.write("Oh dear we have overwritten all the content in example.txt")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("-----Reading content after second write-----")
+print(lines)
+</code></pre>
+<h1 id="-task--35"><a class="header" href="#-task--35">=== TASK ===</a></h1>
+<p>Write a function called <code>write_nums()</code> that outputs the first positive n numbers to a txt file called <code>nums.txt</code></p>
+<p>For example,</p>
+<pre><code class="language-python">write_nums(10)
+</code></pre>
+<p>Should output the first 10 numbers to the file <code>nums.txt</code></p>
+<pre><code>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre>
+<pre><code class="language-python">def write_nums(n):
+  pass
+
+if __name__ == "__main__":
+  write_nums(10) 
+  # writes out the first 10 positive numbers to nums.txt
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="serialisation-with-json"><a class="header" href="#serialisation-with-json">Serialisation with JSON</a></h1>
+<p>OK, so imagine we have a simple student records system that uses a dictionary for storing the data. What if we would like to save this so that at a later date we can load it?</p>
+<p>For example, we might have the following data in a dictionary.</p>
+<pre><code class="language-python">std_dict = {
+    "100456789": ["Sam O'Neill", "Computer Science"],
+    "100123456": ["Roisin Hunt", "Computer Games `Modelling and Animation"],
+    "100654321": ["Tom Hughes-Roberts", "Computer Games Programming"],
+    "100987654": ["Bradley Davis", "Computer Science"],
+    "100345678": ["Rich Conniss", "Mathematics"],
+    "100876543": ["Patrick Merritt", "Computer Games Programming"]
+}
+</code></pre>
+<h2 id="1-saving-and-reading-a-dictionary-with-standard-write"><a class="header" href="#1-saving-and-reading-a-dictionary-with-standard-write">1. Saving and Reading a Dictionary with Standard Write</a></h2>
+<p>We could try and do this by saving the dictionary to a txt file, for example:</p>
+<pre><code class="language-python">std_dict = {
+    "100456789": ["Sam O'Neill", "Computer Science"],
+    "100123456": ["Roisin Hunt", "Computer Games `Modelling and Animation"],
+    "100654321": ["Tom Hughes-Roberts", "Computer Games Programming"],
+    "100987654": ["Bradley Davis", "Computer Science"],
+    "100345678": ["Rich Conniss", "Mathematics"],
+    "100876543": ["Patrick Merritt", "Computer Games Programming"]
+}
+
+# save the dictionary to the file std.txt
+with open('std.txt', 'w') as file:
+  for (k,v) in std_dict.items():
+    file.write(f"{k}:{v}\n")
+</code></pre>
+<p>This will save the following in <code>std.txt</code></p>
+<pre><code>100456789:["Sam O'Neill", 'Computer Science']
+100123456:['Roisin Hunt', 'Computer Games `Modelling and Animation']
+100654321:['Tom Hughes-Roberts', 'Computer Games Programming']
+100987654:['Bradley Davis', 'Computer Science']
+100345678:['Rich Conniss', 'Mathematics']
+100876543:['Patrick Merritt', 'Computer Games Programming']
+</code></pre>
+<p>We could then attempt to load this back in using something like:</p>
+<pre><code class="language-python"># try and load the dictionary back into memory from std.txt
+load_dict = {}
+
+with open('std.txt', 'r') as file:
+  for line in file.readlines():
+    item = line.split(":")
+    load_dict[item[0]] = item[1]
+
+print(load_dict)
+</code></pre>
+<p>This prints out:</p>
+<pre><code>{'100456789': '["Sam O\'Neill", \'Computer Science\']\n', '100123456': "['Roisin Hunt', 'Computer Games `Modelling and Animation']\n", '100654321': "['Tom Hughes-Roberts', 'Computer Games Programming']\n", '100987654': "['Bradley Davis', 'Computer Science']\n", '100345678': "['Rich Conniss', 'Mathematics']\n", '100876543': "['Patrick Merritt', 'Computer Games Programming']\n"}
+</code></pre>
+<p>This is not quite what we had in mind, in fact, we would need to make some alterations to the code to get it to be the original dictionary.</p>
+<p>But it gets worse, what if we have a different data structure, maybe we have a dictionary of dictionaries etc? In this case, we would now need to modify the code again!</p>
+<p>This leads us to use serialisation which allows us to convert a python object into something we can then store and then at a later date just reverse the process.</p>
+<p>We can serialise using many formats, JSON, pickle, XML etc. We will just look at JSON. In general, this is used for transmitting data in web applications.</p>
+<p>If you were building a real student record system you would store the data in a database.</p>
+<h2 id="2-saving-and-reading-a-dictionary-with-json-serialisation"><a class="header" href="#2-saving-and-reading-a-dictionary-with-json-serialisation">2. Saving and Reading a Dictionary with JSON Serialisation</a></h2>
+<p>Here is how we can do this in JSON though.</p>
+<p>We can first save the dictionary as JSON in the file <code>std_dict.json</code>, we will also indent the file to make it more readable.</p>
+<pre><code class="language-python">import json
+
+std_dict = {
+    "100456789": ["Sam O'Neill", "Computer Science"],
+    "100123456": ["Roisin Hunt", "Computer Games `Modelling and Animation"],
+    "100654321": ["Tom Hughes-Roberts", "Computer Games Programming"],
+    "100987654": ["Bradley Davis", "Computer Science"],
+    "100345678": ["Rich Conniss", "Mathematics"],
+    "100876543": ["Patrick Merritt", "Computer Games Programming"]
+}
+
+with open('std_dict.json', 'w') as f:
+    json.dump(std_dict, f, indent=4)
+</code></pre>
+<p>This will output the following to <code>std_dict.json</code></p>
+<pre><code class="language-json">{
+    "100456789": [
+        "Sam O'Neill",
+        "Computer Science"
+    ],
+    "100123456": [
+        "Roisin Hunt",
+        "Computer Games `Modelling and Animation"
+    ],
+    "100654321": [
+        "Tom Hughes-Roberts",
+        "Computer Games Programming"
+    ],
+    "100987654": [
+        "Bradley Davis",
+        "Computer Science"
+    ],
+    "100345678": [
+        "Rich Conniss",
+        "Mathematics"
+    ],
+    "100876543": [
+        "Patrick Merritt",
+        "Computer Games Programming"
+    ]
+}
+</code></pre>
+<p>We can then load it back into memory.</p>
+<pre><code class="language-python">import json
+
+with open('std_dict.json', 'r') as f:
+    new_dict = json.load(f)
+
+print(new_dict)
+</code></pre>
+<p>Which prints out:</p>
+<pre><code>{'100456789': ["Sam O'Neill", 'Computer Science'], '100123456': ['Roisin Hunt', 'Computer Games `Modelling and Animation'], '100654321': ['Tom Hughes-Roberts', 'Computer Games Programming'], '100987654': ['Bradley Davis', 'Computer Science'], '100345678': ['Rich Conniss', 'Mathematics'], '100876543': ['Patrick Merritt', 'Computer Games Programming']}
+</code></pre>
+<p>Much better!</p>
+<h1 id="-task--36"><a class="header" href="#-task--36">=== TASK ===</a></h1>
+<p>This should be a nice easy one.</p>
+<p>Create a <code>load()</code> function that takes in a filename and loads the data stored in the filename.</p>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">def load(filename):
+  pass
+
+if __name__ == "__main__":
+  print(load("items.json"))
+</code></pre>
+<hr />
+<p><code>items.json</code> data from <a href="https://www.w3schools.com/python/python_json.asp">W3Schools</a></p>
 
                     </main>
 

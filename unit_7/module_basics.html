@@ -1,0 +1,318 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Module Basics - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="module-basics"><a class="header" href="#module-basics">Module Basics</a></h1>
+<p>Modules are files that can be imported into your project so you can use pre-built functionality.</p>
+<p>Python comes with a number of built-in modules and you can also install python libraries which contain modules that other programmers have installed, but are not part of standard Python.</p>
+<p>We will use three modules to demonstrate the basics. <code>math</code>,
+<code>datetime</code> and <code>random</code>.</p>
+<h2 id="1-importing-a-module"><a class="header" href="#1-importing-a-module">1. Importing a Module</a></h2>
+<p>You ALWAYS import modules at the top of your python files!</p>
+<pre><code class="language-python"># import the built-in maths module
+import math
+
+print(math.pi)
+print(math.sqrt(2.78))
+</code></pre>
+<p>If you want to see what is in <code>math</code> you can type <code>help(math)</code> into the terminal or use Google!</p>
+<pre><code class="language-python">import datetime
+
+# Uses the now method in the datetime class (more on this later)
+print(datetime.datetime.now())
+</code></pre>
+<pre><code class="language-python">import random
+
+print(random.randint(3, 9)) # rand number between 3 and 9
+
+mylist = ["apple", "banana", "cherry"]
+print(random.choice(mylist)) # randomly picks from mylist
+</code></pre>
+<p>The main point here is you haven't had to do much to get some serious functionality!</p>
+<p>Generally, unless you feel the need, don't recode something that already exists!</p>
+<h3 id="11-importing-part-of-a-module"><a class="header" href="#11-importing-part-of-a-module">1.1 Importing Part of A Module</a></h3>
+<p>We could have chosen to just import the <code>randint()</code> function,</p>
+<pre><code class="language-python"># only import a given function
+from random import randint
+
+print(randint(3, 9)) # rand number between 3 and 9
+</code></pre>
+<p>or multiple functions.</p>
+<pre><code class="language-python"># only import a given function
+from random import randint, choice
+
+print(randint(3, 9)) # rand number between 3 and 9
+
+mylist = ["apple", "banana", "cherry"]
+print(choice(mylist)) # randomly picks from mylist
+</code></pre>
+<p>I would generally avoid doing this! It is harder to tell when a function has come from an external module.</p>
+<h3 id="12-renaming-a-module"><a class="header" href="#12-renaming-a-module">1.2 Renaming a Module</a></h3>
+<p>Sometimes it is useful to give a module an alias (shorten a module name). Again this is something that is done for some modules, if in doubt on how to import a module, just use Google!</p>
+<pre><code class="language-python"># I wouldn't do this!
+import datetime as dt
+
+print(dt.datetime.now())
+</code></pre>
+<p>Ultimately getting used to using modules takes time and experience, but you can always look up how to do these things.</p>
+<p>Normally if I want to do something in Python, I google it and look at some code, there is normally a module either pre-built or as part of an external library that will help.</p>
+<h2 id="2-useful-built-in-modules"><a class="header" href="#2-useful-built-in-modules">2. Useful Built-in Modules</a></h2>
+<p>You can find a complete list of built-in modules via the <a href="https://docs.python.org/3/py-modindex.html" title="Python Docs - Built-in Modules">Python Docs</a>, or a slightly friendlier list of the most common ones via <a href="https://www.w3schools.com/python/python_ref_functions.asp" title="W3schools - Python Built-in Modules">W3Schools</a>.</p>
+<p>Again, Google is your friend. If you can use a built-in module instead of a 3rd party one then you should</p>
+<h2 id="3-libraries"><a class="header" href="#3-libraries">3. Libraries</a></h2>
+<p>Libraries in Python are just a collection of related modules.</p>
+<p>The built-in modules are part of the Python standard library.</p>
+<p>You can install other libraries and use their modules, we have already seen the use of a 3rd party library (a very common one) called <a href="https://matplotlib.org/" title="Matplotlib - Plotting Library">Matplotlib</a>. And we used the pyplot module.</p>
+<pre><code class="language-python"># import LIBRARY.MODULE as NAME
+import matplotlib.pyplot as plt
+</code></pre>
+<p>Here we import the pyplot module from the matplotlib library and give it an alias (name).</p>
+<p>We also import the <a href="https://numpy.org/" title="Numpy - The fundamental package for scientific computing with Python">numpy</a> module as <code>np</code>.</p>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.arange(1,100,0.1)
+y = np.sin(x)
+plt.plot(x,y)
+plt.show()
+</code></pre>
+<p>If you run this code it will give you a plot of the sine function.</p>
+<p><img src="assets/sin_plot.png" alt="Sine function plot" /></p>
+<hr />
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Import the <code>os</code> module</p>
+<p>Amend the function <code>get_current_working_directory()</code> so that it returns the current working directory as a string.</p>
+<p>HINT: Search for "current working directory" on the following URL - <a href="https://docs.python.org/3/library/os.html#module-os">Python Docs - os Module</a></p>
+<p>Implement the functions <code>encode_string()</code> and <code>decode_string()</code> using the <code>base64</code> module so that they encode and decode a string using base64.</p>
+<p>You can find out more via the following URLs. You will be required to read at least one of these links to implement the functions.</p>
+<p><a href="https://www.python-engineer.com/posts/base64-module/">Base64 Encoding</a></p>
+<p><a href="https://www.geeksforgeeks.org/encoding-and-decoding-base64-strings-in-python/#:~:text=In%20Python%20the%20base64%20module,strings%20isn%27t%20base64%20characters.">Encoding and Decoding Base64 Strings in Python - G4G</a></p>
+<p>Copy and paste this into a new Python file to get started.</p>
+<pre><code class="language-python">def get_current_working_directory():
+  pass
+
+def encode_string(str_to_encode):
+  """ Encodes a string using base64"""
+  pass
+
+def decode_string(base64_str_to_decode):
+  """ Decodes a string encoded in base64"""
+  pass
+  
+
+if __name__ == "__main__":
+  print(get_current_working_directory())
+  print(encode_string("Python is a cool programming language!"))
+  # should print UHl0aG9uIGlzIGEgY29vbCBwcm9ncmFtbWluZyBsYW5ndWFnZSE=
+  str_to_decode = "UHl0aG9uIGlzIGEgY29vbCBwcm9ncmFtbWluZyBsYW5ndWFnZSE="
+  print(decode_string(str_to_decode))
+  # should print Python is a cool programming language!
+</code></pre>
+<hr />
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://docs.python.org/3/py-modindex.html" title="Python Docs - Built-in Modules">1. Python Docs - Built-in Modules</a></p>
+<p><a href="https://www.w3schools.com/python/python_ref_functions.asp" title="W3schools - Python Built-in Modules">2. W3schools - Python Built-in Modules</a></p>
+<p><a href="https://matplotlib.org/" title="Matplotlib - Plotting Library">3. Matplotlib - Plotting Library</a></p>
+<p><a href="https://numpy.org/" title="Numpy - The fundamental package for scientific computing with Python">4. Numpy</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_7/unit_7.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_7/creating_a_module.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_7/unit_7.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_7/creating_a_module.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

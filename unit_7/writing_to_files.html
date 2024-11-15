@@ -1,0 +1,325 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Writing to Files - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="writing-to-files"><a class="header" href="#writing-to-files">Writing to Files</a></h1>
+<h2 id="1-writing-to-files"><a class="header" href="#1-writing-to-files">1. Writing To Files</a></h2>
+<p>We can write to files in two ways. Either by writing a string or by writing a list of lines.</p>
+<p><strong>WARNING - Writing will overwrite the entire contents of the file.</strong></p>
+<p>We can write a string to the contents of a file using the <code>write</code> method.</p>
+<pre><code class="language-python"># write to the file example.txt
+with open("example.txt", "w") as file:
+  file.write("Write some content to the file")
+</code></pre>
+<p>The contents of the file will now be:</p>
+<pre><code>Write some content to the file
+</code></pre>
+<p>We can also write a list of strings to the file using the <code>writelines()</code> method.</p>
+<pre><code class="language-python">string_list = ["This is a line", "This is another line"]
+
+# write to the file example.txt
+with open("example.txt", "w") as file:
+  file.writelines(string_list)
+</code></pre>
+<p>The contents of the file will now be:</p>
+<pre><code>This is the line
+This is another line
+</code></pre>
+<h2 id="2-appending-to-files"><a class="header" href="#2-appending-to-files">2. Appending To Files</a></h2>
+<p>Appending will append to the end of the file.</p>
+<p>We can append it to a file as follows:</p>
+<pre><code class="language-python"># append some content to the file example.txt
+with open("example.txt", "a") as file:
+  file.write("\nThis is some extra content to append\n")
+</code></pre>
+<p>For example, if the contents of the file are,</p>
+<pre><code>This is the line
+This is another line
+</code></pre>
+<p>then after the append, the contents will be:</p>
+<pre><code>This is the line
+This is another line
+This is some extra content to append
+</code></pre>
+<h3 id="be-careful"><a class="header" href="#be-careful">Be careful</a></h3>
+<p>The following code snippet does the following:</p>
+<ol>
+<li>Writes to the file and prints it out</li>
+<li>Appends to the file and prints it out</li>
+<li>Writes to the file and prints it out (this now overwrites the content produced by 1 and 2)</li>
+</ol>
+<p>You should try this code and make sure you understand what it is doing.</p>
+<pre><code class="language-python">import os
+
+# this is a relative path
+filepath = "example.txt"
+# if you do not use the r for the absolute path on windows, the \ are interpreted as an escape character.
+# filepath = r"C:\Users\Bob\example.txt"
+
+print("The current working directory (the default path for reading/writing/appending) is:\n")
+print(os.getcwd())
+print()
+
+print("\n-----Writing some content-----\n")
+# write to the file example.txt
+with open(filepath, "w") as file:
+  file.write("Write some content to the file")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("-----Reading content after first write-----\n")
+print(lines)
+
+print("\n-----Appending some content-----\n")
+# append some content to the file example.txt
+with open(filepath, "a") as file:
+  file.write("\nThis is some extra content to append\n")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("\n-----Reading content after append-----\n")
+print(lines)
+
+print("\n-----Writing some content-----\n")
+# write some content to the file example.txt. 
+# This will now overwrite the previous content
+with open(filepath, "w") as file:
+  file.write("Oh dear we have overwritten all the content in example.txt")
+
+# read the contents of example.txt
+with open(filepath) as file:
+  lines = file.read()
+
+print("-----Reading content after second write-----")
+print(lines)
+</code></pre>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Write a function called <code>write_nums()</code> that outputs the first positive n numbers to a txt file called <code>nums.txt</code></p>
+<p>For example,</p>
+<pre><code class="language-python">write_nums(10)
+</code></pre>
+<p>Should output the first 10 numbers to the file <code>nums.txt</code></p>
+<pre><code>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre>
+<pre><code class="language-python">def write_nums(n):
+  pass
+
+if __name__ == "__main__":
+  write_nums(10) 
+  # writes out the first 10 positive numbers to nums.txt
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_7/reading_files.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_7/serialisation_with_json.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_7/reading_files.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_7/serialisation_with_json.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
