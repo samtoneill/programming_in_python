@@ -8,9 +8,9 @@ Modules can include both functions and variables.
 
 ## 1. Creating a Module
 
-You will see in the file explorer a file called **calculator1.py**
+Create a file called ``calculator1.py``.
 
-This includes two functions and a variable:
+Includes two functions and a variable:
 
 ```python
 # calculator1.py
@@ -26,9 +26,7 @@ def mul(x,y):
 
 ```
 
-Please have a look at the file for yourself.
-
-We can now use this file in our **main.py** via an import.
+Create another file in the same directory called ``main.py``. We can then use ``calculator.py`` in our ``main.py`` via an import.
 
 ```python
 # main.py
@@ -39,34 +37,44 @@ print(calc.mul(3,4)) # use the mul function from calc
 print(calc.pi)       # use the pi variable 
 ```
 
-For now, it's enough that the module is in the same folder as your **main.py**. Later we will discuss ways to organise your project.
+For now, it's enough that the module is in the same folder as your ``main.py``. Later we will discuss ways to organise your project.
 
 # 2. if name == "\_\_main\_\_"
 
 We have used this during this module already, but now it is time to explain why.
 
-You will see two additional files called ``calculator2.py`` and ``calculator3.py``.
+Now create two new files called ``calculator2.py`` and ``calculator3.py``.
 
-They both contain the following code.
+``calculator2.py`` should contain the following code.
 
 ```python
 # calculator2.py
+# terrible approximation of pi
+pi = 3.14
 
-# ...
-# ...
+def add(x,y):
+  return x + y
+
+def mul(x,y):
+  return x * y
 
 print(f"These are lines printed inside {__name__}")
 print("For example we might like to test the add function")
 print(add(3, 4))
 ```
 
-The difference is that ``calculator3.py`` has this code contained within the ``if __name__ == "__main__"`` block. 
+``calculator3.py`` should contain the following code.
 
 ```python
 # calculator3.py
+# terrible approximation of pi
+pi = 3.14
 
-# ...
-# ...
+def add(x,y):
+  return x + y
+
+def mul(x,y):
+  return x * y
 
 if __name__ == "__main__":
   print(f"These are lines printed inside {__name__}")
@@ -74,12 +82,15 @@ if __name__ == "__main__":
   print(add(3, 4))
 ```
 
-``__name__`` is a special reserved name in Python which 
- is used to keep track of the names of the files that are being run and imported. 
+The difference is that ``calculator3.py`` has this code contained within the ``if __name__ == "__main__"`` block. 
 
-The file that you run, normally **main.py** but it can be any file, takes on the name ``__main__``. 
+``__name__`` is a special reserved name in Python which is used to keep track of the names of the files that are being run and imported. 
 
-Try opening the **Shell** and typing ``ls``. This will list the files in the current directory. 
+The file that you run, normally ``main.py`` but it can be any file, takes on the name ``__main__``. 
+
+Try running all of these files and look at the differences in the output.
+
+Note if you want to run them manually from the terminal you can do by opening the terminal and typing ``ls``. This will list the files in the current directory. 
 
 Type ``python main.py`` to run the main file.
 
@@ -108,7 +119,7 @@ print(calc.pi)       # use the pi variable
 This will print out the following:
 
 ```
-These are lines printed inside cal2.py
+These are lines printed inside calculator2.py
 For example, we might like to test the add function
 7
 7
@@ -136,15 +147,7 @@ This will print out the following:
 
 Much better! Now it just imported the functions for us to use.
 
-You can also run ``calculator3.py`` on its own. Click on the **Shell**.
-
-Type the command ``ls``. This is the list of the contents of the directory. You will see a list of files in the current directory. 
-
-Remember inside this repl it is like a mini-computer with a file directory. 
-
-Now type:
-
-``python calculator3.py``
+Try running ``calculator3.py`` again.
 
 This will run the file and print out the following.
 
@@ -157,7 +160,7 @@ Notice now that we are running the file itself, so the ``if __name__ == "__main_
 
 *** 
  # === TASK ===
-Create a new file called **hello.py**
+Create a new file called ``hello.py``
 
 Your module should include two functions called ``hello()`` and ``goodbye()`` which take in a name and returns a string.
 
@@ -173,7 +176,7 @@ goodbye("Joe") # returns "Goodbye Joe"
 print(goodbye("Joe")) # prints Goodbye Joe
 ```
 
-I have included this code that you can use in **main.py** to test your module.
+I have included this code that you can use in ``main.py`` to test your module.
 
 ```python
 # main.py

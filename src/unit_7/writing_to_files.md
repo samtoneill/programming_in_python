@@ -67,7 +67,7 @@ The following code snippet does the following:
 2. Appends to the file and prints it out
 3. Writes to the file and prints it out (this now overwrites the content produced by 1 and 2)
 
-You should try this in **main.py** and make sure you understand what it is doing.
+You should try this code and make sure you understand what it is doing.
 
 
 ```python

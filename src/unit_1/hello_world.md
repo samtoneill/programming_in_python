@@ -8,7 +8,7 @@ Python lets you output text to the **Terminal**.
 
 You can output a piece of text using the ```print()``` function (more on functions later in the course).
 
-Normally we will write out python programs in a source file (script) which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the **.py** extension.
+Normally we will write out python programs in a source file (script) which is where we will write our code. You will need to create and save this file in Visual Studio Code. Make sure it has the ``.py`` extension.
 
 ## 1. Hello World!
 

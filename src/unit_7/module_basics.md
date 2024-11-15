@@ -112,7 +112,7 @@ plt.plot(x,y)
 plt.show()
 ```
 
-If you run this code in **main.py** it will give you a plot of the sine function.
+If you run this code it will give you a plot of the sine function.
 
 ![Sine function plot](assets/sin_plot.png)
 
@@ -132,7 +132,7 @@ You can find out more via the following URLs. You will be required to read at le
 
 [Encoding and Decoding Base64 Strings in Python - G4G](https://www.geeksforgeeks.org/encoding-and-decoding-base64-strings-in-python/#:~:text=In%20Python%20the%20base64%20module,strings%20isn%27t%20base64%20characters.)
 
-Copy and paste this into **main.py** to get started.
+Copy and paste this into a new Python file to get started.
 
 ```python
 def get_current_working_directory():

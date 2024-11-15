@@ -186,7 +186,7 @@ except FileNotFoundError:
 
 Amend the function ``number_of_lines()`` so that it reads the contents of the file stored at  ``filename`` and counts the number of lines in the file. It should then return this number.
 
-Copy and paste the following into **main.py** to get started.
+Copy and paste the following into a new Python file to get started.
 
 ```python
 def number_of_lines(filename):

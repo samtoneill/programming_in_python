@@ -150,7 +150,7 @@ This should be a nice easy one.
 Create a ``load()`` function that takes in a filename and loads the data stored in the filename.
 
 
-Copy and paste the following into **main.py** to get started.
+Copy and paste the following into a new Python file to get started.
 ```python
 def load(filename):
   pass

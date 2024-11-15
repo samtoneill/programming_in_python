@@ -132,7 +132,7 @@ if __name__ == "__main__":
     print(f"The number of numbers in the list is {length(num_list)}") # This line will fail
 ```
 
-If you try this in a Python file, e.g. one named **main.py** you will get the output.
+If you try this in a Python file you will get the output.
 
 ```
 The total of the list is 23
