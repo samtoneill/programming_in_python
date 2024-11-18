@@ -268,18 +268,6 @@ with open('example1.txt', "r") as file:
 <p>As <code>example1.txt</code> does not exist, this will throw a <code>FileNotFoundError</code>.</p>
 <p>We can deal with this error by using a <code>try..except</code></p>
 <pre><code class="language-python">try:
-  file = open("example1.txt", "r")
-  lines = file.read()
-  print(lines)
-except FileNotFoundError:
-  print("File not found")
-finally:
-  # we close the file in a finally block, this executes regardless of whether the try succeeds or fails. It will always run.
-  file.close()
-</code></pre>
-<p>You will notice an extra keyword here, <code>finally</code>. This executes regardless of whether the try succeeds or fails. It will always run and we always want to make sure the file has been closed!</p>
-<p>However, if you use the context manager <code>with</code> then we don't need the <code>finally</code> because the <code>with</code> keyword will close the file for us if there is an error while reading.</p>
-<pre><code class="language-python">try:
   with open("example1.txt", "r") as file:
     lines = file.read()
     print(lines)
