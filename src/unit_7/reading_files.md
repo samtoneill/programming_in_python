@@ -159,21 +159,6 @@ We can deal with this error by using a ``try..except``
 
 ```python
 try:
-  file = open("example1.txt", "r")
-  lines = file.read()
-  print(lines)
-except FileNotFoundError:
-  print("File not found")
-finally:
-  # we close the file in a finally block, this executes regardless of whether the try succeeds or fails. It will always run.
-  file.close()
-```
-
-You will notice an extra keyword here, ``finally``. This executes regardless of whether the try succeeds or fails. It will always run and we always want to make sure the file has been closed!
-
-However, if you use the context manager ``with`` then we don't need the ``finally`` because the ``with`` keyword will close the file for us if there is an error while reading.
-```python
-try:
   with open("example1.txt", "r") as file:
     lines = file.read()
     print(lines)

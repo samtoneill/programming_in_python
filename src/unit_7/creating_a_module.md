@@ -176,7 +176,7 @@ goodbye("Joe") # returns "Goodbye Joe"
 print(goodbye("Joe")) # prints Goodbye Joe
 ```
 
-I have included this code that you can use in ``main.py`` to test your module.
+I have included this code so that you can use in ``main.py`` to test your module.
 
 ```python
 # main.py
@@ -188,6 +188,13 @@ def main():
 
 if __name__ == "__main__":
   main()
+```
+
+If you have done this correctly, the output of your program should be:
+
+```
+Hello Joe
+Goodbye Joe
 ```
 
 ***
