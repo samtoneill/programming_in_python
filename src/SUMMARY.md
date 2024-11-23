@@ -68,7 +68,7 @@
     - [Decomposition and Abstraction](./unit_8/decomposition_and_abstraction.md)
     - [The Frequency Count Program 2.0](./unit_8/the_frequency_count_program_2.0.md)
     - [args and kwargs](./unit_8/args_and_kwargs.md)
-    - [Closures and Decorators](./unit_8/closures_and_decorators.md)
+    - [Closures and Decorators (Advanced)](./unit_8/closures_and_decorators.md)
     - [Recursion 101](./unit_8/recursion_101.md)
     - [Memoization (Advanced)](./unit_8/memoization_advanced.md)
     - [Lambda Functions, Map and Filter](./unit_8/lambda_functions,_map_and_filter.md)
