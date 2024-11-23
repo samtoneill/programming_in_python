@@ -152,7 +152,7 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="memoization"><a class="header" href="#memoization">Memoization</a></h1>
+                        <h1 id="memoization-advanced"><a class="header" href="#memoization-advanced">Memoization (Advanced)</a></h1>
 <p>We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.</p>
 <p>There are two ways of doing this.</p>
 <p>One is simply the bottom-up approach. Instead of writing recursively, we just write this with a loop.</p>
@@ -209,7 +209,7 @@ print(end_time - start_time) # You will get a fraction of a second for this. Tha
 <p><img src="assets/fib_call_tree_pruned.png" alt="Fib Tree Pruned" /></p>
 <p>I would read the following article for a more in depth explanation.</p>
 <p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
-<h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
+<h2 id="memoization"><a class="header" href="#memoization">Memoization</a></h2>
 <p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
 <p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
 <pre><code class="language-python">import timeit
