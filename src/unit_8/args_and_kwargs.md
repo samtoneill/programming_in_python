@@ -1,4 +1,4 @@
-# *args and **kwargs
+# ``*args`` and ``**kwargs``
 
 This lesson will explain what ``*args`` and ``**kwargs`` are in Python.
 
