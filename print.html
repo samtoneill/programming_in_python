@@ -6866,6 +6866,601 @@ if __name__ == "__main__":
   print(initials("John", "Ronald", "Reuel", "Tolkien")) # should print the return value of "J.R.R.T"
   
 </code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="lambda-functions-map-and-filter"><a class="header" href="#lambda-functions-map-and-filter">Lambda Functions, Map and Filter</a></h1>
+<h2 id="1-lambda-functions"><a class="header" href="#1-lambda-functions">1. Lambda Functions</a></h2>
+<p>Sometimes it is useful to generate a small function on the fly. Lamda functions let us do this. We can also bind them to a variable.</p>
+<p>Consider the following code.</p>
+<pre><code class="language-python">def increment(x):
+  return x+1
+  
+print(increment(5)) # prints 6
+</code></pre>
+<p>We can also write this as a lambda function.</p>
+<pre><code class="language-python">increment = lambda x: x+1
+print(increment(5)) # prints 6
+</code></pre>
+<p>Notice how we have one <code>x</code> after the <code>lambda</code>, this is the function parameter. We then have the <code>return</code> value which is <code>x + 1</code>.</p>
+<p>We can also do this for functions with multiple parameters.</p>
+<pre><code class="language-python">def sum(x,y):
+  return x+y
+
+print(sum(5,9)) # prints 14
+</code></pre>
+<p>Can be written as a lambda function as follows.</p>
+<pre><code class="language-python">sum = lambda x,y: x+y
+print(sum(5,9)) # prints 14
+</code></pre>
+<p>One more simple example. Our <code>is_even()</code> function:</p>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+print(is_even(4)) # prints True
+print(is_even(5)) # prints False
+</code></pre>
+<p>This can be also be written as a lambda function.</p>
+<pre><code class="language-python">is_even = lambda x: x % 2 == 0
+print(is_even(4)) # prints True
+print(is_even(5)) # prints False
+</code></pre>
+<h2 id="2-map"><a class="header" href="#2-map">2. Map</a></h2>
+<p><code>map()</code> is an extremely useful function for working on lists.</p>
+<p>It takes two arguments, a function and an iterable (normally a list).</p>
+<h3 id="syntax"><a class="header" href="#syntax">Syntax</a></h3>
+<p><code>map(function, iterable)</code></p>
+<h3 id="parameter-values"><a class="header" href="#parameter-values">Parameter Values</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
+<tr><td>function</td><td>Required. The function to execute for each item</td></tr>
+<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+even_nums = map(is_even, [1,2,3,6,26,73,25,99])
+# note that map returns a map object and to print we need to cast to a list.
+print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
+</code></pre>
+<p>It essentially applies the function to each item in the list and then returns a new mapped object of the results. To see the contents of this turn it into a <code>list</code>.</p>
+<p>Now we could have done this with a lambda function!</p>
+<pre><code class="language-python">even_nums = map(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
+# note that map returns a map object and to print we need to cast to a list.
+print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
+</code></pre>
+<p>Wow, so we just tested a list of numbers to see if they are even using a function that we created on the fly! Phew!</p>
+<p>If this seems abit out there (esoteric) it is because it is more advanced and creeping towards the weird and worderful world of functional programming.</p>
+<p>If you never use these techniques it really doesn't matter, you don't have to and you will still be a good programmer</p>
+<p>Here is another example of using <code>map()</code> on two lists.</p>
+<pre><code class="language-python">def add_item(x, y):
+    return x + y
+
+list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+
+result = list(map(add_item, list1, list2))
+print(result)  # Output: [5, 7, 9]
+</code></pre>
+<p>Here we added each item of the <code>list1</code> and <code>list2</code> to get a new list of the added items.</p>
+<h2 id="filter"><a class="header" href="#filter">Filter</a></h2>
+<p><code>filter()</code> is another extremely useful function for working on lists.</p>
+<p>It takes two arguments, a function (must return a bool) and a list.</p>
+<h3 id="syntax-1"><a class="header" href="#syntax-1">Syntax</a></h3>
+<p><code>filter(function, iterables)</code></p>
+<h3 id="parameter-values-1"><a class="header" href="#parameter-values-1">Parameter Values</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
+<tr><td>function</td><td>Required. The function to execute for each item. Returns a bool</td></tr>
+<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+even_nums = filter(is_even, [1,2,3,6,26,73,25,99])
+# note that filter returns a filter object and to print we need to cast to a list.
+print(list(even_nums)) # prints [2,6,26]
+</code></pre>
+<p>Again we could have done this with a lambda function!</p>
+<pre><code class="language-python">even_nums = filter(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
+# note that map returns a filter object and to print we need to cast to a list.
+print(list(even_nums)) # prints [2,6,26]
+</code></pre>
+<p>Again, really neat and pretty funky.</p>
+<p>We can also filter using multiple lists. Here we compare each item of <code>list1</code> and <code>list2</code>. We only keep items if the item in <code>list1</code> is bigger than the corresponding item in <code>list2</code>.</p>
+<pre><code class="language-python">def greater_than_filter(x, y):
+    return x &gt; y
+
+list1 = [3, 6, 1, 8, 5]
+list2 = [2, 5, 4, 7, 2]
+
+result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
+print(result)  # Output: [6, 8, 7]
+
+</code></pre>
+<p>As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into <strong>main.py</strong> to see the output.</p>
+<pre><code class="language-python">str_one = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
+
+# first we remove the brackets.
+str_one = str_one.replace("(", "")
+str_one = str_one.replace(")", "")
+
+# next create a list of words by splitting on " " (space)
+string_list = str_one.split(" ")
+
+# filter the strings. Keep those less that 5
+filtered_list = filter(lambda s: len(s) &lt; 5, string_list)
+
+# map the upper function over the list of filtered words
+upper_filtered_list = map(lambda s: s.upper(), filtered_list)
+
+# prints the final result, need to convert to a list
+print(list(upper_filtered_list))
+</code></pre>
+<p>and in one line...</p>
+<pre><code class="language-python">string_list = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
+
+upper_filtered_list = map(lambda s: s.upper(), filter(lambda s: len(s) &lt; 5, string_list.replace("(", "").replace(")", "").split(" "))) # note this is a single line
+
+print(list(upper_filtered_list))
+</code></pre>
+<p>Now although that it quite impressive, it lacks readability. If you saw this for the first time, you would have to spend time working out what it does.</p>
+<p>We won't do any more on this, but it is important to have seen them as they will appear when you see Python code.</p>
+<p>I wasn't taught them and for years I'd either just copy and paste or ignore them. Really you should know what a bit of code does.</p>
+<hr />
+<h1 id="-task--39"><a class="header" href="#-task--39">=== TASK ===</a></h1>
+<p>For a list of strings, filter out the strings that are odd in length and then reverse each of these strings and return the resulting list.</p>
+<p>You can reverse a string using:</p>
+<pre><code class="language-python">str_one = "test"
+print(str_one[::-1])
+</code></pre>
+<p>A function has been created for you that takes a string and returns a reversed string.</p>
+<p>You should update the <code>task_answer()</code> function so that it returns the correct list.</p>
+<p>Copy and paste the following into  a new Python file to get started.</p>
+<pre><code class="language-python">def reverse_string(str_to_reverse):
+  return str_to_reverse[::-1]
+
+def task_answer(string_list):
+  """ you should filter out odd length strings and reverse these here.
+  
+  return the result as a list """
+  pass
+
+if __name__ == "__main__":
+  str_list = ["this", "IS", "a", "list", "of", "a", "few", "strings"]
+  result = task_answer(str_list)
+  print(result) # should print ['a', 'a', 'wef', 'sgnirts']
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="recursion-101"><a class="header" href="#recursion-101">Recursion 101</a></h1>
+<p>In computer science, it refers to solving a problem by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem …and so on… until we reach a problem that is small enough to be trivial to solve.</p>
+<p>This is often done by having a function invoke itself until the problem is trivial to solve without invoking itself.</p>
+<p>You can write all recursive functions iteratively (with loops). You will see this.</p>
+<p><strong>In general, if you can, write things with loops.</strong></p>
+<h2 id="1-factorial"><a class="header" href="#1-factorial">1. Factorial</a></h2>
+<p>One of the simplest recursive methods computes the factorial of a number, where given a number n, n factorial (usually written as n!) is computed as:</p>
+<p><code>n! = n × (n-1) × (n-2) ×.. × 1</code></p>
+<p>E.g:</p>
+<p><code>5! = 5 × 4 × 3 × 2 × 1 = 120</code></p>
+<p>NOTE: for those of you familiar with maths. <code>0! = 1</code> and this is normally the base case. We have ignored this and are stopping at 1.</p>
+<p>If we use computing speak and write this as a function <code>fact(n)</code>:</p>
+<pre><code># note this is not working code, just more familiar notation
+fact(n) = n * (n-1) * ... * 1
+</code></pre>
+<p>E.g:</p>
+<pre><code>fact(5) = 5 * (5-1) * ... * 1 = 5*4*3*2*1 = 120
+</code></pre>
+<p>Which we could choose to implement in python write using a <code>for</code> loop.</p>
+<pre><code class="language-python">def fact(n):
+  total = 1
+  for i in range(1, n+1):
+    total = total * i
+  return total
+
+print(fact(5)) # prints 120 = 5*4*3*2*1
+</code></pre>
+<p>If we look carefully at</p>
+<pre><code>fact(n) = n * (n-1) * ... * 1
+</code></pre>
+<p>we will notice something seemingly unremarkable, but it has deep consequences!</p>
+<pre><code>fact(5) = 5*4*3*2*1
+</code></pre>
+<p>Take a look at</p>
+<pre><code>4*3*2*1
+</code></pre>
+<p>this is also <code>fact(4)</code>, therefore we can rewrite <code>fact(5)</code> as follows:</p>
+<pre><code>fact(5) = 5*fact(4)
+</code></pre>
+<p>We now have a function defined in terms of itself!</p>
+<p>In general,</p>
+<pre><code>fact(n) = n*fact(n-1)
+Where, 
+fact(1) = 1
+</code></pre>
+<p>So, when we call <code>fact(5)</code> the following happens:</p>
+<pre><code>fact(5) = 5*fact(5-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(4) = 4*fact(4-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(3) = 3*fact(3-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(2) = 2*fact(1) 
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(1)=1
+</code></pre>
+<p>We reach the easily evaluated case of <code>fact(1)</code></p>
+<p>We can then unwind all of this.</p>
+<pre><code>fact(1)=1
+</code></pre>
+<p>means that</p>
+<pre><code>fact(2) = 2*fact(1) = 2*1 = 2
+</code></pre>
+<p>which means</p>
+<pre><code>fact(3) = 3*fact(2) = 3*2 = 6
+</code></pre>
+<p>which means</p>
+<pre><code>fact(4) = 4*fact(3) = 4*6 = 24
+</code></pre>
+<p>and finally</p>
+<pre><code>fact(5) = 5*24 = 120
+</code></pre>
+<p><code>fact(1)</code> is known as the base case. This is normal a case we know how to evaluate easily. If you think about it, if we didn’t have a base case, we would have just kept on going!!!</p>
+<p>Written as a python program is simple. We just need to put in our general recursion and base case.</p>
+<pre><code>fact(n) = n*fact(n-1)
+Where, 
+fact(1) = 1
+</code></pre>
+<p>Which becomes</p>
+<pre><code class="language-python">def fact(n):
+  if n &lt; 2:
+    return 1 # return base case
+  return n*fact(n-1)
+
+print(fact(5)) # prints 120
+</code></pre>
+<p>Note that we could put in a float or a number less than 0 and get erroroneous answers, but for ease of reading we assume whole numbers of 0 and above.</p>
+<p>You can visualise what is happening on <a href="https://pythontutor.com/">Python Tutor</a>. Paste in the code and call <code>fact(4)</code> which will return <code>24</code>.</p>
+<h2 id="2-summing-a-list-of-numbers"><a class="header" href="#2-summing-a-list-of-numbers">2. Summing a List of Numbers</a></h2>
+<p>We can also consider summing a list of numbers, e.g. <code>5,4,2,6</code>.</p>
+<p>Let’s just define a function called <code>sum_list()</code> that takes a list of numbers and adds them up.</p>
+<p>Then by definition of additon.</p>
+<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
+</code></pre>
+<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
+             = 3 + 4 + sum_list([9])
+             = 3 + 4 + 9 + sum_list([])
+             = 3 + 4 + 9 + 0 = 16
+</code></pre>
+<p>Here we can clearly see the base case is the sum of an empty list, which is just <code>0</code>. i.e. <code>sum_list([]) = 0</code>.</p>
+<p>In general,</p>
+<pre><code>sum_list(number_list) = item_one + sum_list(rest_of_list)
+Where,
+sum_list(empty_list) = 0
+
+</code></pre>
+<pre><code class="language-python">def sum_list(num_list):
+  # test for base case
+  if len(num_list) == 0:
+    return 0
+  # return head + sum of rest of list
+  return num_list[0] + sum_list(num_list[1:])
+
+print(sum_list([3,4,9])) # prints 16
+</code></pre>
+<p>To me that is pretty darn beautiful!</p>
+<p>Of course you can just use a loop.</p>
+<pre><code class="language-python">def sum_list(num_list):
+  total = 0
+  for num in num_list:
+    total += num
+  return total
+
+print(sum_list([3,4,9])) # prints 16
+</code></pre>
+<h2 id="3-fibonacci-numbers"><a class="header" href="#3-fibonacci-numbers">3. Fibonacci Numbers</a></h2>
+<p>No introduction to recursion would be complete without a look at the Fibonacci numbers.</p>
+<p>These are a sequence of numbers that you get by adding the previous two numbers of the sequence. You start with 1 and 1.</p>
+<pre><code>1,1                # add 1 and 1
+1,1,2              # add 1 and 2
+1,1,2,3            # add 2 and 3
+1,1,2,3,5          # add 3 and 5
+etc...
+1,1,2,3,5,8,13,21,34
+</code></pre>
+<p>If you define the nth fibonacci number of the sequence as <code>fib(n)</code> then</p>
+<pre><code># the next number is the sum of the previous 2 in the sequence!
+fib(n) = fib(n-1) + fib(n-2)
+where,
+fib(0) = 1 and fib(1) = 1
+</code></pre>
+<p>Here we have the recursive formula and the two base cases <code>fib(0)</code> and <code>fib(1)</code>.</p>
+<p>We can easily put this into python.</p>
+<pre><code class="language-python">def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+# Two ways of printing the first 6 terms
+for n in range(6):
+  print(f"fib({n}) = {fib(n)}")
+# prints 
+# fib(0) = 1
+# fib(1) = 1
+# fib(2) = 2
+# fib(3) = 3
+# fib(4) = 5
+# fib(5) = 8
+
+print([fib(n) for n in range(6)]) # prints [1,1,2,3,5,8]
+</code></pre>
+<p>I recommend that you look at this in <a href="https://pythontutor.com/">Python Tutor</a> to see an animated version of what is happening.</p>
+<h1 id="4-why-bother"><a class="header" href="#4-why-bother">4. Why Bother?</a></h1>
+<p>You can write all recursive methods iteratively (with loops), but:</p>
+<ul>
+<li>it does require you to track the information</li>
+<li>sometimes it is just a lot easier to solve a problem recursively.</li>
+</ul>
+<p>You'll see a lovely example of this in the exercise for the lesson on Memoization.</p>
+<p><strong>In general, if you can, write things with loops.</strong></p>
+<hr />
+<h1 id="task-"><a class="header" href="#task-">===TASK ===</a></h1>
+<p>Create the functions <code>string_list_concat()</code> and <code>string_list_concat_with_space()</code> so that it takes a list of strings as input and concatenates (joins) them into one string as per the function docstring.</p>
+<p><strong>YOUR FUNCTION SHOULD USE RECURSION</strong>.</p>
+<p>HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.</p>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">def string_list_concat(string_list):
+  """ Concatenates a list of strings into a single string
+  eg. ["This", "is", "a", "list", "of", "strings"] 
+  returns
+  "Thisisalistofstrings"
+  """
+  pass
+
+def string_list_concat_with_space(string_list):
+  """ Concatenates a list of strings into a single string
+  eg. ["This", "is", "a", "list", "of", "strings"] 
+  returns
+  "This is a list of strings"
+  """
+  pass
+
+if __name__ == "__main__":
+  str_list = ["This", "is", "a", "list", "of", "strings"]
+  print(string_list_concat(str_list)) # prints the return value of "Thisisalistofstrings"
+  print(string_list_concat_with_space(str_list)) # prints the return value of "This is a list of strings"
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="memoization"><a class="header" href="#memoization">Memoization</a></h1>
+<p>We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.</p>
+<p>There are two ways of doing this.</p>
+<p>One is simply the bottom-up approach. Instead of writing recursively, we just write this with a loop.</p>
+<p>The other is by making recursion more efficient.</p>
+<p>Sometimes a recursive algorithm is just easier to write, so looking for improvements on speed and memory are important.</p>
+<p>To demonstrate this, try the following:</p>
+<pre><code class="language-python">import timeit
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+start_time = timeit.default_timer()
+# call the function
+fib(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get about 5 seconds for this. That is slow!!!
+</code></pre>
+<p>You will get about 5 seconds for this. That is slow!!!</p>
+<pre><code class="language-python">import timeit
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+start_time = timeit.default_timer()
+# call the function
+fib_loop(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<p>You will get a fraction of a second for this. That is much faster!!!</p>
+<p>In fact as soon as you go beyond about 36 it starts to take a long long time.</p>
+<p>This is the essence of something called computational efficiency. Sometimes our algorithms are just plain bad and slow!</p>
+<p>It doesn't matter if we have the worlds fastest machine, in some cases, it just won't complete.</p>
+<h2 id="what-is-going-on"><a class="header" href="#what-is-going-on">What is Going On?</a></h2>
+<p>The recursive approach continues to call the function until it hits a base case. In the cases of the fibonacci, this is actually a tree of function calls.</p>
+<p><img src="unit_8/assets/fib_call_tree.png" alt="Fib Tree" /></p>
+<p>What you should notice is that there are multiple calls to the <code>fib()</code> function for <code>fib(2)</code>, <code>fib(1)</code> and <code>fib(0)</code>. This takes time.</p>
+<p>The key to making this faster is that when we make a call to a function with a given value, e.g. <code>fib(1)</code>, we store the result in a dictionary and then when we try to call it again, instead of using recursion, we just look up the result in the dictionary.</p>
+<p><img src="unit_8/assets/fib_call_tree_pruned.png" alt="Fib Tree Pruned" /></p>
+<p>I would read the following article for a more in depth explanation.</p>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
+<h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
+<p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
+<p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
+<pre><code class="language-python">import timeit
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+fib_nums = {}
+start_time = timeit.default_timer()
+# call the function
+fib_memo(35, fib_nums)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<h2 id="analysing-all-3-approaches"><a class="header" href="#analysing-all-3-approaches">Analysing all 3 Approaches</a></h2>
+<p>The program below will output the following plot using Python's plotting library matplotlib.</p>
+<p><img src="unit_8/assets/approaches_analysed.png" alt="Analysis Approaches" /></p>
+<p>You can clearly see here that the the recursive approach is very poor after only 36.</p>
+<p>Thus, you can use the other approaches to generate much much larger Fibonacci numbers.</p>
+<pre><code class="language-python">import timeit
+import matplotlib.pyplot as plt
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+def time_function(func, n, memo=None):
+  start_time = timeit.default_timer()
+  if not memo == None:
+    func(n, memo)
+  else:
+    func(n)  
+  end_time = timeit.default_timer()
+  return end_time - start_time
+
+
+fib_nums = {}
+cases = range(1,36)
+times_fib = []
+times_fib_loop = []
+times_fib_memo = []
+for n in cases:
+  print(f"Computing times for n={n}")
+  times_fib.append(time_function(fib, n))
+  times_fib_loop.append(time_function(fib_loop, n))
+  times_fib_memo.append(time_function(fib_memo, n, memo=fib_nums))
+
+plt.plot(cases, times_fib)
+plt.plot(cases, times_fib_loop)
+plt.plot(cases, times_fib_memo, '--')
+plt.xlabel("Fib Number (n)")
+plt.ylabel("Time (s)")
+plt.legend(["Fib Recursive", "Fib Loop", "Fib Recursive Memo"])
+plt.show()
+</code></pre>
+<h1 id="-task--40"><a class="header" href="#-task--40">=== TASK ===</a></h1>
+<p><strong>Please note that this is an advanced topic and you are by no means expected to be able to do this straight away. In fact you shouldn't worry if you can't complete it. If you are struggling then I would move on.</strong></p>
+<p>We have a grid. Your goal is to walk through the grid from start to finish by only moving right or down.</p>
+<p><img src="unit_8/assets/grid_walk.png" alt="Grid Walk" /></p>
+<p>How many paths are there from the start to the finish given that we can move right or down?</p>
+<p>For the two by two grid given in the example we have the following paths.</p>
+<pre><code>RRDD
+RDRD
+RDDR
+DRRD
+DRDR
+DDRR
+</code></pre>
+<p>To solve this we can turn to recursion.</p>
+<p>If we look at the number of paths at the end <code>(2,2)</code> we can note that they will actually be the sum of the number of paths to <code>(1,2)</code> and <code>(2,1)</code>.</p>
+<p>Similarly the number of paths from <code>(1,2)</code> are the sum of the number of paths to <code>(0,2)</code> and <code>(1,1)</code>.</p>
+<p>The number of paths on the edge, such as <code>(0,2)</code> are the just the number of paths from <code>(0,1)</code> (that is you can only get to <code>(0,2)</code> from <code>(0,1)</code>.</p>
+<p>Once we get back to the start <code>(0,0)</code> there is just 1 path, that is, the start.</p>
+<p>We actually have the following:</p>
+<pre><code>if we are not on an edge
+  no_paths(x,y) = no_paths(x-1,y) + no_paths(x,y-1)
+  
+if we are on an edge left x = 0
+  no_paths(0,y) = no_paths(0, y-1)
+  
+if we are on an edge left y = 0
+  no_paths(x,0) = no_paths(x-1, 0)
+  
+if we are at the start (0,0)
+  no_paths(0,0) = 1
+</code></pre>
+<p>We can now write this as a recursive function as follows:</p>
+<pre><code class="language-python">def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+print(no_paths(1,1)) # prints 2
+print(no_paths(2,2)) # prints 6
+print(no_paths(1,2)) # prints 3
+</code></pre>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<p>You need to fix the <code>paths_memo()</code> function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for <code>paths</code> will take a long time or never end.</p>
+<pre><code class="language-python">import timeit
+
+def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+def no_paths_memo(x, y, memo):
+  pass
+
+
+if __name__ == "__main__":
+  # This times the paths method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This takes approximately 2.5 seconds
+  print(f"Number of paths for a 13x13 grid is {no_paths(12,12)}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+  
+  # This times the paths_memo method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This should take a fraction of a second
+  print(f"Number of paths for a 13x13 grid is {no_paths_memo(12,12, {})}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+</code></pre>
+<h1 id="references-16"><a class="header" href="#references-16">References</a></h1>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="closures-and-decorators-advanced"><a class="header" href="#closures-and-decorators-advanced">Closures and Decorators (Advanced)</a></h1>
 <p>Please note that this is a long lesson because there are a lot of details that you need to understand
 closures and decorators.</p>
@@ -7308,7 +7903,7 @@ funky_func(3,4,z=10)
 4
 10
 </code></pre>
-<h1 id="-task--39"><a class="header" href="#-task--39">=== TASK ===</a></h1>
+<h1 id="-task--41"><a class="header" href="#-task--41">=== TASK ===</a></h1>
 <p>If you have read everything and understand it, then this should be reasonably straight forward.</p>
 <p>Create a logger for a function called <code>logger()</code>. (I would use the examples below as your starting point.)</p>
 <p>Your logger should decorate a function and do the following:</p>
@@ -7445,601 +8040,6 @@ Calling the function...
 6
 Ending logging...
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="recursion-101"><a class="header" href="#recursion-101">Recursion 101</a></h1>
-<p>In computer science, it refers to solving a problem by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem …and so on… until we reach a problem that is small enough to be trivial to solve.</p>
-<p>This is often done by having a function invoke itself until the problem is trivial to solve without invoking itself.</p>
-<p>You can write all recursive functions iteratively (with loops). You will see this.</p>
-<p><strong>In general, if you can, write things with loops.</strong></p>
-<h2 id="1-factorial"><a class="header" href="#1-factorial">1. Factorial</a></h2>
-<p>One of the simplest recursive methods computes the factorial of a number, where given a number n, n factorial (usually written as n!) is computed as:</p>
-<p><code>n! = n × (n-1) × (n-2) ×.. × 1</code></p>
-<p>E.g:</p>
-<p><code>5! = 5 × 4 × 3 × 2 × 1 = 120</code></p>
-<p>NOTE: for those of you familiar with maths. <code>0! = 1</code> and this is normally the base case. We have ignored this and are stopping at 1.</p>
-<p>If we use computing speak and write this as a function <code>fact(n)</code>:</p>
-<pre><code># note this is not working code, just more familiar notation
-fact(n) = n * (n-1) * ... * 1
-</code></pre>
-<p>E.g:</p>
-<pre><code>fact(5) = 5 * (5-1) * ... * 1 = 5*4*3*2*1 = 120
-</code></pre>
-<p>Which we could choose to implement in python write using a <code>for</code> loop.</p>
-<pre><code class="language-python">def fact(n):
-  total = 1
-  for i in range(1, n+1):
-    total = total * i
-  return total
-
-print(fact(5)) # prints 120 = 5*4*3*2*1
-</code></pre>
-<p>If we look carefully at</p>
-<pre><code>fact(n) = n * (n-1) * ... * 1
-</code></pre>
-<p>we will notice something seemingly unremarkable, but it has deep consequences!</p>
-<pre><code>fact(5) = 5*4*3*2*1
-</code></pre>
-<p>Take a look at</p>
-<pre><code>4*3*2*1
-</code></pre>
-<p>this is also <code>fact(4)</code>, therefore we can rewrite <code>fact(5)</code> as follows:</p>
-<pre><code>fact(5) = 5*fact(4)
-</code></pre>
-<p>We now have a function defined in terms of itself!</p>
-<p>In general,</p>
-<pre><code>fact(n) = n*fact(n-1)
-Where, 
-fact(1) = 1
-</code></pre>
-<p>So, when we call <code>fact(5)</code> the following happens:</p>
-<pre><code>fact(5) = 5*fact(5-1)
-</code></pre>
-<p>which calls</p>
-<pre><code>fact(4) = 4*fact(4-1)
-</code></pre>
-<p>which calls</p>
-<pre><code>fact(3) = 3*fact(3-1)
-</code></pre>
-<p>which calls</p>
-<pre><code>fact(2) = 2*fact(1) 
-</code></pre>
-<p>which calls</p>
-<pre><code>fact(1)=1
-</code></pre>
-<p>We reach the easily evaluated case of <code>fact(1)</code></p>
-<p>We can then unwind all of this.</p>
-<pre><code>fact(1)=1
-</code></pre>
-<p>means that</p>
-<pre><code>fact(2) = 2*fact(1) = 2*1 = 2
-</code></pre>
-<p>which means</p>
-<pre><code>fact(3) = 3*fact(2) = 3*2 = 6
-</code></pre>
-<p>which means</p>
-<pre><code>fact(4) = 4*fact(3) = 4*6 = 24
-</code></pre>
-<p>and finally</p>
-<pre><code>fact(5) = 5*24 = 120
-</code></pre>
-<p><code>fact(1)</code> is known as the base case. This is normal a case we know how to evaluate easily. If you think about it, if we didn’t have a base case, we would have just kept on going!!!</p>
-<p>Written as a python program is simple. We just need to put in our general recursion and base case.</p>
-<pre><code>fact(n) = n*fact(n-1)
-Where, 
-fact(1) = 1
-</code></pre>
-<p>Which becomes</p>
-<pre><code class="language-python">def fact(n):
-  if n &lt; 2:
-    return 1 # return base case
-  return n*fact(n-1)
-
-print(fact(5)) # prints 120
-</code></pre>
-<p>Note that we could put in a float or a number less than 0 and get erroroneous answers, but for ease of reading we assume whole numbers of 0 and above.</p>
-<p>You can visualise what is happening on <a href="https://pythontutor.com/">Python Tutor</a>. Paste in the code and call <code>fact(4)</code> which will return <code>24</code>.</p>
-<h2 id="2-summing-a-list-of-numbers"><a class="header" href="#2-summing-a-list-of-numbers">2. Summing a List of Numbers</a></h2>
-<p>We can also consider summing a list of numbers, e.g. <code>5,4,2,6</code>.</p>
-<p>Let’s just define a function called <code>sum_list()</code> that takes a list of numbers and adds them up.</p>
-<p>Then by definition of additon.</p>
-<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
-</code></pre>
-<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
-             = 3 + 4 + sum_list([9])
-             = 3 + 4 + 9 + sum_list([])
-             = 3 + 4 + 9 + 0 = 16
-</code></pre>
-<p>Here we can clearly see the base case is the sum of an empty list, which is just <code>0</code>. i.e. <code>sum_list([]) = 0</code>.</p>
-<p>In general,</p>
-<pre><code>sum_list(number_list) = item_one + sum_list(rest_of_list)
-Where,
-sum_list(empty_list) = 0
-
-</code></pre>
-<pre><code class="language-python">def sum_list(num_list):
-  # test for base case
-  if len(num_list) == 0:
-    return 0
-  # return head + sum of rest of list
-  return num_list[0] + sum_list(num_list[1:])
-
-print(sum_list([3,4,9])) # prints 16
-</code></pre>
-<p>To me that is pretty darn beautiful!</p>
-<p>Of course you can just use a loop.</p>
-<pre><code class="language-python">def sum_list(num_list):
-  total = 0
-  for num in num_list:
-    total += num
-  return total
-
-print(sum_list([3,4,9])) # prints 16
-</code></pre>
-<h2 id="3-fibonacci-numbers"><a class="header" href="#3-fibonacci-numbers">3. Fibonacci Numbers</a></h2>
-<p>No introduction to recursion would be complete without a look at the Fibonacci numbers.</p>
-<p>These are a sequence of numbers that you get by adding the previous two numbers of the sequence. You start with 1 and 1.</p>
-<pre><code>1,1                # add 1 and 1
-1,1,2              # add 1 and 2
-1,1,2,3            # add 2 and 3
-1,1,2,3,5          # add 3 and 5
-etc...
-1,1,2,3,5,8,13,21,34
-</code></pre>
-<p>If you define the nth fibonacci number of the sequence as <code>fib(n)</code> then</p>
-<pre><code># the next number is the sum of the previous 2 in the sequence!
-fib(n) = fib(n-1) + fib(n-2)
-where,
-fib(0) = 1 and fib(1) = 1
-</code></pre>
-<p>Here we have the recursive formula and the two base cases <code>fib(0)</code> and <code>fib(1)</code>.</p>
-<p>We can easily put this into python.</p>
-<pre><code class="language-python">def fib(n):
-  if n &lt; 2:
-    return 1
-
-  return fib(n-1) + fib(n-2)
-
-# Two ways of printing the first 6 terms
-for n in range(6):
-  print(f"fib({n}) = {fib(n)}")
-# prints 
-# fib(0) = 1
-# fib(1) = 1
-# fib(2) = 2
-# fib(3) = 3
-# fib(4) = 5
-# fib(5) = 8
-
-print([fib(n) for n in range(6)]) # prints [1,1,2,3,5,8]
-</code></pre>
-<p>I recommend that you look at this in <a href="https://pythontutor.com/">Python Tutor</a> to see an animated version of what is happening.</p>
-<h1 id="4-why-bother"><a class="header" href="#4-why-bother">4. Why Bother?</a></h1>
-<p>You can write all recursive methods iteratively (with loops), but:</p>
-<ul>
-<li>it does require you to track the information</li>
-<li>sometimes it is just a lot easier to solve a problem recursively.</li>
-</ul>
-<p>You'll see a lovely example of this in the exercise for the lesson on Memoization.</p>
-<p><strong>In general, if you can, write things with loops.</strong></p>
-<hr />
-<h1 id="task-"><a class="header" href="#task-">===TASK ===</a></h1>
-<p>Create the functions <code>string_list_concat()</code> and <code>string_list_concat_with_space()</code> so that it takes a list of strings as input and concatenates (joins) them into one string as per the function docstring.</p>
-<p><strong>YOUR FUNCTION SHOULD USE RECURSION</strong>.</p>
-<p>HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.</p>
-<p>Copy and paste the following into a new Python file to get started.</p>
-<pre><code class="language-python">def string_list_concat(string_list):
-  """ Concatenates a list of strings into a single string
-  eg. ["This", "is", "a", "list", "of", "strings"] 
-  returns
-  "Thisisalistofstrings"
-  """
-  pass
-
-def string_list_concat_with_space(string_list):
-  """ Concatenates a list of strings into a single string
-  eg. ["This", "is", "a", "list", "of", "strings"] 
-  returns
-  "This is a list of strings"
-  """
-  pass
-
-if __name__ == "__main__":
-  str_list = ["This", "is", "a", "list", "of", "strings"]
-  print(string_list_concat(str_list)) # prints the return value of "Thisisalistofstrings"
-  print(string_list_concat_with_space(str_list)) # prints the return value of "This is a list of strings"
-</code></pre>
-<hr />
-<div style="break-before: page; page-break-before: always;"></div><h1 id="memoization"><a class="header" href="#memoization">Memoization</a></h1>
-<p>We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.</p>
-<p>There are two ways of doing this.</p>
-<p>One is simply the bottom-up approach. Instead of writing recursively, we just write this with a loop.</p>
-<p>The other is by making recursion more efficient.</p>
-<p>Sometimes a recursive algorithm is just easier to write, so looking for improvements on speed and memory are important.</p>
-<p>To demonstrate this, try the following:</p>
-<pre><code class="language-python">import timeit
-
-def fib(n):
-  if n &lt; 2:
-    return 1
-
-  return fib(n-1) + fib(n-2)
-
-start_time = timeit.default_timer()
-# call the function
-fib(35)
-end_time = timeit.default_timer()
-
-print(end_time - start_time) # You will get about 5 seconds for this. That is slow!!!
-</code></pre>
-<p>You will get about 5 seconds for this. That is slow!!!</p>
-<pre><code class="language-python">import timeit
-
-def fib_loop(n):
-  if n &lt; 2:
-    return 1
-    
-  fib0 = 1
-  fib1 = 1
-  while n &gt; 2:
-    temp = fib1
-    fib1 = fib1 + fib0
-    fib0 = temp
-    n -= 1
-  return fib1
-
-start_time = timeit.default_timer()
-# call the function
-fib_loop(35)
-end_time = timeit.default_timer()
-
-print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
-</code></pre>
-<p>You will get a fraction of a second for this. That is much faster!!!</p>
-<p>In fact as soon as you go beyond about 36 it starts to take a long long time.</p>
-<p>This is the essence of something called computational efficiency. Sometimes our algorithms are just plain bad and slow!</p>
-<p>It doesn't matter if we have the worlds fastest machine, in some cases, it just won't complete.</p>
-<h2 id="what-is-going-on"><a class="header" href="#what-is-going-on">What is Going On?</a></h2>
-<p>The recursive approach continues to call the function until it hits a base case. In the cases of the fibonacci, this is actually a tree of function calls.</p>
-<p><img src="unit_8/assets/fib_call_tree.png" alt="Fib Tree" /></p>
-<p>What you should notice is that there are multiple calls to the <code>fib()</code> function for <code>fib(2)</code>, <code>fib(1)</code> and <code>fib(0)</code>. This takes time.</p>
-<p>The key to making this faster is that when we make a call to a function with a given value, e.g. <code>fib(1)</code>, we store the result in a dictionary and then when we try to call it again, instead of using recursion, we just look up the result in the dictionary.</p>
-<p><img src="unit_8/assets/fib_call_tree_pruned.png" alt="Fib Tree Pruned" /></p>
-<p>I would read the following article for a more in depth explanation.</p>
-<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
-<h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
-<p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
-<p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
-<pre><code class="language-python">import timeit
-
-def fib_memo(n, memo):
-  # if not seen add to dictionary
-  if not n in memo.keys():
-    # add unseen to dictionary
-    if n &lt; 2:
-      memo[n] = 1
-    else:
-      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
-  
-  return memo[n]
-
-fib_nums = {}
-start_time = timeit.default_timer()
-# call the function
-fib_memo(35, fib_nums)
-end_time = timeit.default_timer()
-
-print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
-</code></pre>
-<h2 id="analysing-all-3-approaches"><a class="header" href="#analysing-all-3-approaches">Analysing all 3 Approaches</a></h2>
-<p>The program below will output the following plot using Python's plotting library matplotlib.</p>
-<p><img src="unit_8/assets/approaches_analysed.png" alt="Analysis Approaches" /></p>
-<p>You can clearly see here that the the recursive approach is very poor after only 36.</p>
-<p>Thus, you can use the other approaches to generate much much larger Fibonacci numbers.</p>
-<pre><code class="language-python">import timeit
-import matplotlib.pyplot as plt
-
-def fib(n):
-  if n &lt; 2:
-    return 1
-
-  return fib(n-1) + fib(n-2)
-
-def fib_loop(n):
-  if n &lt; 2:
-    return 1
-    
-  fib0 = 1
-  fib1 = 1
-  while n &gt; 2:
-    temp = fib1
-    fib1 = fib1 + fib0
-    fib0 = temp
-    n -= 1
-  return fib1
-
-def fib_memo(n, memo):
-  # if not seen add to dictionary
-  if not n in memo.keys():
-    # add unseen to dictionary
-    if n &lt; 2:
-      memo[n] = 1
-    else:
-      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
-  
-  return memo[n]
-
-def time_function(func, n, memo=None):
-  start_time = timeit.default_timer()
-  if not memo == None:
-    func(n, memo)
-  else:
-    func(n)  
-  end_time = timeit.default_timer()
-  return end_time - start_time
-
-
-fib_nums = {}
-cases = range(1,36)
-times_fib = []
-times_fib_loop = []
-times_fib_memo = []
-for n in cases:
-  print(f"Computing times for n={n}")
-  times_fib.append(time_function(fib, n))
-  times_fib_loop.append(time_function(fib_loop, n))
-  times_fib_memo.append(time_function(fib_memo, n, memo=fib_nums))
-
-plt.plot(cases, times_fib)
-plt.plot(cases, times_fib_loop)
-plt.plot(cases, times_fib_memo, '--')
-plt.xlabel("Fib Number (n)")
-plt.ylabel("Time (s)")
-plt.legend(["Fib Recursive", "Fib Loop", "Fib Recursive Memo"])
-plt.show()
-</code></pre>
-<h1 id="-task--40"><a class="header" href="#-task--40">=== TASK ===</a></h1>
-<p><strong>Please note that this is an advanced topic and you are by no means expected to be able to do this straight away. In fact you shouldn't worry if you can't complete it. If you are struggling then I would move on.</strong></p>
-<p>We have a grid. Your goal is to walk through the grid from start to finish by only moving right or down.</p>
-<p><img src="unit_8/assets/grid_walk.png" alt="Grid Walk" /></p>
-<p>How many paths are there from the start to the finish given that we can move right or down?</p>
-<p>For the two by two grid given in the example we have the following paths.</p>
-<pre><code>RRDD
-RDRD
-RDDR
-DRRD
-DRDR
-DDRR
-</code></pre>
-<p>To solve this we can turn to recursion.</p>
-<p>If we look at the number of paths at the end <code>(2,2)</code> we can note that they will actually be the sum of the number of paths to <code>(1,2)</code> and <code>(2,1)</code>.</p>
-<p>Similarly the number of paths from <code>(1,2)</code> are the sum of the number of paths to <code>(0,2)</code> and <code>(1,1)</code>.</p>
-<p>The number of paths on the edge, such as <code>(0,2)</code> are the just the number of paths from <code>(0,1)</code> (that is you can only get to <code>(0,2)</code> from <code>(0,1)</code>.</p>
-<p>Once we get back to the start <code>(0,0)</code> there is just 1 path, that is, the start.</p>
-<p>We actually have the following:</p>
-<pre><code>if we are not on an edge
-  no_paths(x,y) = no_paths(x-1,y) + no_paths(x,y-1)
-  
-if we are on an edge left x = 0
-  no_paths(0,y) = no_paths(0, y-1)
-  
-if we are on an edge left y = 0
-  no_paths(x,0) = no_paths(x-1, 0)
-  
-if we are at the start (0,0)
-  no_paths(0,0) = 1
-</code></pre>
-<p>We can now write this as a recursive function as follows:</p>
-<pre><code class="language-python">def no_paths(x,y):
-  if x == 0 and y == 0:
-    return 1
-  elif x == 0:
-    return no_paths(0, y-1)
-  elif y == 0:
-    return no_paths(x-1, 0)
-  else:
-    return no_paths(x-1, y) + no_paths(x, y-1)
-
-print(no_paths(1,1)) # prints 2
-print(no_paths(2,2)) # prints 6
-print(no_paths(1,2)) # prints 3
-</code></pre>
-<p>Copy and paste the following into a new Python file to get started.</p>
-<p>You need to fix the <code>paths_memo()</code> function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for <code>paths</code> will take a long time or never end.</p>
-<pre><code class="language-python">import timeit
-
-def no_paths(x,y):
-  if x == 0 and y == 0:
-    return 1
-  elif x == 0:
-    return no_paths(0, y-1)
-  elif y == 0:
-    return no_paths(x-1, 0)
-  else:
-    return no_paths(x-1, y) + no_paths(x, y-1)
-
-def no_paths_memo(x, y, memo):
-  pass
-
-
-if __name__ == "__main__":
-  # This times the paths method
-  start_time = timeit.default_timer()
-  # walk a grid 13 by 13. This takes approximately 2.5 seconds
-  print(f"Number of paths for a 13x13 grid is {no_paths(12,12)}")  
-  end_time = timeit.default_timer()
-  print(f"Time taken: {end_time - start_time}")
-  
-  # This times the paths_memo method
-  start_time = timeit.default_timer()
-  # walk a grid 13 by 13. This should take a fraction of a second
-  print(f"Number of paths for a 13x13 grid is {no_paths_memo(12,12, {})}")  
-  end_time = timeit.default_timer()
-  print(f"Time taken: {end_time - start_time}")
-</code></pre>
-<h1 id="references-16"><a class="header" href="#references-16">References</a></h1>
-<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="lambda-functions-map-and-filter"><a class="header" href="#lambda-functions-map-and-filter">Lambda Functions, Map and Filter</a></h1>
-<h2 id="1-lambda-functions"><a class="header" href="#1-lambda-functions">1. Lambda Functions</a></h2>
-<p>Sometimes it is useful to generate a small function on the fly. Lamda functions let us do this. We can also bind them to a variable.</p>
-<p>Consider the following code.</p>
-<pre><code class="language-python">def increment(x):
-  return x+1
-  
-print(increment(5)) # prints 6
-</code></pre>
-<p>We can also write this as a lambda function.</p>
-<pre><code class="language-python">increment = lambda x: x+1
-print(increment(5)) # prints 6
-</code></pre>
-<p>Notice how we have one <code>x</code> after the <code>lambda</code>, this is the function parameter. We then have the <code>return</code> value which is <code>x + 1</code>.</p>
-<p>We can also do this for functions with multiple parameters.</p>
-<pre><code class="language-python">def sum(x,y):
-  return x+y
-
-print(sum(5,9)) # prints 14
-</code></pre>
-<p>Can be written as a lambda function as follows.</p>
-<pre><code class="language-python">sum = lambda x,y: x+y
-print(sum(5,9)) # prints 14
-</code></pre>
-<p>One more simple example. Our <code>is_even()</code> function:</p>
-<pre><code class="language-python">def is_even(x):
-  return x % 2 == 0
-
-print(is_even(4)) # prints True
-print(is_even(5)) # prints False
-</code></pre>
-<p>This can be also be written as a lambda function.</p>
-<pre><code class="language-python">is_even = lambda x: x % 2 == 0
-print(is_even(4)) # prints True
-print(is_even(5)) # prints False
-</code></pre>
-<h2 id="2-map"><a class="header" href="#2-map">2. Map</a></h2>
-<p><code>map()</code> is an extremely useful function for working on lists.</p>
-<p>It takes two arguments, a function and an iterable (normally a list).</p>
-<h3 id="syntax"><a class="header" href="#syntax">Syntax</a></h3>
-<p><code>map(function, iterable)</code></p>
-<h3 id="parameter-values"><a class="header" href="#parameter-values">Parameter Values</a></h3>
-<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
-<tr><td>function</td><td>Required. The function to execute for each item</td></tr>
-<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
-</tbody></table>
-</div>
-<pre><code class="language-python">def is_even(x):
-  return x % 2 == 0
-
-even_nums = map(is_even, [1,2,3,6,26,73,25,99])
-# note that map returns a map object and to print we need to cast to a list.
-print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
-</code></pre>
-<p>It essentially applies the function to each item in the list and then returns a new mapped object of the results. To see the contents of this turn it into a <code>list</code>.</p>
-<p>Now we could have done this with a lambda function!</p>
-<pre><code class="language-python">even_nums = map(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
-# note that map returns a map object and to print we need to cast to a list.
-print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
-</code></pre>
-<p>Wow, so we just tested a list of numbers to see if they are even using a function that we created on the fly! Phew!</p>
-<p>If this seems abit out there (esoteric) it is because it is more advanced and creeping towards the weird and worderful world of functional programming.</p>
-<p>If you never use these techniques it really doesn't matter, you don't have to and you will still be a good programmer</p>
-<p>Here is another example of using <code>map()</code> on two lists.</p>
-<pre><code class="language-python">def add_item(x, y):
-    return x + y
-
-list1 = [1, 2, 3]
-list2 = [4, 5, 6]
-
-result = list(map(add_item, list1, list2))
-print(result)  # Output: [5, 7, 9]
-</code></pre>
-<p>Here we added each item of the <code>list1</code> and <code>list2</code> to get a new list of the added items.</p>
-<h2 id="filter"><a class="header" href="#filter">Filter</a></h2>
-<p><code>filter()</code> is another extremely useful function for working on lists.</p>
-<p>It takes two arguments, a function (must return a bool) and a list.</p>
-<h3 id="syntax-1"><a class="header" href="#syntax-1">Syntax</a></h3>
-<p><code>filter(function, iterables)</code></p>
-<h3 id="parameter-values-1"><a class="header" href="#parameter-values-1">Parameter Values</a></h3>
-<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
-<tr><td>function</td><td>Required. The function to execute for each item. Returns a bool</td></tr>
-<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
-</tbody></table>
-</div>
-<pre><code class="language-python">def is_even(x):
-  return x % 2 == 0
-
-even_nums = filter(is_even, [1,2,3,6,26,73,25,99])
-# note that filter returns a filter object and to print we need to cast to a list.
-print(list(even_nums)) # prints [2,6,26]
-</code></pre>
-<p>Again we could have done this with a lambda function!</p>
-<pre><code class="language-python">even_nums = filter(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
-# note that map returns a filter object and to print we need to cast to a list.
-print(list(even_nums)) # prints [2,6,26]
-</code></pre>
-<p>Again, really neat and pretty funky.</p>
-<p>We can also filter using multiple lists. Here we compare each item of <code>list1</code> and <code>list2</code>. We only keep items if the item in <code>list1</code> is bigger than the corresponding item in <code>list2</code>.</p>
-<pre><code class="language-python">def greater_than_filter(x, y):
-    return x &gt; y
-
-list1 = [3, 6, 1, 8, 5]
-list2 = [2, 5, 4, 7, 2]
-
-result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
-print(result)  # Output: [6, 8, 7]
-
-</code></pre>
-<p>As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into <strong>main.py</strong> to see the output.</p>
-<pre><code class="language-python">str_one = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
-
-# first we remove the brackets.
-str_one = str_one.replace("(", "")
-str_one = str_one.replace(")", "")
-
-# next create a list of words by splitting on " " (space)
-string_list = str_one.split(" ")
-
-# filter the strings. Keep those less that 5
-filtered_list = filter(lambda s: len(s) &lt; 5, string_list)
-
-# map the upper function over the list of filtered words
-upper_filtered_list = map(lambda s: s.upper(), filtered_list)
-
-# prints the final result, need to convert to a list
-print(list(upper_filtered_list))
-</code></pre>
-<p>and in one line...</p>
-<pre><code class="language-python">string_list = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
-
-upper_filtered_list = map(lambda s: s.upper(), filter(lambda s: len(s) &lt; 5, string_list.replace("(", "").replace(")", "").split(" "))) # note this is a single line
-
-print(list(upper_filtered_list))
-</code></pre>
-<p>Now although that it quite impressive, it lacks readability. If you saw this for the first time, you would have to spend time working out what it does.</p>
-<p>We won't do any more on this, but it is important to have seen them as they will appear when you see Python code.</p>
-<p>I wasn't taught them and for years I'd either just copy and paste or ignore them. Really you should know what a bit of code does.</p>
-<hr />
-<h1 id="-task--41"><a class="header" href="#-task--41">=== TASK ===</a></h1>
-<p>For a list of strings, filter out the strings that are odd in length and then reverse each of these strings and return the resulting list.</p>
-<p>You can reverse a string using:</p>
-<pre><code class="language-python">str_one = "test"
-print(str_one[::-1])
-</code></pre>
-<p>A function has been created for you that takes a string and returns a reversed string.</p>
-<p>You should update the <code>task_answer()</code> function so that it returns the correct list.</p>
-<p>Copy and paste the following into  a new Python file to get started.</p>
-<pre><code class="language-python">def reverse_string(str_to_reverse):
-  return str_to_reverse[::-1]
-
-def task_answer(string_list):
-  """ you should filter out odd length strings and reverse these here.
-  
-  return the result as a list """
-  pass
-
-if __name__ == "__main__":
-  str_list = ["this", "IS", "a", "list", "of", "a", "few", "strings"]
-  result = task_answer(str_list)
-  print(result) # should print ['a', 'a', 'wef', 'sgnirts']
-</code></pre>
-<hr />
 
                     </main>
 
