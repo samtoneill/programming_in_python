@@ -1,4 +1,4 @@
-# Memoization
+# Memoization (Advanced)
 
 We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.
 
