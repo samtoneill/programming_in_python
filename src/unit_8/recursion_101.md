@@ -265,7 +265,7 @@ Create the functions ``string_list_concat()`` and ``string_list_concat_with_spac
 
 HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.
 
-Copy the following into **main.py** to get started.
+Copy and paste the following into a new Python file to get started.
 
 ```python
 def string_list_concat(string_list):

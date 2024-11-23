@@ -1,10 +1,11 @@
-# Unit 7 - Decomposition, Abstraction, Recursion and Lambda (Advanced)
+# Unit 8 - Decomposition, Abstraction, Recursion and Lambda (Advanced)
 
-This unit is about advanced function concepts.
+This unit is about advanced function concepts. I would like you to have at least understood:
 
-These are not straight-forward and may take some time to understand. Please do not worry if these don't make sense at first. 
+- Decomposition and Abstraction
+- *args and **kwargs
 
-Remember you don't need to pass every single exercise or lesson to do well in this module.
+The rest are more difficult and may take some time to understand. Please do not worry if these don't make sense at first. 
 
 In this unit we will cover:
 

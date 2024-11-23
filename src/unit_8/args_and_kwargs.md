@@ -205,7 +205,7 @@ For example for ``James Marshall Hendrix`` it should return ``J.M.H``.
 
 Or, for John Ronald Reuel Tolkien it should return ``J.R.R.T`` (one ``*args`` to rule them all).
 
-Copy this code into **main.py** to get started.
+Copy this code into a new Python file to get started.
 
 ```python
 def initials(*args):

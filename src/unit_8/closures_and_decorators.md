@@ -575,7 +575,7 @@ It should work on any function with any number of arguments or keyword arguments
 
 Note you will need to look up how to get access to a functions name. You can read the following to help - [Function Name](https://thispointer.com/how-to-get-a-function-name-as-a-string-in-python/)
 
-The follwoing examples illustrate how the logger decorator should work. Currently the decorator does nothing but return the same function.
+The following examples illustrate how the logger decorator should work. Currently the decorator does nothing but return the same function.
 
 ## Example 1
 ```python
@@ -647,5 +647,78 @@ Calling the function...
 Ending logging...
 ```
 
+To get started copy and paste the following into a new Python file. Currently the ``logger`` function just returns the function undecorated.
+
+```python
+def logger(func):
+    # write your code here
+    return func
+
+@logger
+def funky_func(x, y, z=1):
+    print(x)
+    print(y)
+    print(z)
+
+@logger
+def add_three(x, y, z):
+    return x + y + z
+
+@logger
+def hello():
+    print("hello")
+
+@logger
+def test_keyword(a=1, b=2, c=3):
+    print(a + b + c)
+
+if __name__ == "__main__":
+    funky_func(3, 4, z=10)
+    print()
+    funky_func(3, 4)
+    print()
+    add_three(3, 4, 5)
+    print()
+    hello()
+    print()
+    test_keyword()
+```
+
+It should output the following if implemented correctly.
+
+```
+Logging function...
+The functions name is funky_func
+Calling the function...
+3
+4
+10
+Ending logging...
+
+Logging function...
+The functions name is funky_func
+Calling the function...
+3
+4
+1
+Ending logging...
+
+Logging function...
+The functions name is add_three
+Calling the function...
+Ending logging...
+
+Logging function...
+The functions name is hello
+Calling the function...
+hello
+Ending logging...
+
+Logging function...
+The functions name is test_keyword
+Calling the function...
+6
+Ending logging...
+```
 
 

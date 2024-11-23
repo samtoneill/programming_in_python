@@ -210,7 +210,7 @@ A function has been created for you that takes a string and returns a reversed s
 
 You should update the ``task_answer()`` function so that it returns the correct list.
 
-Copy the following into **main.py** to get started.
+Copy and paste the following into  a new Python file to get started.
 
 ```python
 def reverse_string(str_to_reverse):

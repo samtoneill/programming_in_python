@@ -201,7 +201,7 @@ You will note that there are specifications written for each of the functions.
 
 When decomposed properly, your main program should just be 3 lines long.
 
-Copy the following into **main.py** to get started. You can always delete the docstrings to make it easier to read your code.
+Copy the following into a new Python file to get started. You can always delete the docstrings to make it easier to read your code.
 
 ```python
 def is_palindrome(s):

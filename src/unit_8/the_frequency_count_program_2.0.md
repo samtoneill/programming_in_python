@@ -149,5 +149,3 @@ def frequency_count(num_list):
 ```
 
 I'll leave you to try and work this out, but the point again is that we don't care how it works, we just care it does! Black-box!
-
-To pass the tests paste the program given in **Decomposition with Functions** into **main.py**.

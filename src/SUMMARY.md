@@ -64,16 +64,15 @@
     - [Reading Files](./unit_7/reading_files.md)
     - [Writing to Files](./unit_7/writing_to_files.md)
     - [Serialisation with JSON](./unit_7/serialisation_with_json.md)
-<!--
-[Unit 7 - Decomposition, Abstraction, Recursion and Lambda (Advanced)](./unit_8/unit_8.md)
+- [Unit 8 - Decomposition, Abstraction, Recursion and Lambda (Advanced)](./unit_8/unit_8.md)
     - [Decomposition and Abstraction](./unit_8/decomposition_and_abstraction.md)
-    - [The Frequency Count Program 2](./unit_8/the_frequency_count_program_2.0.md)
+    - [The Frequency Count Program 2.0](./unit_8/the_frequency_count_program_2.0.md)
     - [args and kwargs](./unit_8/args_and_kwargs.md)
     - [Closures and Decorators](./unit_8/closures_and_decorators.md)
     - [Recursion 101](./unit_8/recursion_101.md)
     - [Memoization (Advanced)](./unit_8/memoization_advanced.md)
     - [Lambda Functions, Map and Filter](./unit_8/lambda_functions,_map_and_filter.md)
-
+<!--
 - [Unit 9 - Object Oriented Programming 1 (OOP)](./unit_9/unit_9.md)
     - [Classes, Methods and Objects](./unit_9/classes,_methods_and_objects.md)
     - [Constructors and Attributes](./unit_9/constructors_and_attributes.md)

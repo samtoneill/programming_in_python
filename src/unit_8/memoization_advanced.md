@@ -243,7 +243,7 @@ print(no_paths(2,2)) # prints 6
 print(no_paths(1,2)) # prints 3
 ```
 
-Copy and paste the following into **main.py** to get started.
+Copy and paste the following into a new Python file to get started.
 
 You need to fix the ``paths_memo()`` function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for ``paths`` will take a long time or never end.
 
