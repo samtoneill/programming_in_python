@@ -1,0 +1,435 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Memoization (Advanced) - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="memoization"><a class="header" href="#memoization">Memoization</a></h1>
+<p>We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.</p>
+<p>There are two ways of doing this.</p>
+<p>One is simply the bottom-up approach. Instead of writing recursively, we just write this with a loop.</p>
+<p>The other is by making recursion more efficient.</p>
+<p>Sometimes a recursive algorithm is just easier to write, so looking for improvements on speed and memory are important.</p>
+<p>To demonstrate this, try the following:</p>
+<pre><code class="language-python">import timeit
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+start_time = timeit.default_timer()
+# call the function
+fib(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get about 5 seconds for this. That is slow!!!
+</code></pre>
+<p>You will get about 5 seconds for this. That is slow!!!</p>
+<pre><code class="language-python">import timeit
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+start_time = timeit.default_timer()
+# call the function
+fib_loop(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<p>You will get a fraction of a second for this. That is much faster!!!</p>
+<p>In fact as soon as you go beyond about 36 it starts to take a long long time.</p>
+<p>This is the essence of something called computational efficiency. Sometimes our algorithms are just plain bad and slow!</p>
+<p>It doesn't matter if we have the worlds fastest machine, in some cases, it just won't complete.</p>
+<h2 id="what-is-going-on"><a class="header" href="#what-is-going-on">What is Going On?</a></h2>
+<p>The recursive approach continues to call the function until it hits a base case. In the cases of the fibonacci, this is actually a tree of function calls.</p>
+<p><img src="assets/fib_call_tree.png" alt="Fib Tree" /></p>
+<p>What you should notice is that there are multiple calls to the <code>fib()</code> function for <code>fib(2)</code>, <code>fib(1)</code> and <code>fib(0)</code>. This takes time.</p>
+<p>The key to making this faster is that when we make a call to a function with a given value, e.g. <code>fib(1)</code>, we store the result in a dictionary and then when we try to call it again, instead of using recursion, we just look up the result in the dictionary.</p>
+<p><img src="assets/fib_call_tree_pruned.png" alt="Fib Tree Pruned" /></p>
+<p>I would read the following article for a more in depth explanation.</p>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
+<h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
+<p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
+<p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
+<pre><code class="language-python">import timeit
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+fib_nums = {}
+start_time = timeit.default_timer()
+# call the function
+fib_memo(35, fib_nums)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<h2 id="analysing-all-3-approaches"><a class="header" href="#analysing-all-3-approaches">Analysing all 3 Approaches</a></h2>
+<p>The program below will output the following plot using Python's plotting library matplotlib.</p>
+<p><img src="assets/approaches_analysed.png" alt="Analysis Approaches" /></p>
+<p>You can clearly see here that the the recursive approach is very poor after only 36.</p>
+<p>Thus, you can use the other approaches to generate much much larger Fibonacci numbers.</p>
+<pre><code class="language-python">import timeit
+import matplotlib.pyplot as plt
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+def time_function(func, n, memo=None):
+  start_time = timeit.default_timer()
+  if not memo == None:
+    func(n, memo)
+  else:
+    func(n)  
+  end_time = timeit.default_timer()
+  return end_time - start_time
+
+
+fib_nums = {}
+cases = range(1,36)
+times_fib = []
+times_fib_loop = []
+times_fib_memo = []
+for n in cases:
+  print(f"Computing times for n={n}")
+  times_fib.append(time_function(fib, n))
+  times_fib_loop.append(time_function(fib_loop, n))
+  times_fib_memo.append(time_function(fib_memo, n, memo=fib_nums))
+
+plt.plot(cases, times_fib)
+plt.plot(cases, times_fib_loop)
+plt.plot(cases, times_fib_memo, '--')
+plt.xlabel("Fib Number (n)")
+plt.ylabel("Time (s)")
+plt.legend(["Fib Recursive", "Fib Loop", "Fib Recursive Memo"])
+plt.show()
+</code></pre>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p><strong>Please note that this is an advanced topic and you are by no means expected to be able to do this straight away. In fact you shouldn't worry if you can't complete it. If you are struggling then I would move on.</strong></p>
+<p>We have a grid. Your goal is to walk through the grid from start to finish by only moving right or down.</p>
+<p><img src="assets/grid_walk.png" alt="Grid Walk" /></p>
+<p>How many paths are there from the start to the finish given that we can move right or down?</p>
+<p>For the two by two grid given in the example we have the following paths.</p>
+<pre><code>RRDD
+RDRD
+RDDR
+DRRD
+DRDR
+DDRR
+</code></pre>
+<p>To solve this we can turn to recursion.</p>
+<p>If we look at the number of paths at the end <code>(2,2)</code> we can note that they will actually be the sum of the number of paths to <code>(1,2)</code> and <code>(2,1)</code>.</p>
+<p>Similarly the number of paths from <code>(1,2)</code> are the sum of the number of paths to <code>(0,2)</code> and <code>(1,1)</code>.</p>
+<p>The number of paths on the edge, such as <code>(0,2)</code> are the just the number of paths from <code>(0,1)</code> (that is you can only get to <code>(0,2)</code> from <code>(0,1)</code>.</p>
+<p>Once we get back to the start <code>(0,0)</code> there is just 1 path, that is, the start.</p>
+<p>We actually have the following:</p>
+<pre><code>if we are not on an edge
+  no_paths(x,y) = no_paths(x-1,y) + no_paths(x,y-1)
+  
+if we are on an edge left x = 0
+  no_paths(0,y) = no_paths(0, y-1)
+  
+if we are on an edge left y = 0
+  no_paths(x,0) = no_paths(x-1, 0)
+  
+if we are at the start (0,0)
+  no_paths(0,0) = 1
+</code></pre>
+<p>We can now write this as a recursive function as follows:</p>
+<pre><code class="language-python">def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+print(no_paths(1,1)) # prints 2
+print(no_paths(2,2)) # prints 6
+print(no_paths(1,2)) # prints 3
+</code></pre>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<p>You need to fix the <code>paths_memo()</code> function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for <code>paths</code> will take a long time or never end.</p>
+<pre><code class="language-python">import timeit
+
+def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+def no_paths_memo(x, y, memo):
+  pass
+
+
+if __name__ == "__main__":
+  # This times the paths method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This takes approximately 2.5 seconds
+  print(f"Number of paths for a 13x13 grid is {no_paths(12,12)}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+  
+  # This times the paths_memo method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This should take a fraction of a second
+  print(f"Number of paths for a 13x13 grid is {no_paths_memo(12,12, {})}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+</code></pre>
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_8/recursion_101.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_8/lambda_functions,_map_and_filter.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_8/recursion_101.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_8/lambda_functions,_map_and_filter.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

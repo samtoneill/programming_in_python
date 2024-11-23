@@ -6355,6 +6355,1691 @@ if __name__ == "__main__":
 </code></pre>
 <hr />
 <p><code>items.json</code> data from <a href="https://www.w3schools.com/python/python_json.asp">W3Schools</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="unit-8---decomposition-abstraction-recursion-and-lambda-advanced"><a class="header" href="#unit-8---decomposition-abstraction-recursion-and-lambda-advanced">Unit 8 - Decomposition, Abstraction, Recursion and Lambda (Advanced)</a></h1>
+<p>This unit is about advanced function concepts. I would like you to have at least understood:</p>
+<ul>
+<li>Decomposition and Abstraction</li>
+<li>*args and **kwargs</li>
+</ul>
+<p>The rest are more difficult and may take some time to understand. Please do not worry if these don't make sense at first.</p>
+<p>In this unit we will cover:</p>
+<ul>
+<li>Decomposition and Abstraction</li>
+<li>*args and **kwargs</li>
+<li>Decorators</li>
+<li>Recursion 101</li>
+<li>Memoization (Advanced)</li>
+<li>Lambda Functions, Map and Filter</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="decomposition-and-abstraction"><a class="header" href="#decomposition-and-abstraction">Decomposition and Abstraction</a></h1>
+<p>As well as this lesson, I also highly recommend you read the following - <a href="https://cs.stanford.edu/people/nick/py/python-style-decomposition.html">https://cs.stanford.edu/people/nick/py/python-style-decomposition.html</a></p>
+<hr />
+<p>The following definitions are given in [1] (see References).</p>
+<p><strong>Decompostion</strong> creates struture. It allows us to break a problem into parts that are reasonably self-contained and that may be reused in different settings.</p>
+<p>An analogy for this is a car. There are a number of different parts to a car that can be maintained separately. If the car breaks, we probably only have to fix one small part. The car is decomposed into many smaller parts.</p>
+<p><strong>Abstraction</strong> hides detail. It allows us to use a piece of code as if it were a black-box - that is, something whose interior details we cannot see, don't need to see and shouldn't even want to see.</p>
+<p>An analogy for this is also a car, this time though we don't care how the car works. We just need to know how to drive it, e.g. use a steering wheel, clutch, accelerator and brake.</p>
+<h2 id="1-decomposition-with-functions"><a class="header" href="#1-decomposition-with-functions">1. Decomposition with Functions</a></h2>
+<p>We will see other ways to decompose a program with modules and classes, but for now we will consider functions.</p>
+<p>Take the following program.</p>
+<pre><code class="language-python"># program to format a list of strings
+name_list = ["sam", "JOE", "Emily", "richard"]
+new_name_list = []
+# first change the name to lower case, then change the first character to upper
+for name in name_list:
+    lower_name = name.lower()
+    formatted_name = f"{lower_name[0].upper()}{lower_name[1:]}"
+    new_name_list.append(formatted_name)
+# print names
+for name, new_name in zip(name_list, new_name_list):
+    print(f"The formatted name for {name} is {new_name}.")
+# prints...
+# The formatted name for sam is Sam.
+# The formatted name for JOE is Joe.
+# The formatted name for Emily is Emily.
+# The formatted name for richard is Richard.
+</code></pre>
+<p>This is actually a series of jobs that get done.</p>
+<ol>
+<li>convert the list of strings to a list of lower case strings</li>
+<li>convert the list of lower case strings to a list with the inital capitalised</li>
+<li>print the formatted strings</li>
+</ol>
+<p>We can write this as a decomposed program using functions.</p>
+<pre><code class="language-python">def string_list_to_lower(items):
+    lower_items = []
+    for s in items:
+        lower_items.append(s.lower())
+    return lower_items
+
+def string_list_capitalise_initial(items):
+    lower_items = []
+    for s in items:
+        lower_items.append(f"{s[0].upper()}{s[1:]}")
+    return lower_items
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# convert the list of strings to a list of lower case strings
+lower_name_list = string_list_to_lower(name_list)
+# convert the list of lower case strings to a list with the inital capitalised
+formatted_list = string_list_capitalise_initial(lower_name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+</code></pre>
+<p>Now each of the functions is a smaller self-contained part, that could be reused in a different setting.</p>
+<p>Note that this is actually a <strong>larger program</strong>, decomposition doesn't necessarily mean that the program is smaller.</p>
+<p>It does though help with maintainability and seperation of concerns.</p>
+<p>Here is a version where the formatting is done in one function, but the function now does 2 things.</p>
+<pre><code class="language-python">def format_list(items):
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:].lower()}")
+    return formatted_items
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# format_strings
+formatted_list = format_list(name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+
+</code></pre>
+<p>And just for fun, here it is using list comprehension...</p>
+<pre><code class="language-python">def format_list(items):
+    return [f"{s[0].upper()}{s[1:].lower()}" for s in items]
+
+def print_formatted(items, formatted_items):
+    for s, format_s in zip(items, formatted_items):
+        print(f"The formatted name for {s} is {format_s}.")
+  
+# main program
+name_list = ["sam", "JOE", "Emily", "richard"]
+# format_strings
+formatted_list = format_list(name_list)
+# print the formatted strings
+print_formatted(name_list, formatted_list)
+</code></pre>
+<p>If you inspect all the main programs that use functions, you will see they are about 3-4 lines long and that it is easy to see which bit does what.</p>
+<p>Easier to test and easier to debug!</p>
+<h2 id="2-abstraction-with-functions"><a class="header" href="#2-abstraction-with-functions">2. Abstraction with Functions</a></h2>
+<p>Again, we will see other ways to abstract a program with modules and classes, but for now we will consider functions.</p>
+<p>The essence of abstraction is that you only need know what a function does, but not how it works.</p>
+<p>Take for example the following function.</p>
+<pre><code class="language-python">def string_list_capitalise_initial(items):
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:]}")
+    return formatted_items
+</code></pre>
+<p>I don't really care how it works, I care that I understand what it does and how to use it. Here it is written with a docstring.</p>
+<pre><code class="language-python">def string_list_capitalise_initial(items):
+    """ Takes a list of strings and Capitalises the first character.
+    e.g. ["test", "case"] -&gt; ["Test" "Case"]
+       ["heLLo", "WorLD"] -&gt; ["HeLLo", "WorLD"]
+    
+    Parameters
+    ----------
+    items: list
+      list of strings.
+    
+    Returns
+    -------
+    list:
+      list of transformed strings.
+    """
+    formatted_items = []
+    for s in items:
+        formatted_items.append(f"{s[0].upper()}{s[1:]}")
+    return formatted_items
+</code></pre>
+<p>In many cases this sort of docstring might be left out depending on the programmer; however it is clear <strong>what it does</strong> and <strong>how to use it</strong>. It is also important that the function name and parameters makes sense!</p>
+<p>The real point it I can use this function without looking at it's internal workings, it is a black-box!</p>
+<p>Ideally a function should <strong>do one thing only</strong>. This makes them easier to test and reuse. It’s hard to define a length restriction but going over 15 lines should make you pause and reflect.</p>
+<p>This is an example of something called the single-responsibility principle (SRP).</p>
+<hr />
+<h1 id="-task--37"><a class="header" href="#-task--37">=== TASK ===</a></h1>
+<p>Rewrite the code below so that it uses the functions specified in the remainder of the TASK.</p>
+<pre><code class="language-python"># main program
+# list of strings
+str_list = ["ABBA", "snake", "Peep", "this", "kayak"]
+pal_list = []
+for s in str_list:
+  lower_s = s.lower()
+  if len(lower_s) &gt; 1:
+    is_pal = True
+    start_index = 0
+    end_index = len(lower_s) - 1
+    while start_index &lt;= end_index and is_pal:
+      if not lower_s[start_index] == lower_s[end_index]:
+        is_pal = False
+      start_index += 1
+      end_index -= 1
+
+    if is_pal:
+      pal_list.append(s)
+
+print(pal_list) # prints ['ABBA', 'Peep', 'kayak']
+</code></pre>
+<p>You will note that there are specifications written for each of the functions.</p>
+<p>When decomposed properly, your main program should just be 3 lines long.</p>
+<p>Copy the following into a new Python file to get started. You can always delete the docstrings to make it easier to read your code.</p>
+<pre><code class="language-python">def is_palindrome(s):
+  """ Tests if a string is a palindrome, ignore upper/lower case
+
+  e.g. ABBA returns True
+  AbBa returns True
+  snake returns False
+
+  Parameters
+  ----------
+  s: str
+    String to test as palindrome
+
+  Returns
+  -------
+  bool:
+    Return True if s in a palindrome; False otherwise.
+  """
+  pass
+
+def filter_palindromes(items):
+  """ Filters a list for palindromes.
+
+  e.g. ["ABBA", "snake", "Peep", "this"] returns ["ABBA", "Peep"]
+
+  Parameters
+  ----------
+  items: list
+    List of strings.
+
+  Returns
+  -------
+  list:
+    Filtered list of palindromes
+  """
+  pass
+
+if __name__ == "__main__":
+  # main program when decomposed
+  str_list = ["ABBA", "snake", "Peep", "this"]
+  pal_list = filter_palindromes(str_list)
+  print(pal_list) # prints ['ABBA', 'Peep']
+</code></pre>
+<p>HINT: You should be calling the <code>is_palindrome()</code> function from inside the <code>filter_palindromes()</code> function.</p>
+<hr />
+<h1 id="references-15"><a class="header" href="#references-15">References</a></h1>
+<p>[1] Guttag, J.V. (2021) Introduction to Computation and Programming Using Python, third edition: With Application to Computational Modeling. The MIT Press.</p>
+<p>[2] https://cs.stanford.edu/people/nick/py/python-style-decomposition.html</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="mp-the-frequency-count-program-20"><a class="header" href="#mp-the-frequency-count-program-20">MP: The Frequency Count Program 2.0</a></h1>
+<p>Consider a similar program to the Frequency Count Program 1.0.</p>
+<pre><code class="language-python"># print the results with the dictionary sorted.
+
+number_list = []
+count_dict = {}
+input_string = input("Please enter a whole number: ")
+
+while input_string != "q":
+  number_list.append(int(input_string))
+  if int(input_string) in count_dict.keys():
+    count_dict[int(input_string)] += 1
+  else:
+    count_dict[int(input_string)] = 1
+  input_string = input("Please enter a whole number: ")
+
+# print out the count of the numbers
+print(f"The numbers seen were {number_list}")
+for key, value in sorted(count_dict.items()):
+  print(f"The count for {key} is: {value}")
+</code></pre>
+<p>For example, the program will work as follows:</p>
+<pre><code>Please enter a whole number: 3
+Please enter a whole number: 5
+Please enter a whole number: 2
+Please enter a whole number: 6
+Please enter a whole number: 7
+Please enter a whole number: 1
+Please enter a whole number: 10
+Please enter a whole number: 63
+Please enter a whole number: q
+The numbers seen were [3, 5, 2, 6, 7, 1, 10, 63]
+The count for 1 is: 1
+The count for 2 is: 1
+The count for 3 is: 1
+The count for 5 is: 1
+The count for 6 is: 1
+The count for 7 is: 1
+The count for 10 is: 1
+The count for 63 is: 1
+</code></pre>
+<h2 id="decomposition"><a class="header" href="#decomposition">Decomposition</a></h2>
+<p>We can reorder this program to do the three tasks separately.</p>
+<ol>
+<li>Collect the numbers</li>
+<li>Do the counting</li>
+<li>Print out to the count of the numbers to the user</li>
+</ol>
+<pre><code class="language-python"># print the results with the dictionary sorted.
+
+# collect the numbers
+number_list = []
+input_string = input("Please enter a whole number: ")
+
+while input_string != "q":
+  number_list.append(int(input_string))
+  input_string = input("Please enter a whole number: ")
+
+# do the counting
+count_dict = {}
+for num in number_list:
+  if num in count_dict.keys():
+    count_dict[num] += 1
+  else:
+    count_dict[num] = 1
+
+# print out the count of the numbers
+print(f"The numbers seen were {number_list}")
+for key, value in sorted(count_dict.items()):
+  print(f"The count for {key} is: {value}")
+
+</code></pre>
+<p>This program now has three distinct parts. That is, it has been decomposed into three separate parts.</p>
+<p>We can now go further and wrap each of these parts in a function.</p>
+<h3 id="decompostion-with-functions"><a class="header" href="#decompostion-with-functions">Decompostion with Functions</a></h3>
+<pre><code class="language-python">def get_numbers():
+  """ Get a sequence of numbers from the user """
+  number_list = []
+  input_string = input("Please enter a whole number: ")
+
+  while input_string != "q":
+    number_list.append(int(input_string))
+    input_string = input("Please enter a whole number: ")
+
+  return number_list
+
+def frequency_count(num_list):
+  """ Count the frequency of the numbers """
+  count_dict = {}
+  for num in num_list:
+    if num in count_dict.keys():
+      count_dict[num] += 1
+    else:
+      count_dict[num] = 1
+
+  return count_dict
+
+def print_frequency_count(count_dict):
+  """Print out the count of the numbers"""
+  for key, value in sorted(count_dict.items()):
+    print(f"The count for {key} is: {value}")
+
+def main():
+  number_list = get_numbers() # get numbers from user
+  freq_count_dict = frequency_count(number_list) # get freq count
+  print(f"The numbers seen were {number_list}")
+  print_frequency_count(freq_count_dict) # print feedback
+
+if __name__ == '__main__':
+  main()
+</code></pre>
+<p>You can see here that we now have three functions that have the responsibility for single parts of our program. These are then called in sequence by the <code>main()</code> function.</p>
+<ol>
+<li><code>get_numbers()</code> returns the numbers entered by the user</li>
+<li><code>frequency_count()</code> takes in a list of numbers and counts the frequency. Returns a dictionary.</li>
+<li><code>print_frequency_count()</code> takes in a dictionary containing the frequency count. Prints out the frequency count to the terminal.</li>
+</ol>
+<h2 id="abstraction"><a class="header" href="#abstraction">Abstraction</a></h2>
+<p>This is now much more manageable and I don't care how these functions work, just that they do! You could replace any of these functions with something that has the same inputs and outputs and the <code>main()</code> program would still work.</p>
+<p>Here is an example.</p>
+<pre><code class="language-python">def get_numbers():
+  return [1,1,1,2,2,4,5,7,35]
+</code></pre>
+<p>The whole program will still work even though we changed <code>get_numbers()</code>. This is because it still just returns a list of numbers. This is the essence of abstraction. Functions can be treated as black-boxes.</p>
+<p>We can even replace <code>frequency_count()</code> with dictionary comprehension using a list method and some set magic.</p>
+<pre><code class="language-python">def frequency_count(num_list):
+  return {item:num_list.count(item) for item in set(num_list)}
+</code></pre>
+<p>I'll leave you to try and work this out, but the point again is that we don't care how it works, we just care it does! Black-box!</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="args-and-kwargs"><a class="header" href="#args-and-kwargs">*args and **kwargs</a></h1>
+<p>This lesson will explain what <code>*args</code> and <code>**kwargs</code> are in Python.</p>
+<h1 id="1-args"><a class="header" href="#1-args">1. *args</a></h1>
+<p>Let's consider the following function.</p>
+<pre><code class="language-python">def mul(x, y):
+  return x * y
+</code></pre>
+<p>This is a simple enough function that takes in two numbers. However, what if you would like a function that can multiply any number of numbers. e.g. <code>3 * 4 * 5 * 6</code></p>
+<p>One way of doing this is with a list.</p>
+<pre><code class="language-python">def mul(num_list):
+  total = 1
+  for num in num_list:
+    total *= num    # multiply total by num
+  return total
+
+list_of_nums = [3,4,5,6]
+print(mul(list_of_nums)) # prints 360
+</code></pre>
+<p>This though requires that we create and pass a list of numbers, we can do it another way using <code>*args</code>.</p>
+<pre><code class="language-python">def mul(*args):
+  total = 1
+  for num in args:
+    total *= num
+  return total
+
+print(mul(3,4,5)) # prints 60
+print(mul(3,4,5,6)) # prints 360
+</code></pre>
+<p>Here we use <code>*args</code> to represent any number of positional arguments. These get packed into what is known as an iterable (in this case it is a tuple) which we can then loop over. The <code>*</code> operator in front of args is known as the <strong>unpacking operator</strong>.</p>
+<p>Note that <code>args</code> is just a name, we could call this something else like <code>numbers</code>.</p>
+<p>For example:</p>
+<pre><code class="language-python">def mul(*numbers):
+  total = 1
+  for num in numbers:
+    total *= num
+  return total
+
+print(mul(3,4,5)) # prints 60
+print(mul(3,4,5,6)) # prints 360
+</code></pre>
+<p>However, it is convention to use <code>args</code>, other programmers will understand better if you stick to this convention!</p>
+<p>Here is another example that finds the maximum from a number of numbers.</p>
+<pre><code class="language-python">def maximum(*args):
+  # set current max to first item in args
+  current_max = args[0]
+  # iterate over the rest of args
+  for x in args[1:]:
+    if x &gt; current_max:
+      current_max = x
+  return current_max
+
+print(max(1,4,2,7,4)) # prints 7
+print(max(1, 4)) # prints 4
+</code></pre>
+<h1 id="2-kwargs"><a class="header" href="#2-kwargs">2. **kwargs</a></h1>
+<p><code>**kwargs</code> is very similar to <code>*args</code> but instead of being positional arguments, it takes in keyword (named) arguments.</p>
+<p><code>**kwargs</code> will be stored in a dictionary. So you can iterate over the <code>keys()</code>, <code>values()</code> or both using <code>items()</code>.</p>
+<p>In the example below we iterate over the values. In this case the price of each item.</p>
+<pre><code class="language-python">def bill(**kwargs):
+  total = 0
+  for price in kwargs.values():
+    total += price
+  return total
+
+print(bill(bread=5, milk=1.5, orange_juice=1)) # prints 
+print(bill(banana=3, pasta=3))
+print(bill(bread=5, pasta=3, orange_juice=1, milk=1.5))
+</code></pre>
+<p>In the next example we iterate over both the item and the price using the <code>items()</code> method. Note we have renamed the keyword arguments in the function as <code>bill_items</code>. Again we can call it what we want, we just need to put the <code>**</code> unpacking operator in front.</p>
+<pre><code class="language-python">def bill(**bill_items):
+  total = 0
+  for key, value in bill_items.items():
+    print(f"Adding {key} at price {value}")
+    total += value
+  return total
+
+print(bill(bread=5, milk=1.5, orange_juic=1))
+print(bill(banana=3, pasta=3))
+print(bill(bread=5, pasta=3, orange_juice=1, milk=1.5))
+
+# prints ....
+# Adding bread at price 5
+# Adding milk at price 1.5
+# Adding orange_juic at price 1
+# 7.5
+# Adding banana at price 3
+# Adding pasta at price 3
+# 6
+# Adding bread at price 5
+# Adding pasta at price 3
+# Adding orange_juice at price 1
+# Adding milk at price 1.5
+# 10.5
+</code></pre>
+<p>Again, it is convention to use <code>kwargs</code>, so stick to that.</p>
+<h1 id="3-combining-args-and-kwargs"><a class="header" href="#3-combining-args-and-kwargs">3. Combining *args and **kwargs</a></h1>
+<p>We won't labour on this point, but you can use both in a function, but you need to get the order correct.</p>
+<p>Normally we have that positional arguments come before keyword arguments. e.g.</p>
+<pre><code class="language-python">def my_func(x,y,z=10):
+  pass
+</code></pre>
+<p>For <code>*args</code> and <code>**kwargs**</code>, <code>*args</code> must come after any positional arguments and <code>**kwargs</code> before any keyword arguments.</p>
+<p>However, I would just stick to this order which is common practice:</p>
+<ol>
+<li>Positional Arguments</li>
+<li>Keyword Arguments</li>
+<li><code>*args</code> arguments</li>
+<li><code>**kwargs</code> arguments</li>
+</ol>
+<p>Here are some example function definitions that work and don't work. Try copying them into <strong>main.py</strong> and running.</p>
+<h2 id="31-correct-usage"><a class="header" href="#31-correct-usage">3.1 Correct Usage</a></h2>
+<pre><code class="language-python"># This is fine
+def my_func(x, y, *args, **kwargs):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is fine
+def my_func(x, y, *args):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is fine
+def my_func(x, y, **kwargs):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is fine, we now include a keyword argument z
+def my_func(x, y, z=10 *args, **kwargs):
+    pass
+</code></pre>
+<h2 id="32-incorrect-usage"><a class="header" href="#32-incorrect-usage">3.2 Incorrect Usage</a></h2>
+<pre><code class="language-python"># This is NOT fine, *args before **kwargs
+def my_func(x, y, **kwargs, *args):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is NOT fine, *args before **kwargs
+def my_func(x, y, z=10, **kwargs, *args):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is NOT fine, positional arguments come before *args and **kwargs
+def my_func(*args, **kwargs, x, y)):
+    pass
+</code></pre>
+<pre><code class="language-python"># This is NOT fine, keyword arguments come before *args and **kwargs
+def my_func(x, y, *args, **kwargs, z=10):
+  pass
+</code></pre>
+<hr />
+<h1 id="-task--38"><a class="header" href="#-task--38">=== TASK ===</a></h1>
+<p>Create a function called initials that takes in a persons names and then returns the initials. You should pass the names using <code>*args</code>.</p>
+<p>For example for <code>James Marshall Hendrix</code> it should return <code>J.M.H</code>.</p>
+<p>Or, for John Ronald Reuel Tolkien it should return <code>J.R.R.T</code> (one <code>*args</code> to rule them all).</p>
+<p>Copy this code into a new Python file to get started.</p>
+<pre><code class="language-python">def initials(*args):
+  pass
+
+if __name__ == "__main__":
+  print(initials("James", "Marshall", "Hendrix")) # should print the return value of "J.M.H"
+  print(initials("John", "Ronald", "Reuel", "Tolkien")) # should print the return value of "J.R.R.T"
+  
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="closures-and-decorators-advanced"><a class="header" href="#closures-and-decorators-advanced">Closures and Decorators (Advanced)</a></h1>
+<p>Please note that this is a long lesson because there are a lot of details that you need to understand
+closures and decorators.</p>
+<p>In this lesson we will learn about:</p>
+<ul>
+<li>Global variables</li>
+<li>Nested functions</li>
+<li>Nonlocal variables</li>
+<li>Higher order functions</li>
+<li>Closures</li>
+<li>Decorated functions</li>
+</ul>
+<h2 id="1-closures"><a class="header" href="#1-closures">1. Closures</a></h2>
+<h3 id="11-global-variables"><a class="header" href="#11-global-variables">1.1 Global Variables</a></h3>
+<p>I have deliberately not introduced <code>global</code> variables until now because in 99.9% of time if you are using a global variable you have designed your program badly.</p>
+<p>I am introducing them so that we will understand <code>nonlocal</code> variables in a couple of sections.</p>
+<p>Consider the following code,</p>
+<pre><code class="language-python">def add_five(x):
+    x = x + 5
+    print(f"Value of x in add_five() is {x}")
+
+x = 10
+print(f"Value of x before add_five() is {x}")
+add_five(x)
+print(f"Value of x after add_five() is {x}")
+</code></pre>
+<p>will output:</p>
+<pre><code>Value of x before add_five() is 10
+Value of x in add_five() is 15
+Value of x after add_five() is 10
+</code></pre>
+<p>This is because the <code>x</code> in <code>add_five()</code> is local to the function <code>add_five()</code>. Modifying it does not change the <code>x</code> defined in the global scope (outside the function).</p>
+<p>We can alter this by adding the <code>global</code> keyword in front of <code>x</code> in the function and not passing it as a parameter as follows:</p>
+<pre><code class="language-python">def add_five():
+    global x
+    x = x + 5
+    print(f"Value of x in add_five() is {x}")
+
+x = 10
+print(f"Value of x before add_five() is {x}")
+add_five()
+print(f"Value of x after add_five() is {x}")
+</code></pre>
+<p>The output now is:</p>
+<pre><code>Value of x before add_five() is 10
+Value of x in add_five() is 15
+Value of x after add_five() is 15
+</code></pre>
+<p>Now we are modifying the <code>global</code> variable <code>x</code>, it does not belong to the scope of the <code>add_five()</code> function.</p>
+<h3 id="12-nested-functions"><a class="header" href="#12-nested-functions">1.2 Nested Functions</a></h3>
+<p>Python allows you to nest a function within a function. Here is an example.</p>
+<pre><code class="language-python">def outer():
+    
+    print("Hi I am in the outer function")
+    
+    def inner():
+        print("Hi I am in the inner function")
+    
+    # make a call to the inner function
+    inner()
+    print("Hi I am again in the outer function")
+
+outer()
+</code></pre>
+<p>This will print out the following:</p>
+<pre><code>Hi I am in the outer function
+Hi I am in the inner function
+Hi I am in again in the outer function
+</code></pre>
+<h3 id="13-nonlocal-variables"><a class="header" href="#13-nonlocal-variables">1.3 Nonlocal variables</a></h3>
+<p>A <code>nonlocal</code> variable works very much like a global variable, but it is restricted to the scope of the outer function.</p>
+<p>Consider the following example,</p>
+<pre><code class="language-python">def outer():
+    x = 10
+    print(f"Hi I am in the outer function, the value of x is {x}")
+    
+    def inner():
+        print(f"Hi I am in the inner function, the value of x is {x}")
+    
+    # make a call to the inner function
+    inner()
+    print(f"Hi I am again in the outer function, the value of x is {x}")
+
+outer()
+</code></pre>
+<p>this will result in,</p>
+<pre><code>Hi I am in the outer function, the value of x is 10
+Hi I am in the inner function, the value of x is 10
+Hi I am in again in the outer function, the value of x is 10
+</code></pre>
+<p>as the <code>inner()</code> function has access to the <code>x</code> defined in the scope of the <code>outer()</code> function.</p>
+<p>Now consider the following example,</p>
+<pre><code class="language-python">def outer():
+    x = 10
+    print(f"Hi I am in the outer function, the value of x is {x}")
+    
+    def inner():
+        x = 15
+        print(f"Hi I am in the inner function, the value of x is {x}")
+    
+    # make a call to the inner function
+    inner()
+    print(f"Hi I am again in the outer function, the value of x is {x}")
+
+outer()
+</code></pre>
+<p>this prints out the following:</p>
+<pre><code>Hi I am in the outer function, the value of x is 10
+Hi I am in the inner function, the value of x is 15
+Hi I am in again in the outer function, the value of x is 10
+</code></pre>
+<p>Notice how once the <code>inner()</code> function had ended, the value of <code>x</code> is <code>10</code>, this is because the <code>x</code> that is defined at the beginning of <code>outer()</code> is not the same as the one that is used at the beginning of <code>inner()</code>.</p>
+<p>They are different, when we ran the code <code>x = 15</code> it defined a new <code>x</code> in the scope of <code>inner()</code>.</p>
+<p>Now consider the following:</p>
+<pre><code class="language-python">def outer():
+    x = 10
+    print(f"Hi I am in the outer function, the value of x is {x}")
+    
+    def inner():
+        nonlocal x 
+        x = 15
+        print(f"Hi I am in the inner function, the value of x is {x}")
+    
+    # make a call to the inner function
+    inner()
+    print(f"Hi I am again in the outer function, the value of x is {x}")
+
+outer()
+</code></pre>
+<p>Here we use the <code>nonlocal</code> keyword to let the <code>inner()</code> function know that we are working with the <code>x</code> that belongs to the <code>outer()</code> function.</p>
+<p>The output is,</p>
+<pre><code>Hi I am in the outer function, the value of x is 10
+Hi I am in the inner function, the value of x is 15
+Hi I am in again in the outer function, the value of x is 15
+</code></pre>
+<p>and you can see that we actually changed the value of the <code>x</code> belonging to <code>outer()</code>.</p>
+<h4 id="131-being-more-explicit"><a class="header" href="#131-being-more-explicit">1.3.1 Being More Explicit</a></h4>
+<p>We can be more explicit by using the outer function name when declaring our <code>x</code> variable.</p>
+<p>For example,</p>
+<pre><code class="language-python">def outer():
+    # declare the variable using the function name.
+    outer.x = 10
+    print(f"Hi I am in the outer function, the value of x is {outer.x}")
+    
+    def inner():
+        x = 15
+        print(f"Hi I am in the inner function, the value of x belonging to inner is {x}")
+        print(f"Hi I am in the inner function, the value of x belonging to outer is {outer.x}")
+    
+    # make a call to the inner function
+    inner()
+    print(f"Hi I am again in the outer function, the value of x is {outer.x}")
+
+outer()
+</code></pre>
+<p>will print out:</p>
+<pre><code>Hi I am in the outer function, the value of x is 10
+Hi I am in the inner function, the value of x belonging to inner is 15
+Hi I am in the inner function, the value of x belonging to outer is 10
+Hi I am in again in the outer function, the value of x is 10
+</code></pre>
+<p>Now it is clear that the inner function is not overwriting the value of <code>outer.x</code>, but we can still access it within the inner function.</p>
+<p>We could of course overwrite <code>outer.x</code> from within the inner function:</p>
+<pre><code class="language-python">def outer():
+    # declare the variable using the function name.
+    outer.x = 10
+    print(f"Hi I am in the outer function, the value of x is {outer.x}")
+    
+    def inner():
+        outer.x = 15
+        print(f"Hi I am in the inner function, the value of x is {outer.x}")
+    
+    # make a call to the inner function
+    inner()
+    print(f"Hi I am again in the outer function, the value of x is {outer.x}")
+
+outer()
+</code></pre>
+<p>This prints out the following:</p>
+<pre><code>Hi I am in the outer function, the value of x is 10
+Hi I am in the inner function, the value of x is 15
+Hi I am in again in the outer function, the value of x is 15
+</code></pre>
+<h3 id="14-higher-order-functions"><a class="header" href="#14-higher-order-functions">1.4 Higher Order Functions</a></h3>
+<p>In Python, fucntions are first class objects. This means that you can do the same things with them as you do with other objects like:</p>
+<ul>
+<li>Assign to a variable</li>
+<li>Pass them into other functions</li>
+<li>Return them from other functions</li>
+<li>Store them in data strucutres like lists and dictionaries</li>
+</ul>
+<p>For example the following assigns a function to a variable.</p>
+<pre><code class="language-python">def add(x,y):
+    return x + y
+
+# assign the function add to the name my_add
+my_add = add
+
+print(my_add(5,3)) # prints 8
+print(add(5,3)) # prints 8
+</code></pre>
+<p>This example returns a function from another function.</p>
+<pre><code class="language-python"># this function returns a function
+def another_function():
+    def add(x,y):
+        return x + y
+    return add
+
+# assign the return function to my_add
+my_add = another_function()
+
+# call the function using my_add
+print(my_add(5,2))
+</code></pre>
+<p>Finally the following example passes a function into another function and then calls it.</p>
+<pre><code class="language-python">def print_function(func, *args):
+    # print the return values of the passed in function
+    print(func(*args))
+
+def add(x,y):
+    return x + y
+
+# pass the add function to print_function
+print_function(add, 3, 4) # prints 7
+</code></pre>
+<h3 id="15-closures"><a class="header" href="#15-closures">1.5 Closures</a></h3>
+<p>What is a closure?</p>
+<p>The following is the definition given on <a href="https://www.geeksforgeeks.org/python-closures/">Geeks For Geeks</a>:</p>
+<p>A Closure is a function object that remembers values in enclosing scopes even if they are not present in memory.</p>
+<ul>
+<li>
+<p>It is a record that stores a function together with an environment: a mapping associating each free variable of the function (variables that are used locally but defined in an enclosing scope) with the value or reference to which the name was bound when the closure was created.</p>
+</li>
+<li>
+<p>A closure—unlike a plain function—allows the function to access those captured variables through the closure’s copies of their values or references, even when the function is invoked outside their scope.</p>
+</li>
+</ul>
+<p>When do we have closures?</p>
+<p>The criteria that must be met to create a closure in Python are summarised in the following points.</p>
+<ul>
+<li>We must have a nested function (function inside a function).</li>
+<li>The nested function must refer to a value defined in the enclosing function.</li>
+<li>The enclosing function must return the nested function.</li>
+</ul>
+<p>This last statement is important. We can return a function, just like a variable. In Python functions are first class objects and we pass them around just like variables, lists etc.</p>
+<p><a href="https://www.programiz.com/python-programming/closure">Programiz Python Closures</a></p>
+<h4 id="141-a-simple-example"><a class="header" href="#141-a-simple-example">1.4.1 A Simple Example</a></h4>
+<p>Here is an example of a closure that returns a function that will multiply a number by a set number, e.g. <code>3</code> or <code>5</code>.</p>
+<pre><code class="language-python">def create_adder(n):
+    def adder(x):
+        return n + x
+    return adder
+
+
+# Creates a function that is adds 3 to the input
+add3 = create_adder(3)
+
+# Output: 12
+print(add3(9))
+
+# Creates a function that is a adds 5 to the input
+add5 = create_adder(5)
+
+# Output: 8
+print(add5(3))
+
+# Output: 10
+print(add5(add3(2)))
+</code></pre>
+<p>We can see here that <code>create_adder()</code> is a function that returns another function using the enclosing functions <code>n</code>.</p>
+<p>So <code>add3 = create_adder(3)</code> is actually creating and returning the following function.</p>
+<pre><code class="language-python">def add3(x):
+    return 3 + x
+
+# Output: 12
+print(add3(9))
+</code></pre>
+<h2 id="2-decorators"><a class="header" href="#2-decorators">2. Decorators</a></h2>
+<p>Decorators are basically a closure, whereby we pass in a function and add additional functionality around the function and then return another (decorated) function.</p>
+<p>Functions are callable and implement the special <code>__call__()</code> method. Other objects such as methods (see object orientation and classes) implement this method as well.</p>
+<p>Anything that is callable can be decorated.</p>
+<h3 id="21-decorated-function"><a class="header" href="#21-decorated-function">2.1 Decorated Function</a></h3>
+<p>Here is a simple example which takes in a function and adds some additional print statements around the function.</p>
+<pre><code class="language-python">def pretty_print(f):
+    def inner():
+        print("Let's print out this function in a pretty way")
+        print("---------------------------------------------")
+        # invoke the passed in function
+        f()
+        print("---------------------------------------------")
+    return inner
+
+def print_hello():
+    print("Hello")
+
+# pass pretty_print the print_hello() function
+# this returns a new decorated function
+pretty_hello = pretty_print(print_hello)
+
+# invoke the decorated function
+pretty_hello() 
+</code></pre>
+<p>Prints out the following:</p>
+<pre><code>Let's print out this function in a pretty way
+---------------------------------------------
+Hello
+---------------------------------------------
+</code></pre>
+<p>Here we are passing <code>pretty_print()</code> the <code>print_hello()</code> function and assigning it to the name <code>pretty_hello</code>.</p>
+<p>We can then call this newly decorated function.</p>
+<h3 id="22-using-the--symbol-for-decorating"><a class="header" href="#22-using-the--symbol-for-decorating">2.2 Using the <code>@</code> Symbol for Decorating</a></h3>
+<p>It turns out that this is such a common pattern that Python has a special way of marking a function to be decorated by another function.</p>
+<p>To do this we write <code>@decorator_name</code> above the function to be decorated. <code>decorator_name</code> is the name of the function that does the decorating.</p>
+<p>For example we can amend the code above as follows:</p>
+<pre><code class="language-python">def pretty_print(f):
+    def inner():
+        print("Let's print out this function in a pretty way")
+        print("---------------------------------------------")
+        f()
+        print("---------------------------------------------")
+    return inner
+
+
+def print_hello():
+    print("Hello")
+
+# decorates the function using the @ symbol
+@pretty_print
+def pretty_hello():
+    print_hello()
+
+pretty_hello() 
+</code></pre>
+<p>Prints out the following:</p>
+<pre><code>Let's print out this function in a pretty way
+---------------------------------------------
+Hello
+---------------------------------------------
+</code></pre>
+<h3 id="23-decorating-with-parameters"><a class="header" href="#23-decorating-with-parameters">2.3 Decorating with Parameters</a></h3>
+<p>We can also decorate functions that take in parameters, good job because it would be very limiting if we couldn't.</p>
+<p>Here is an excellent example modified from <a href="https://www.programiz.com/python-programming/decorator">Programiz</a>.</p>
+<p>We decorate a standard division so that if we try to divide by 0 we get infinity (division by zero is actually an error, but some calculators display infinity because of something known as limits.)</p>
+<pre><code class="language-python">import math
+
+def smart_divide(func):
+    # note that the parameters of inner match the parameters of func
+    def inner(a, b):
+        print("I am going to divide", a, "and", b)
+        if b == 0:
+            print("Whoops! cannot divide")
+            return math.inf
+
+        return func(a, b)
+    return inner
+
+
+@smart_divide
+def divide(a, b):
+    return a/b
+
+if __name__ == "__main__":
+  print(divide(3,2))
+  print(divide(3,0))
+</code></pre>
+<p>The above prints out:</p>
+<pre><code>I am going to divide 3 and 2
+1.5
+I am going to divide 3 and 0
+Whoops! cannot divide
+inf
+</code></pre>
+<p>The following logs (via print statements) the result of a simple <code>add()</code> function.</p>
+<pre><code class="language-python">def logger_add(func):
+    # note that the parameters of inner match the parameters of func
+    def inner(x, y):
+        print(f"I am going to add {x} and {y}")
+        result = func(x,y)
+        print(f"The answer is {result}")
+    return inner
+
+@logger_add
+def add(x, y):
+    return x + y
+
+add(3,4)
+# prints
+# I am going to add 3 and 4
+# The answer is 7
+</code></pre>
+<p>You may notice that the parameters of <code>inner() </code> function in <code>logger_add()</code> match the parameters of the function passed in, in this case <code>add()</code>.</p>
+<p>We can get around this by using <code>*args</code> to take in a unspecified number of arguments.</p>
+<p>Here is an example.</p>
+<pre><code class="language-python">def logger_add(func):
+    # note that the parameters of inner match the parameters of func
+    def inner(*args):
+        print(f"I am going to add {args}")
+        result = func(*args)
+        print(f"The answer is {result}")
+    return inner
+
+@logger_add
+def add_two(x, y):
+    return x + y
+
+  
+@logger_add
+def add_three(x, y, z):
+    return x + y + z
+
+add_two(3,4)
+# prints
+# I am going to add (3, 4)
+# The answer is 7
+
+add_three(3,4,5)
+# prints
+# I am going to add (3, 4, 5)
+# The answer is 12
+</code></pre>
+<p>You can also accepts any number of arguments and keyword arguments.</p>
+<pre><code class="language-python">def universal_decorator(func):
+    def inner(*args, **kwargs):
+        print("I can decorate all functions")
+        func(*args, **kwargs)
+    return inner
+
+@universal_decorator
+def funky_func(x, y, z=1):
+    print(x)
+    print(y)
+    print(z)
+
+# call the decorated function
+funky_func(3,4,z=10)
+</code></pre>
+<p>The above will print out:</p>
+<pre><code>I can decorate all functions
+3
+4
+10
+</code></pre>
+<h1 id="-task--39"><a class="header" href="#-task--39">=== TASK ===</a></h1>
+<p>If you have read everything and understand it, then this should be reasonably straight forward.</p>
+<p>Create a logger for a function called <code>logger()</code>. (I would use the examples below as your starting point.)</p>
+<p>Your logger should decorate a function and do the following:</p>
+<ul>
+<li>print some stuff</li>
+<li>call the function</li>
+<li>print some more stuff</li>
+</ul>
+<p>It should work on any function with any number of arguments or keyword arguments.</p>
+<p>Note you will need to look up how to get access to a functions name. You can read the following to help - <a href="https://thispointer.com/how-to-get-a-function-name-as-a-string-in-python/">Function Name</a></p>
+<p>The following examples illustrate how the logger decorator should work. Currently the decorator does nothing but return the same function.</p>
+<h2 id="example-1"><a class="header" href="#example-1">Example 1</a></h2>
+<pre><code class="language-python">def logger(func):
+    # write your code here
+    return func
+
+@logger
+def add_three(x, y, z):
+    print(x + y + z)
+
+if __name__ == "__main__":
+    add_three(3,4,5)
+</code></pre>
+<p>The above code should print the following:</p>
+<pre><code>Logging function...
+The functions name is add_three
+Calling the function...
+12
+Ending logging...
+</code></pre>
+<h2 id="example-2"><a class="header" href="#example-2">Example 2</a></h2>
+<pre><code class="language-python">def logger(func):
+    # write your code here
+    return func
+
+@logger
+def hello():
+    print("hello")
+
+if __name__ == "__main__":
+    hello()
+</code></pre>
+<p>The above code should print the following:</p>
+<pre><code>Logging function...
+The functions name is hello
+Calling the function...
+hello
+Ending logging...
+</code></pre>
+<h2 id="example-3"><a class="header" href="#example-3">Example 3</a></h2>
+<pre><code class="language-python">def logger(func):
+    # write your code here
+    return func
+
+@logger
+def test_keyword(a=1, b=2, c=3):
+    print(a+b+c)
+
+if __name__ == "__main__":
+    test_keyword(a=2)
+</code></pre>
+<p>The above code should print the following:</p>
+<pre><code>Logging function...
+The functions name is test_keyword
+Calling the function...
+7
+Ending logging...
+</code></pre>
+<p>To get started copy and paste the following into a new Python file. Currently the <code>logger</code> function just returns the function undecorated.</p>
+<pre><code class="language-python">def logger(func):
+    # write your code here
+    return func
+
+@logger
+def funky_func(x, y, z=1):
+    print(x)
+    print(y)
+    print(z)
+
+@logger
+def add_three(x, y, z):
+    return x + y + z
+
+@logger
+def hello():
+    print("hello")
+
+@logger
+def test_keyword(a=1, b=2, c=3):
+    print(a + b + c)
+
+if __name__ == "__main__":
+    funky_func(3, 4, z=10)
+    print()
+    funky_func(3, 4)
+    print()
+    add_three(3, 4, 5)
+    print()
+    hello()
+    print()
+    test_keyword()
+</code></pre>
+<p>It should output the following if implemented correctly.</p>
+<pre><code>Logging function...
+The functions name is funky_func
+Calling the function...
+3
+4
+10
+Ending logging...
+
+Logging function...
+The functions name is funky_func
+Calling the function...
+3
+4
+1
+Ending logging...
+
+Logging function...
+The functions name is add_three
+Calling the function...
+Ending logging...
+
+Logging function...
+The functions name is hello
+Calling the function...
+hello
+Ending logging...
+
+Logging function...
+The functions name is test_keyword
+Calling the function...
+6
+Ending logging...
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="recursion-101"><a class="header" href="#recursion-101">Recursion 101</a></h1>
+<p>In computer science, it refers to solving a problem by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem that is solved by solving a smaller version of the same problem …and so on… until we reach a problem that is small enough to be trivial to solve.</p>
+<p>This is often done by having a function invoke itself until the problem is trivial to solve without invoking itself.</p>
+<p>You can write all recursive functions iteratively (with loops). You will see this.</p>
+<p><strong>In general, if you can, write things with loops.</strong></p>
+<h2 id="1-factorial"><a class="header" href="#1-factorial">1. Factorial</a></h2>
+<p>One of the simplest recursive methods computes the factorial of a number, where given a number n, n factorial (usually written as n!) is computed as:</p>
+<p><code>n! = n × (n-1) × (n-2) ×.. × 1</code></p>
+<p>E.g:</p>
+<p><code>5! = 5 × 4 × 3 × 2 × 1 = 120</code></p>
+<p>NOTE: for those of you familiar with maths. <code>0! = 1</code> and this is normally the base case. We have ignored this and are stopping at 1.</p>
+<p>If we use computing speak and write this as a function <code>fact(n)</code>:</p>
+<pre><code># note this is not working code, just more familiar notation
+fact(n) = n * (n-1) * ... * 1
+</code></pre>
+<p>E.g:</p>
+<pre><code>fact(5) = 5 * (5-1) * ... * 1 = 5*4*3*2*1 = 120
+</code></pre>
+<p>Which we could choose to implement in python write using a <code>for</code> loop.</p>
+<pre><code class="language-python">def fact(n):
+  total = 1
+  for i in range(1, n+1):
+    total = total * i
+  return total
+
+print(fact(5)) # prints 120 = 5*4*3*2*1
+</code></pre>
+<p>If we look carefully at</p>
+<pre><code>fact(n) = n * (n-1) * ... * 1
+</code></pre>
+<p>we will notice something seemingly unremarkable, but it has deep consequences!</p>
+<pre><code>fact(5) = 5*4*3*2*1
+</code></pre>
+<p>Take a look at</p>
+<pre><code>4*3*2*1
+</code></pre>
+<p>this is also <code>fact(4)</code>, therefore we can rewrite <code>fact(5)</code> as follows:</p>
+<pre><code>fact(5) = 5*fact(4)
+</code></pre>
+<p>We now have a function defined in terms of itself!</p>
+<p>In general,</p>
+<pre><code>fact(n) = n*fact(n-1)
+Where, 
+fact(1) = 1
+</code></pre>
+<p>So, when we call <code>fact(5)</code> the following happens:</p>
+<pre><code>fact(5) = 5*fact(5-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(4) = 4*fact(4-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(3) = 3*fact(3-1)
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(2) = 2*fact(1) 
+</code></pre>
+<p>which calls</p>
+<pre><code>fact(1)=1
+</code></pre>
+<p>We reach the easily evaluated case of <code>fact(1)</code></p>
+<p>We can then unwind all of this.</p>
+<pre><code>fact(1)=1
+</code></pre>
+<p>means that</p>
+<pre><code>fact(2) = 2*fact(1) = 2*1 = 2
+</code></pre>
+<p>which means</p>
+<pre><code>fact(3) = 3*fact(2) = 3*2 = 6
+</code></pre>
+<p>which means</p>
+<pre><code>fact(4) = 4*fact(3) = 4*6 = 24
+</code></pre>
+<p>and finally</p>
+<pre><code>fact(5) = 5*24 = 120
+</code></pre>
+<p><code>fact(1)</code> is known as the base case. This is normal a case we know how to evaluate easily. If you think about it, if we didn’t have a base case, we would have just kept on going!!!</p>
+<p>Written as a python program is simple. We just need to put in our general recursion and base case.</p>
+<pre><code>fact(n) = n*fact(n-1)
+Where, 
+fact(1) = 1
+</code></pre>
+<p>Which becomes</p>
+<pre><code class="language-python">def fact(n):
+  if n &lt; 2:
+    return 1 # return base case
+  return n*fact(n-1)
+
+print(fact(5)) # prints 120
+</code></pre>
+<p>Note that we could put in a float or a number less than 0 and get erroroneous answers, but for ease of reading we assume whole numbers of 0 and above.</p>
+<p>You can visualise what is happening on <a href="https://pythontutor.com/">Python Tutor</a>. Paste in the code and call <code>fact(4)</code> which will return <code>24</code>.</p>
+<h2 id="2-summing-a-list-of-numbers"><a class="header" href="#2-summing-a-list-of-numbers">2. Summing a List of Numbers</a></h2>
+<p>We can also consider summing a list of numbers, e.g. <code>5,4,2,6</code>.</p>
+<p>Let’s just define a function called <code>sum_list()</code> that takes a list of numbers and adds them up.</p>
+<p>Then by definition of additon.</p>
+<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
+</code></pre>
+<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
+             = 3 + 4 + sum_list([9])
+             = 3 + 4 + 9 + sum_list([])
+             = 3 + 4 + 9 + 0 = 16
+</code></pre>
+<p>Here we can clearly see the base case is the sum of an empty list, which is just <code>0</code>. i.e. <code>sum_list([]) = 0</code>.</p>
+<p>In general,</p>
+<pre><code>sum_list(number_list) = item_one + sum_list(rest_of_list)
+Where,
+sum_list(empty_list) = 0
+
+</code></pre>
+<pre><code class="language-python">def sum_list(num_list):
+  # test for base case
+  if len(num_list) == 0:
+    return 0
+  # return head + sum of rest of list
+  return num_list[0] + sum_list(num_list[1:])
+
+print(sum_list([3,4,9])) # prints 16
+</code></pre>
+<p>To me that is pretty darn beautiful!</p>
+<p>Of course you can just use a loop.</p>
+<pre><code class="language-python">def sum_list(num_list):
+  total = 0
+  for num in num_list:
+    total += num
+  return total
+
+print(sum_list([3,4,9])) # prints 16
+</code></pre>
+<h2 id="3-fibonacci-numbers"><a class="header" href="#3-fibonacci-numbers">3. Fibonacci Numbers</a></h2>
+<p>No introduction to recursion would be complete without a look at the Fibonacci numbers.</p>
+<p>These are a sequence of numbers that you get by adding the previous two numbers of the sequence. You start with 1 and 1.</p>
+<pre><code>1,1                # add 1 and 1
+1,1,2              # add 1 and 2
+1,1,2,3            # add 2 and 3
+1,1,2,3,5          # add 3 and 5
+etc...
+1,1,2,3,5,8,13,21,34
+</code></pre>
+<p>If you define the nth fibonacci number of the sequence as <code>fib(n)</code> then</p>
+<pre><code># the next number is the sum of the previous 2 in the sequence!
+fib(n) = fib(n-1) + fib(n-2)
+where,
+fib(0) = 1 and fib(1) = 1
+</code></pre>
+<p>Here we have the recursive formula and the two base cases <code>fib(0)</code> and <code>fib(1)</code>.</p>
+<p>We can easily put this into python.</p>
+<pre><code class="language-python">def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+# Two ways of printing the first 6 terms
+for n in range(6):
+  print(f"fib({n}) = {fib(n)}")
+# prints 
+# fib(0) = 1
+# fib(1) = 1
+# fib(2) = 2
+# fib(3) = 3
+# fib(4) = 5
+# fib(5) = 8
+
+print([fib(n) for n in range(6)]) # prints [1,1,2,3,5,8]
+</code></pre>
+<p>I recommend that you look at this in <a href="https://pythontutor.com/">Python Tutor</a> to see an animated version of what is happening.</p>
+<h1 id="4-why-bother"><a class="header" href="#4-why-bother">4. Why Bother?</a></h1>
+<p>You can write all recursive methods iteratively (with loops), but:</p>
+<ul>
+<li>it does require you to track the information</li>
+<li>sometimes it is just a lot easier to solve a problem recursively.</li>
+</ul>
+<p>You'll see a lovely example of this in the exercise for the lesson on Memoization.</p>
+<p><strong>In general, if you can, write things with loops.</strong></p>
+<hr />
+<h1 id="task-"><a class="header" href="#task-">===TASK ===</a></h1>
+<p>Create the functions <code>string_list_concat()</code> and <code>string_list_concat_with_space()</code> so that it takes a list of strings as input and concatenates (joins) them into one string as per the function docstring.</p>
+<p><strong>YOUR FUNCTION SHOULD USE RECURSION</strong>.</p>
+<p>HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.</p>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">def string_list_concat(string_list):
+  """ Concatenates a list of strings into a single string
+  eg. ["This", "is", "a", "list", "of", "strings"] 
+  returns
+  "Thisisalistofstrings"
+  """
+  pass
+
+def string_list_concat_with_space(string_list):
+  """ Concatenates a list of strings into a single string
+  eg. ["This", "is", "a", "list", "of", "strings"] 
+  returns
+  "This is a list of strings"
+  """
+  pass
+
+if __name__ == "__main__":
+  str_list = ["This", "is", "a", "list", "of", "strings"]
+  print(string_list_concat(str_list)) # prints the return value of "Thisisalistofstrings"
+  print(string_list_concat_with_space(str_list)) # prints the return value of "This is a list of strings"
+</code></pre>
+<hr />
+<div style="break-before: page; page-break-before: always;"></div><h1 id="memoization"><a class="header" href="#memoization">Memoization</a></h1>
+<p>We won't go into great detail here, but we will look at improving the efficiency of the Fibonacci numbers. This is a reasonably advanced topic.</p>
+<p>There are two ways of doing this.</p>
+<p>One is simply the bottom-up approach. Instead of writing recursively, we just write this with a loop.</p>
+<p>The other is by making recursion more efficient.</p>
+<p>Sometimes a recursive algorithm is just easier to write, so looking for improvements on speed and memory are important.</p>
+<p>To demonstrate this, try the following:</p>
+<pre><code class="language-python">import timeit
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+start_time = timeit.default_timer()
+# call the function
+fib(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get about 5 seconds for this. That is slow!!!
+</code></pre>
+<p>You will get about 5 seconds for this. That is slow!!!</p>
+<pre><code class="language-python">import timeit
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+start_time = timeit.default_timer()
+# call the function
+fib_loop(35)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<p>You will get a fraction of a second for this. That is much faster!!!</p>
+<p>In fact as soon as you go beyond about 36 it starts to take a long long time.</p>
+<p>This is the essence of something called computational efficiency. Sometimes our algorithms are just plain bad and slow!</p>
+<p>It doesn't matter if we have the worlds fastest machine, in some cases, it just won't complete.</p>
+<h2 id="what-is-going-on"><a class="header" href="#what-is-going-on">What is Going On?</a></h2>
+<p>The recursive approach continues to call the function until it hits a base case. In the cases of the fibonacci, this is actually a tree of function calls.</p>
+<p><img src="unit_8/assets/fib_call_tree.png" alt="Fib Tree" /></p>
+<p>What you should notice is that there are multiple calls to the <code>fib()</code> function for <code>fib(2)</code>, <code>fib(1)</code> and <code>fib(0)</code>. This takes time.</p>
+<p>The key to making this faster is that when we make a call to a function with a given value, e.g. <code>fib(1)</code>, we store the result in a dictionary and then when we try to call it again, instead of using recursion, we just look up the result in the dictionary.</p>
+<p><img src="unit_8/assets/fib_call_tree_pruned.png" alt="Fib Tree Pruned" /></p>
+<p>I would read the following article for a more in depth explanation.</p>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
+<h2 id="memoization-1"><a class="header" href="#memoization-1">Memoization</a></h2>
+<p>To code this in Python we can save a fib number everytime we see it and then if we see it again we just look it up, we don't do the expensive function call!</p>
+<p>Here is the code. The function <code>fib_memo</code> uses a dictionary <code>memo</code> to keep track of the fib numbers. I strongly recommend that you paste this into <a href="http://www.pythontutor.com">Python Tutor</a>.</p>
+<pre><code class="language-python">import timeit
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+fib_nums = {}
+start_time = timeit.default_timer()
+# call the function
+fib_memo(35, fib_nums)
+end_time = timeit.default_timer()
+
+print(end_time - start_time) # You will get a fraction of a second for this. That is much faster!!!
+</code></pre>
+<h2 id="analysing-all-3-approaches"><a class="header" href="#analysing-all-3-approaches">Analysing all 3 Approaches</a></h2>
+<p>The program below will output the following plot using Python's plotting library matplotlib.</p>
+<p><img src="unit_8/assets/approaches_analysed.png" alt="Analysis Approaches" /></p>
+<p>You can clearly see here that the the recursive approach is very poor after only 36.</p>
+<p>Thus, you can use the other approaches to generate much much larger Fibonacci numbers.</p>
+<pre><code class="language-python">import timeit
+import matplotlib.pyplot as plt
+
+def fib(n):
+  if n &lt; 2:
+    return 1
+
+  return fib(n-1) + fib(n-2)
+
+def fib_loop(n):
+  if n &lt; 2:
+    return 1
+    
+  fib0 = 1
+  fib1 = 1
+  while n &gt; 2:
+    temp = fib1
+    fib1 = fib1 + fib0
+    fib0 = temp
+    n -= 1
+  return fib1
+
+def fib_memo(n, memo):
+  # if not seen add to dictionary
+  if not n in memo.keys():
+    # add unseen to dictionary
+    if n &lt; 2:
+      memo[n] = 1
+    else:
+      memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+  
+  return memo[n]
+
+def time_function(func, n, memo=None):
+  start_time = timeit.default_timer()
+  if not memo == None:
+    func(n, memo)
+  else:
+    func(n)  
+  end_time = timeit.default_timer()
+  return end_time - start_time
+
+
+fib_nums = {}
+cases = range(1,36)
+times_fib = []
+times_fib_loop = []
+times_fib_memo = []
+for n in cases:
+  print(f"Computing times for n={n}")
+  times_fib.append(time_function(fib, n))
+  times_fib_loop.append(time_function(fib_loop, n))
+  times_fib_memo.append(time_function(fib_memo, n, memo=fib_nums))
+
+plt.plot(cases, times_fib)
+plt.plot(cases, times_fib_loop)
+plt.plot(cases, times_fib_memo, '--')
+plt.xlabel("Fib Number (n)")
+plt.ylabel("Time (s)")
+plt.legend(["Fib Recursive", "Fib Loop", "Fib Recursive Memo"])
+plt.show()
+</code></pre>
+<h1 id="-task--40"><a class="header" href="#-task--40">=== TASK ===</a></h1>
+<p><strong>Please note that this is an advanced topic and you are by no means expected to be able to do this straight away. In fact you shouldn't worry if you can't complete it. If you are struggling then I would move on.</strong></p>
+<p>We have a grid. Your goal is to walk through the grid from start to finish by only moving right or down.</p>
+<p><img src="unit_8/assets/grid_walk.png" alt="Grid Walk" /></p>
+<p>How many paths are there from the start to the finish given that we can move right or down?</p>
+<p>For the two by two grid given in the example we have the following paths.</p>
+<pre><code>RRDD
+RDRD
+RDDR
+DRRD
+DRDR
+DDRR
+</code></pre>
+<p>To solve this we can turn to recursion.</p>
+<p>If we look at the number of paths at the end <code>(2,2)</code> we can note that they will actually be the sum of the number of paths to <code>(1,2)</code> and <code>(2,1)</code>.</p>
+<p>Similarly the number of paths from <code>(1,2)</code> are the sum of the number of paths to <code>(0,2)</code> and <code>(1,1)</code>.</p>
+<p>The number of paths on the edge, such as <code>(0,2)</code> are the just the number of paths from <code>(0,1)</code> (that is you can only get to <code>(0,2)</code> from <code>(0,1)</code>.</p>
+<p>Once we get back to the start <code>(0,0)</code> there is just 1 path, that is, the start.</p>
+<p>We actually have the following:</p>
+<pre><code>if we are not on an edge
+  no_paths(x,y) = no_paths(x-1,y) + no_paths(x,y-1)
+  
+if we are on an edge left x = 0
+  no_paths(0,y) = no_paths(0, y-1)
+  
+if we are on an edge left y = 0
+  no_paths(x,0) = no_paths(x-1, 0)
+  
+if we are at the start (0,0)
+  no_paths(0,0) = 1
+</code></pre>
+<p>We can now write this as a recursive function as follows:</p>
+<pre><code class="language-python">def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+print(no_paths(1,1)) # prints 2
+print(no_paths(2,2)) # prints 6
+print(no_paths(1,2)) # prints 3
+</code></pre>
+<p>Copy and paste the following into a new Python file to get started.</p>
+<p>You need to fix the <code>paths_memo()</code> function so that it uses memoization. This will mean that it will run extremely quickly, where as trying to run larger numbers for <code>paths</code> will take a long time or never end.</p>
+<pre><code class="language-python">import timeit
+
+def no_paths(x,y):
+  if x == 0 and y == 0:
+    return 1
+  elif x == 0:
+    return no_paths(0, y-1)
+  elif y == 0:
+    return no_paths(x-1, 0)
+  else:
+    return no_paths(x-1, y) + no_paths(x, y-1)
+
+def no_paths_memo(x, y, memo):
+  pass
+
+
+if __name__ == "__main__":
+  # This times the paths method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This takes approximately 2.5 seconds
+  print(f"Number of paths for a 13x13 grid is {no_paths(12,12)}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+  
+  # This times the paths_memo method
+  start_time = timeit.default_timer()
+  # walk a grid 13 by 13. This should take a fraction of a second
+  print(f"Number of paths for a 13x13 grid is {no_paths_memo(12,12, {})}")  
+  end_time = timeit.default_timer()
+  print(f"Time taken: {end_time - start_time}")
+</code></pre>
+<h1 id="references-16"><a class="header" href="#references-16">References</a></h1>
+<p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="lambda-functions-map-and-filter"><a class="header" href="#lambda-functions-map-and-filter">Lambda Functions, Map and Filter</a></h1>
+<h2 id="1-lambda-functions"><a class="header" href="#1-lambda-functions">1. Lambda Functions</a></h2>
+<p>Sometimes it is useful to generate a small function on the fly. Lamda functions let us do this. We can also bind them to a variable.</p>
+<p>Consider the following code.</p>
+<pre><code class="language-python">def increment(x):
+  return x+1
+  
+print(increment(5)) # prints 6
+</code></pre>
+<p>We can also write this as a lambda function.</p>
+<pre><code class="language-python">increment = lambda x: x+1
+print(increment(5)) # prints 6
+</code></pre>
+<p>Notice how we have one <code>x</code> after the <code>lambda</code>, this is the function parameter. We then have the <code>return</code> value which is <code>x + 1</code>.</p>
+<p>We can also do this for functions with multiple parameters.</p>
+<pre><code class="language-python">def sum(x,y):
+  return x+y
+
+print(sum(5,9)) # prints 14
+</code></pre>
+<p>Can be written as a lambda function as follows.</p>
+<pre><code class="language-python">sum = lambda x,y: x+y
+print(sum(5,9)) # prints 14
+</code></pre>
+<p>One more simple example. Our <code>is_even()</code> function:</p>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+print(is_even(4)) # prints True
+print(is_even(5)) # prints False
+</code></pre>
+<p>This can be also be written as a lambda function.</p>
+<pre><code class="language-python">is_even = lambda x: x % 2 == 0
+print(is_even(4)) # prints True
+print(is_even(5)) # prints False
+</code></pre>
+<h2 id="2-map"><a class="header" href="#2-map">2. Map</a></h2>
+<p><code>map()</code> is an extremely useful function for working on lists.</p>
+<p>It takes two arguments, a function and an iterable (normally a list).</p>
+<h3 id="syntax"><a class="header" href="#syntax">Syntax</a></h3>
+<p><code>map(function, iterable)</code></p>
+<h3 id="parameter-values"><a class="header" href="#parameter-values">Parameter Values</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
+<tr><td>function</td><td>Required. The function to execute for each item</td></tr>
+<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+even_nums = map(is_even, [1,2,3,6,26,73,25,99])
+# note that map returns a map object and to print we need to cast to a list.
+print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
+</code></pre>
+<p>It essentially applies the function to each item in the list and then returns a new mapped object of the results. To see the contents of this turn it into a <code>list</code>.</p>
+<p>Now we could have done this with a lambda function!</p>
+<pre><code class="language-python">even_nums = map(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
+# note that map returns a map object and to print we need to cast to a list.
+print(list(even_nums)) # prints [False, True, False, True, True, False, False, False]
+</code></pre>
+<p>Wow, so we just tested a list of numbers to see if they are even using a function that we created on the fly! Phew!</p>
+<p>If this seems abit out there (esoteric) it is because it is more advanced and creeping towards the weird and worderful world of functional programming.</p>
+<p>If you never use these techniques it really doesn't matter, you don't have to and you will still be a good programmer</p>
+<p>Here is another example of using <code>map()</code> on two lists.</p>
+<pre><code class="language-python">def add_item(x, y):
+    return x + y
+
+list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+
+result = list(map(add_item, list1, list2))
+print(result)  # Output: [5, 7, 9]
+</code></pre>
+<p>Here we added each item of the <code>list1</code> and <code>list2</code> to get a new list of the added items.</p>
+<h2 id="filter"><a class="header" href="#filter">Filter</a></h2>
+<p><code>filter()</code> is another extremely useful function for working on lists.</p>
+<p>It takes two arguments, a function (must return a bool) and a list.</p>
+<h3 id="syntax-1"><a class="header" href="#syntax-1">Syntax</a></h3>
+<p><code>filter(function, iterables)</code></p>
+<h3 id="parameter-values-1"><a class="header" href="#parameter-values-1">Parameter Values</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
+<tr><td>function</td><td>Required. The function to execute for each item. Returns a bool</td></tr>
+<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">def is_even(x):
+  return x % 2 == 0
+
+even_nums = filter(is_even, [1,2,3,6,26,73,25,99])
+# note that filter returns a filter object and to print we need to cast to a list.
+print(list(even_nums)) # prints [2,6,26]
+</code></pre>
+<p>Again we could have done this with a lambda function!</p>
+<pre><code class="language-python">even_nums = filter(lambda x: x % 2 == 0, [1,2,3,6,26,73,25,99])
+# note that map returns a filter object and to print we need to cast to a list.
+print(list(even_nums)) # prints [2,6,26]
+</code></pre>
+<p>Again, really neat and pretty funky.</p>
+<p>We can also filter using multiple lists. Here we compare each item of <code>list1</code> and <code>list2</code>. We only keep items if the item in <code>list1</code> is bigger than the corresponding item in <code>list2</code>.</p>
+<pre><code class="language-python">def greater_than_filter(x, y):
+    return x &gt; y
+
+list1 = [3, 6, 1, 8, 5]
+list2 = [2, 5, 4, 7, 2]
+
+result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
+print(result)  # Output: [6, 8, 7]
+
+</code></pre>
+<p>As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into <strong>main.py</strong> to see the output.</p>
+<pre><code class="language-python">str_one = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
+
+# first we remove the brackets.
+str_one = str_one.replace("(", "")
+str_one = str_one.replace(")", "")
+
+# next create a list of words by splitting on " " (space)
+string_list = str_one.split(" ")
+
+# filter the strings. Keep those less that 5
+filtered_list = filter(lambda s: len(s) &lt; 5, string_list)
+
+# map the upper function over the list of filtered words
+upper_filtered_list = map(lambda s: s.upper(), filtered_list)
+
+# prints the final result, need to convert to a list
+print(list(upper_filtered_list))
+</code></pre>
+<p>and in one line...</p>
+<pre><code class="language-python">string_list = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
+
+upper_filtered_list = map(lambda s: s.upper(), filter(lambda s: len(s) &lt; 5, string_list.replace("(", "").replace(")", "").split(" "))) # note this is a single line
+
+print(list(upper_filtered_list))
+</code></pre>
+<p>Now although that it quite impressive, it lacks readability. If you saw this for the first time, you would have to spend time working out what it does.</p>
+<p>We won't do any more on this, but it is important to have seen them as they will appear when you see Python code.</p>
+<p>I wasn't taught them and for years I'd either just copy and paste or ignore them. Really you should know what a bit of code does.</p>
+<hr />
+<h1 id="-task--41"><a class="header" href="#-task--41">=== TASK ===</a></h1>
+<p>For a list of strings, filter out the strings that are odd in length and then reverse each of these strings and return the resulting list.</p>
+<p>You can reverse a string using:</p>
+<pre><code class="language-python">str_one = "test"
+print(str_one[::-1])
+</code></pre>
+<p>A function has been created for you that takes a string and returns a reversed string.</p>
+<p>You should update the <code>task_answer()</code> function so that it returns the correct list.</p>
+<p>Copy and paste the following into  a new Python file to get started.</p>
+<pre><code class="language-python">def reverse_string(str_to_reverse):
+  return str_to_reverse[::-1]
+
+def task_answer(string_list):
+  """ you should filter out odd length strings and reverse these here.
+  
+  return the result as a list """
+  pass
+
+if __name__ == "__main__":
+  str_list = ["this", "IS", "a", "list", "of", "a", "few", "strings"]
+  result = task_answer(str_list)
+  print(result) # should print ['a', 'a', 'wef', 'sgnirts']
+</code></pre>
+<hr />
 
                     </main>
 
