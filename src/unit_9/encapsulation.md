@@ -355,7 +355,7 @@ p.y += 13 # raises ValueError: y cannot be bigger than 15
 ```
 ## Getting Started
 
-You can copy and paste the following into **main.py** to get started.
+You can copy and paste the following into a new Python file to get started.
 
 ```python
 class Position:

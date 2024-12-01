@@ -252,7 +252,7 @@ print(point_one == point_three) # prints True because x and y are the same
 ```
 ## Getting Started
 
-You can copy and paste the following into **main.py** to get started.
+You can copy and paste the following into a new Python file to get started.
 ```python
 class Point:
   """ A simple representation of a point in 2d space"""

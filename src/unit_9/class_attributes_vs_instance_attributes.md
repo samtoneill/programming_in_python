@@ -232,7 +232,7 @@ print(circle_two.circumference())
 
 ## Getting Started
 
-You can get started by copying and pasting the following into **main.py**.
+You can get started by copying and pasting the following into a new Python file.
 
 ```python
 class Circle:

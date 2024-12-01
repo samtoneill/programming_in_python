@@ -72,8 +72,6 @@
     - [Recursion 101](./unit_8/recursion_101.md)
     - [Memoization (Advanced)](./unit_8/memoization_advanced.md)
     - [Closures and Decorators (Advanced)](./unit_8/closures_and_decorators.md)
-    
-<!--
 - [Unit 9 - Object Oriented Programming 1 (OOP)](./unit_9/unit_9.md)
     - [Classes, Methods and Objects](./unit_9/classes,_methods_and_objects.md)
     - [Constructors and Attributes](./unit_9/constructors_and_attributes.md)
@@ -84,6 +82,7 @@
     - [Encapsulation](./unit_9/encapsulation.md)
     - [The Critter Caretaker Program](./unit_9/the_critter_caretaker_program.md)
     - [The Critter Zoo Program](./unit_9/the_critter_zoo_program.md)
+<!--
 - [Unit 10 - Object Oriented Programming 2 (OOP)](./unit_10/unit_10.md)
     - [Sending and Receiving Messages](./unit_10/sending_and_receiving_messages.md)
     - [Composition and Aggregation](./unit_10/composition_and_aggregation.md)

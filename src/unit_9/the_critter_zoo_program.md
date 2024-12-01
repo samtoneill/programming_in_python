@@ -160,5 +160,3 @@ def main():
 if __name__ == "__main__":
   main()
 ```
-
-To pass the tests you just need to copy the code into the correct files and run the tests.

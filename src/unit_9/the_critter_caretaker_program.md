@@ -114,5 +114,3 @@ def main():
 if __name__ == "__main__":
   main()
 ```
-
-To pass the tests, create the critter.py file and copy in the ``Critter`` class. Also, paste the main code into **main.py**.
