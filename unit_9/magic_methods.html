@@ -1,0 +1,445 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Magic Methods - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="magic-methods"><a class="header" href="#magic-methods">Magic Methods</a></h1>
+<p>In Python methods that start with a double underscore (dunder) and end with a double underscore are known as magic methods or dunder methods.</p>
+<p>These methods are not supposed to be used by the programmer, but they are used by Python for special operations on the class.</p>
+<p>For example, when you add two numbers of type <code>int</code>, python invokes (calls) the <code>__add__()</code> method for the <code>int</code> class.</p>
+<p>If you type <code>dir(int)</code> into the <strong>terminal</strong> you will get a list of all the method names defined in the <code>int</code> class:</p>
+<pre><code>['__abs__', '__add__', '__and__', '__bool__', '__ceil__', '__class__', '__delattr__', '__dir__', '__divmod__', '__doc__', '__eq__', '__float__', '__floor__', '__floordiv__', '__format__', '__ge__', '__getattribute__', '__getnewargs__', '__gt__', '__hash__', '__index__', '__init__', '__init_subclass__', '__int__', '__invert__', '__le__', '__lshift__', '__lt__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__', '__or__', '__pos__', '__pow__', '__radd__', '__rand__', '__rdivmod__', '__reduce__', '__reduce_ex__', '__repr__', '__rfloordiv__', '__rlshift__', '__rmod__', '__rmul__', '__ror__', '__round__', '__rpow__', '__rrshift__', '__rshift__', '__rsub__', '__rtruediv__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__truediv__', '__trunc__', '__xor__', 'as_integer_ratio', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'numerator', 'real', 'to_bytes']
+</code></pre>
+<p>You can see that <code>int</code> has an <code>__add__()</code> method, this is the method that is actually invoked (called) when you use the <code>+</code> operator. e.g. <code>5 + 3</code>.</p>
+<p>We can even do this manually (try it in the terminal):</p>
+<pre><code class="language-python">x = 5
+x.__add__(3) # will return a new int object 8
+</code></pre>
+<p>What Python does is provide you with the <code>+</code> operator because it makes sense too, but really it is doing the above.</p>
+<p><strong>NOTE: You should never invoke (call) a magic method yourself, they are used by other methods or special symbols like <code>+</code>.</strong></p>
+<h2 id="1-__init__-method"><a class="header" href="#1-__init__-method">1. __init__() Method</a></h2>
+<p>We have already seen this method. This is the method that gets invoked when an instance of a class is created.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+</code></pre>
+<p>Here <code>Person("Sarah")</code> creates an instance of the class by passing <code>__init__()</code> the value <code>Sarah</code>, this is then bound to <code>name</code> and in turn, this is then set as the instance attribute <code>self.name</code>.</p>
+<h2 id="2-__str__-method"><a class="header" href="#2-__str__-method">2. __str__() Method</a></h2>
+<p>The <code>__str__()</code> method is the method called when we try and print an object. It returns a <code>str</code> (string).</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+  print(person_one) # prints something like &lt;__main__.Person object at 0x7fdf15fe3640&gt;
+</code></pre>
+<p>The default printing of an object is just its name and the memory location of the object.</p>
+<p>Python knows to call the <code>__str()__</code> method, but we can do it manually:</p>
+<pre><code class="language-python">print(person_one.__str__()) # prints something like &lt;__main__.Person object at 0x7fdf15fe3640&gt;
+</code></pre>
+<p>We can choose to overwrite this to print something more sensible.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+  def __str__(self):
+    desc = "Instance of Person\n\n"
+      desc +=  f"Name: {self.name}"
+    return desc
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+  print(person_one)
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Instance of Person
+
+Name: Sarah
+</code></pre>
+<h2 id="3-__eq__-method"><a class="header" href="#3-__eq__-method">3. __eq__() Method</a></h2>
+<p>The <code>__eq__()</code> method is the method called when we use the <code>==</code> operator.</p>
+<p>We can make use of this for our <code>Person</code> class. While this is a bit odd, it demonstrates how to use it. We will say an instance of a <code>Person</code> is equal to another instance if the <code>name</code> and <code>age</code> are the same in both instances.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  # test if the name and age are the same.
+  def __eq__(self, other):
+    # test if this instance (self) has the same name and age as other.
+    if self.name == other.name and self.age == other.age:
+      return True
+    else:
+      return False
+    
+
+if __name__ == "__main__":
+  person_one = Person("Sarah", 27) 
+  person_two = Person("Sarah", 29) 
+  person_three = Person("Sarah", 27)
+  print(person_one == person_two) # prints False because age is different
+  print(person_one == person_three) # prints True because name and age are the same
+</code></pre>
+<h2 id="4-__add__-method"><a class="header" href="#4-__add__-method">4. __add()__ Method</a></h2>
+<p>The last method we will look at (we also started with it) is  <code>__add__()</code> which is called when we use the <code>+</code> operator.</p>
+<p>Again we can make use of this for our <code>Person</code> class. Again this is a bit odd, but it demonstrates how to use it. We will say that we add an instance of a <code>Person</code>with another instance by adding the names and the ages and creating a new person.</p>
+<p>Clearly this is nonsense, but it shows how we can add two instances of the same <code>class</code> and get a new instance of a the same <code>class</code>.</p>
+<p>If we think about adding two ints, <code>1+2</code> will create a new int with value 3. This is essentially what we are doing here.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  # add the ages of this instance and other
+  def __add__(self, other):
+    name = self.name + other.name
+    age = self.age + other.age
+    return Person(name, age)   # clearly this is nonsense, but you are returning a new Person object by adding the other two person objects
+
+if __name__ == "__main__":
+  person_one = Person("Sarah", 27) 
+  person_two = Person("Bob", 35) 
+  print(person_one + person_two) # prints 62
+</code></pre>
+<h2 id="list-of-all-built-in-methods"><a class="header" href="#list-of-all-built-in-methods">List of all Built-in Methods</a></h2>
+<p>You can find a comprehensive list of magic methods via the following link:</p>
+<p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Create a class called <code>Point</code>.</p>
+<p><code>Point</code> should have two attributes:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>x-coordinate of the point</td></tr>
+<tr><td><code>y</code></td><td>y-cordinate of the point</td></tr>
+</tbody></table>
+</div>
+<p><strong>Make sure the attributes are named as per the table.</strong></p>
+<p>You should override the <code>__init__()</code>, <code>__str__()</code>, <code>__add__()</code>, <code>__sub__()</code> and <code>__mul__()</code> methods.</p>
+<hr />
+<h2 id="__init__-method"><a class="header" href="#__init__-method"><code>__init__()</code> Method</a></h2>
+<p>You should be able to create a new point as follows.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+</code></pre>
+<h2 id="__str__-method"><a class="header" href="#__str__-method"><code>__str__()</code> Method</a></h2>
+<p>You should be able to print out a point as follows.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+print(point_one)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 3
+y: 2
+</code></pre>
+<h2 id="__add__-method"><a class="header" href="#__add__-method"><code>__add__()</code> Method</a></h2>
+<p>You should be able to add two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one + point_two # creates a new instance of point (object) x=8, y=5, i.e. Point(8,5)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 8
+y: 5
+</code></pre>
+<h2 id="__sub__-method"><a class="header" href="#__sub__-method"><code>__sub__()</code> Method</a></h2>
+<p>You should be able to subtract two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one - point_two # creates a new instance of point (object) x=-2, y=-1, i.e. Point(-2,-1)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: -2
+y: -1
+</code></pre>
+<h2 id="__mul__-method"><a class="header" href="#__mul__-method"><code>__mul__()</code> Method</a></h2>
+<p>You should be able to multiply two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one * point_two # creates a new instance of point (object) x=15, y=6, i.e. Point(15,6)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 15
+y: 6
+</code></pre>
+<h2 id="__eq__-method"><a class="header" href="#__eq__-method"><code>__eq__()</code> Method</a></h2>
+<p>You should be able to test if two points are equal as follows. NOTE: This should return a new <code>bool</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,2) # creates a point with x=5, y=2
+point_three = Point(3,2) # creates a point with x=3, y=2
+print(point_one == point_two) # prints False because x is different
+print(point_one == point_three) # prints True because x and y are the same
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">class Point:
+  """ A simple representation of a point in 2d space"""
+  pass
+
+
+if __name__ == "__main__":
+  point_one = Point(3,2)
+  print(point_one)
+  print()
+  point_two = Point(5,3)
+  print(point_two)
+  print()
+  point_three = point_one + point_two
+  print(point_three)
+  print()
+  point_four = point_one - point_two
+  print(point_four)
+  print()
+  point_five = point_one * point_two
+  print(point_five)
+  print()
+  print(point_one == point_two) 
+</code></pre>
+<p>If your class is implemented correctly it will print out the following.</p>
+<pre><code>Instance of Point
+
+x: 3
+y: 2
+
+Instance of Point
+
+x: 5
+y: 3
+
+Instance of Point
+
+x: 8
+y: 5
+
+Instance of Point
+
+x: -2
+y: -1
+
+Instance of Point
+
+x: 15
+y: 6
+
+False
+</code></pre>
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_9/constructors_and_attributes.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_9/class_attributes_vs_instance_attributes.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_9/constructors_and_attributes.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_9/class_attributes_vs_instance_attributes.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Instance Methods vs Static Methods - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="instance-methods-vs-static-methods"><a class="header" href="#instance-methods-vs-static-methods">Instance Methods vs Static Methods</a></h1>
+<p>To date we have been using instance methods, these methods are bound to an instance of a class (object) and can access the attributes attached to that instance.</p>
+<p>In this lesson, we will take a look at another type, static methods.</p>
+<h1 id="instance-methods"><a class="header" href="#instance-methods">Instance Methods</a></h1>
+<p>Instance methods are methods that are bound to a given instance of a class (object) and therefore have access to the instance data, the data attached to <code>self</code>.</p>
+<p>The first parameter, by convention, should be <code>self</code> which is a reference to the instance.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    ## instance attributes
+    self.name = name
+    self.age = age
+
+  # instance method, self should be the first parameter
+  def talk(self):
+    print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 17)
+  pet_one.talk()
+</code></pre>
+<p>will print out:</p>
+<pre><code>Hi, my name is Fidget and I am 17 years old.
+</code></pre>
+<p>We can also have other parameters in a method, but <code>self</code> is still the first parameter. For example, we can add another parameter <code>n</code> to <code>talk()</code>, this will actually be the first parameter of the method call.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    ## instance attributes
+    self.name = name
+    self.age = age
+
+  # instance method, self should be the first parameter
+  def talk(self, n):
+    for _ in range(n):
+      print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 17)
+  pet_one.talk(3) # call the method pet_one with n=3
+</code></pre>
+<p>will print out:</p>
+<pre><code>Hi, my name is Fidget and I am 17 years old.
+Hi, my name is Fidget and I am 17 years old.
+Hi, my name is Fidget and I am 17 years old.
+</code></pre>
+<p>We say <code>talk()</code> takes 1 parameter, <code>self</code> is not included.</p>
+<h1 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h1>
+<p>A static method is a method that does not have access to the instance attributes, but it can access a class attribute (read-only). It is bound to the class. <strong>Therefore, we do not need an instance of the class to use the method</strong></p>
+<p>Here we have a single class attribute <code>no_pets</code> that tracks the number of pets (instances) of <code>Pet</code> created. We also create a static method called <code>print_no_pets</code>, which uses the class attribute.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class attribute
+  no_pets = 0
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+  @staticmethod
+  def print_no_pets():
+    print(f"There are {Pet.no_pets} pets.")
+
+if __name__ == "__main__":
+  # call the static method on the class
+  Pet.print_no_pets() # prints There are 0 pets.
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+  pet_three = Pet("Indie", 7)
+  # call the static method on the class
+  Pet.print_no_pets() # prints There are 3 pets.
+  # call the static method via the instance 
+  pet_one.print_no_pets() # prints There are 3 pets.
+</code></pre>
+<p>You will notice that we have used the decorator <code>@staticmethod</code>. This tells the method that the first parameter should not be treated as the instance reference (normally  <code>self</code>).</p>
+<p>We also did not need an instance of the class to call the method, but we could also call the method using an instance. This is the same as with class attributes, please read the part about instance and class namespaces in the Class Attribute lesson.</p>
+<p>Here is another example of a <code>Mathematics</code> class, normally we would do this as a module in Python, but in other languages such as Java and C#, classes like this with static methods are quite common. Normally referred to as a utility (helper) class.</p>
+<p>It is also a pretty useless class as all of these are built into Python.</p>
+<p>The point is we do not need an instance of the class to use it!</p>
+<pre><code class="language-python">class Mathematics:
+  @staticmethod
+  def add(x,y):
+    return x + y
+  
+  @staticmethod
+  def sub(x,y):
+    return x - y
+
+  @staticmethod
+  def pow(x,n):
+    return x**n
+
+if __name__ == "__main__":
+  print(Mathematics.add(10,5)) # prints 15
+  print(Mathematics.sub(10,5)) # prints 5
+  print(Mathematics.pow(10,3)) # prints 100
+</code></pre>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Create a class called <code>Person</code>. This should have a <code>first_name</code>, <code>surname</code> and <code>age</code> attribute.</p>
+<p>Create a static method called <code>format_name_comma()</code>. The reason we want this to be static is we can imagine that it has a use even when we don't have an instance of the class.</p>
+<p>You should be able to invoke <code>format_name_comma()</code> as follows:</p>
+<pre><code class="language-python">print(Person.format_name_comma("Joe", "Bloggs")) # prints Bloggs, Joe
+</code></pre>
+<p>You should also implement the <code>__str__()</code> method which should return the formatted name using the instance attributes <code>first_name</code> and <code>surname</code>. Really you should reuse the static method <code>format_name_comma()</code> from within <code>__str__()</code>.</p>
+<p>You should then be able to run the following code.</p>
+<pre><code class="language-python">person_one = Person("Joe", "Bloggs", 27)
+print(person_one) # prints Bloggs, Joe
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can copy and paste the following into <strong>main.py</strong> to get started.</p>
+<pre><code class="language-python">class Person:
+  pass
+
+if __name__ == "__main__":
+  print(Person.format_name_comma("Joe", "Bloggs")) # prints Bloggs, Joe
+  person_one = Person("Joe", "Bloggs", 27)
+  print(person_one) # prints Bloggs, Joe
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_9/class_attributes_vs_instance_attributes.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_9/the_critter_program.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_9/class_attributes_vs_instance_attributes.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_9/the_critter_program.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

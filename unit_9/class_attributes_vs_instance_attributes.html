@@ -1,0 +1,386 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Class Attributes vs Instance Attributes - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h2 id="class-attributes-vs-instance-attributes"><a class="header" href="#class-attributes-vs-instance-attributes">Class Attributes vs Instance Attributes</a></h2>
+<p>So far our attributes have belonged to the instance of a class (object).</p>
+<p>We can do something else and make an attribute that belongs to the class (type) itself.</p>
+<h2 id="1-instance-attributes"><a class="header" href="#1-instance-attributes">1. Instance Attributes</a></h2>
+<p>Instance attributes are those that belong to the instance of a class (object). An instance attribute is attached to the instance, by convention, using the word <code>self</code>.</p>
+<p>There are used to access the data within a given instance of the class.</p>
+<p>You will also hear them referred to as member variables or member fields, especially in other languages.</p>
+<p>For example:</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+
+  # access the pet_one instance attribute name
+  print(pet_one.name)  # prints Fidget
+  print(vars(pet_one)) # print pet_one instance attributes
+  print(vars(pet_two)) # print pet_two instance attributes
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Fidget
+{'name': 'Fidget', 'age': 12}
+{'name': 'Rex', 'age': 5}
+</code></pre>
+<p>You will notice that we printed out <code>vars(pet_one)</code> and <code>vars(pet_two)</code>.</p>
+<p><code>vars()</code> returns the <code>__dict__</code> (dictionary mapping) attribute of the given object. <code>__dict__</code> is a dictionary that stores the attributes associated with the instance of the class (object). So <code>pet_one.__dict__</code> stores the attributes associated with <code>pet_one</code> and <code>pet_two.__dict__</code> stores the attributes associated with <code>pet_two</code>.</p>
+<p>You can see that both contain <code>name</code> and <code>age</code> but they have different data because they are separate instances of the class <code>Pet</code>.</p>
+<h2 id="2-class-attributes"><a class="header" href="#2-class-attributes">2. Class Attributes</a></h2>
+<p>As well as having attributes that belong to instances of the class, we can also have attributes that belong to the class.</p>
+<p>This simple example now defines a <code>no_pets</code> attribute that belongs to the class, it will track how many instances have been created, i.e. the number of pets.</p>
+<p>Notice that it is not attached using <code>self</code>.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  no_pets = 0  # number of pets
+
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 2
+
+  pet_three = Pet("Indie", 7)
+
+  # access the class attribute via instance
+  print(pet_one.no_pets) # prints 3
+  print(pet_two.no_pets) # prints 3
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 3
+</code></pre>
+<p>Prints out:</p>
+<pre><code>2
+3
+3
+3
+</code></pre>
+<p>Each time a new instance is created, the <code>__init__()</code> method (constructor) is called. This then increments the class attribute by <code>1</code> using <code>Pet.no_pets += 1</code>. Notice that instead of using <code>self</code>, we used the class name <code>Pet</code>.</p>
+<p>The example above demonstrates that you can access a class attribute via either an instance or the class itself.</p>
+<p>We can list all the attributes and methods of the class using <code>vars()</code>.</p>
+<pre><code class="language-python">print(vars(Pet))
+</code></pre>
+<p>You will see this has an attribute <code>no_pets</code>, confirming it is a class attribute. You can look up the mappingproxy, but it is sort of a wrapped read-only version of the dictionary. Just see it as a dictionary unless you are overly interested.</p>
+<pre><code>mappingproxy({'__module__': '__main__', '__doc__': ' A pet class ', 'no_pets': 3, '__init__': &lt;function Pet.__init__ at 0x7ff0bd764b80&gt;, '__dict__': &lt;attribute '__dict__' of 'Pet' objects&gt;, '__weakref__': &lt;attribute '__weakref__' of 'Pet' objects&gt;})
+</code></pre>
+<h2 id="3-instance-namespace-vs-class-namespace"><a class="header" href="#3-instance-namespace-vs-class-namespace">3. Instance Namespace vs Class Namespace</a></h2>
+<p>Beneath the hood, Python is using something called namespaces.</p>
+<p><em>"A namespace is a mapping from names to objects. Most namespaces are currently implemented as Python dictionaries, but that’s normally not noticeable in any way (except for performance), and it may change in the future.</em></p>
+<p><em>Examples of namespaces are the set of built-in names (containing functions such as <code>abs(),</code> and built-in exception names); the global names in a module; and the local names in a function invocation. In a sense, the set of attributes of an object also forms a namespace.</em></p>
+<p><em>The important thing to know about namespaces is that there is no relation between names in different namespaces; for instance, two different modules may both define a function maximize without confusion — users of the modules must prefix it with the module name."</em></p>
+<p><a href="http://docs.python.org/2/tutorial/classes.html">Python Scopes and Namespaces</a></p>
+<p>In the following example, we access the class attribute <code>no_pets</code> via the instance and the class.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  no_pets = 0  # number of pets
+
+  def __init__(self, name):
+    self.name = name
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  # access the class attribute via instance
+  print(pet_one.no_pets)
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 3
+</code></pre>
+<p>What is happening here is that when we try and access it using <code>pet_one.no_pets</code>, Python looks in the instance namespace, that is it looks in <code>pet_one.__dict__</code>. When it fails to find this, it then looks in the class namespace, that is <code>Pet.__dict__</code>.</p>
+<p>The instance namespace always takes precedence over the class namespace.</p>
+<p><strong>Do not do the following, it is just an example to illustrate a point</strong>.</p>
+<p>We can do the following, define a class attribute and an instance attribute with the same name, e.g. <code>name</code>.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  name = "Pet"  # number of pets
+
+  def __init__(self, name):
+    self.name = name
+    # increment class attribute by 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget")
+  # access the class attribute via instance
+  print(pet_one.name)
+  # access the class attribute directly
+  print(Pet.name) 
+</code></pre>
+<p>Which will print:</p>
+<pre><code>Fidget
+Pet
+</code></pre>
+<p>This is because the instance <code>pet_one</code> looks at its namespace first and finds <code>name</code>, so it uses that.</p>
+<p>You can check by printing out the instance and the class namespaces.</p>
+<pre><code class="language-python">print(vars(pet_one))
+</code></pre>
+<p>Prints outs,</p>
+<pre><code>{'name': 'Fidget'}
+</code></pre>
+<p>and,</p>
+<pre><code class="language-python">print(vars(Pet))
+</code></pre>
+<p>prints out:</p>
+<pre><code>mappingproxy({'__module__': '__main__', '__doc__': ' A pet class ', 'name': 'Pet', '__init__': &lt;function Pet.__init__ at 0x7fa1c82aeaf0&gt;, '__dict__': &lt;attribute '__dict__' of 'Pet' objects&gt;, '__weakref__': &lt;attribute '__weakref__' of 'Pet' objects&gt;})
+</code></pre>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Create a class called <code>Circle</code>.</p>
+<p>Your class should have one instance attribute named <code>radius</code>.</p>
+<p>It should also have a class attribute called <code>pi</code> set to a value of <code>3.14159</code>.</p>
+<pre><code class="language-python">print(Circle.pi) # prints 3.14159
+</code></pre>
+<p>Also, create two methods called <code>area()</code> and <code>circumference()</code>.</p>
+<h2 id="area-method"><a class="header" href="#area-method"><code>area()</code> Method</a></h2>
+<p>You can calculate the area using <code>pi * radius**2</code>. Remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
+<pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
+print(circle_one.area())
+circle_two = Circle(5)     # create an instance of a Circle with radius 5
+print(circle_two.area()) 
+</code></pre>
+<pre><code>314.159
+78.53975
+</code></pre>
+<h2 id="circumference-method"><a class="header" href="#circumference-method"><code>circumference()</code> Method</a></h2>
+<p>You can calculate the area using <code>2 * pi * radius</code>. Again, remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
+<pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
+print(circle_one.circumference())
+circle_two = Circle(5)     # create an instance of a Circle with radius 5
+print(circle_two.circumference()) 
+62.8318
+31.4159
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can get started by copying and pasting the following into a new Python file.</p>
+<pre><code class="language-python">class Circle:
+  pass
+
+if __name__ == "__main__":
+  c1 = Circle(10)        # create an instance of a Circle with radius 10
+  print(c1.area())
+  print(c1.circumference())
+  
+  c2 = Circle(5)        # create an instance of a Circle with radius 5
+  print(c2.area())
+  print(c2.circumference())
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_9/magic_methods.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_9/instance_methods_vs_static_methods.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_9/magic_methods.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_9/instance_methods_vs_static_methods.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

@@ -8040,6 +8040,1416 @@ Calling the function...
 6
 Ending logging...
 </code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="unit-9---object-oriented-programming-1-oop"><a class="header" href="#unit-9---object-oriented-programming-1-oop">Unit 9 - Object Oriented Programming 1 (OOP)</a></h1>
+<p>This week, we begin object-oriented programming.
+Object-oriented programming is sometimes considered difficult, but the concept is simple:</p>
+<p><em>Instead of writing one big monolithic program with a bunch of functions, you write a bunch of simple, small, self-contained programs, each with their own functions. Then you make the small, self-contained programs communicate with each other by invoking each other’s functions, which collectively does the same thing that one big monolithic program would do.</em></p>
+<p>Done properly, a bunch of little programs should be easier to write, easier to debug, and easier to maintain than one big program. Also, you might be able to re-use some of the little programs in other applications or other parts of the same application.</p>
+<p>At least, that’s the idea. Whether object-oriented programming actually is easier than writing programs only modularised with functions is a matter of some debate (and largely beyond the scope of this module), but object-oriented programming is pervasive in the industry and will likely remain so for a long time, so it makes sense to learn it.</p>
+<p>To summarise what will be covered:</p>
+<ul>
+<li>A class defines instances, also known as objects, of that class. The relationship between a class and its instances is 0-to-many; you have a class and zero or more instances of it. This relationship can be understood in different ways:
+<ul>
+<li>
+<p>A class represents a category; an instance is in item in that category. For example, my little buddies Calvin and Indi are instances of the class Cat.</p>
+</li>
+<li>
+<p>A class is like the source code for a small, self-contained program. An instance of a class is that small program loaded into memory and ready to run.</p>
+</li>
+<li>
+<p>A class can represent a data type. Just as built-in types like <code>int</code>, <code>float</code>, and <code>str</code> are data types (and 3, 3.4, “fish” notionally instances thereof), you can create your own data types using classes and create instances of them. For example, you might create a Book class with instances “20,000 Leagues Under the Sea” and “The Hobbit”.</p>
+</li>
+<li>
+<p>A class is like a blueprint; instances are things made from the blueprint.</p>
+</li>
+</ul>
+</li>
+<li>You can make an instance do things by running, also known as invoking, its methods. A method is simply a function associated with a particular class, and thus all its instances. Collectively, methods represent the possible behaviour of a class, and thus all its instances.</li>
+<li>An instance usually contains data. This is stored in instance variables (sometimes called member variables) or fields. The data in instance variables is often described as representing the state of an instance. If the data in an instance has changed, we say the instance’s state has changed. In Python, the preferred mechanism for reading or changing instance data is via attributes or properties. We can also use methods to read or change instance variables. In languages like Java, the only way to read or change instance variables is via methods. In languages like C#, using properties is preferred, but methods can also be used to read or update instance variables.</li>
+<li>We say that an instance “can take care of itself”. In other words, you can ask an instance to do things (by invoking its methods), but you don’t have to know or care how the instance does it. You communicate with the instance – i.e., tell it to do things, or retrieve or change its data – through public methods and (in Python and some but not all other object-oriented languages) properties. The internal implementation details of the instance are kept hidden (i.e. private). This hiding of the internal implementation and data is often known as encapsulation.</li>
+</ul>
+<p>If you’ve not done object-oriented programming before, this may seem complicated and confusing, but it will become clearer over the next few weeks – and beyond if you take Programming II.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="classes-methods-and-objects"><a class="header" href="#classes-methods-and-objects">Classes, Methods and Objects</a></h1>
+<p><em>Instead of writing one big monolithic program with a bunch of functions, you write a bunch of simple, small, self-contained programs, each with its own functions. Then you make the small, self-contained programs communicate with each other by invoking each other’s functions, which collectively does the same thing that one big monolithic program would do.</em></p>
+<p>Done properly, a bunch of little programs should be easier to write, easier to debug, and easier to maintain than one big program. Also, you might be able to reuse some of the little programs in other applications or other parts of the same application.</p>
+<p>At least, that’s the idea. Whether object-oriented programming is easier than writing programs only modularised with functions is a matter of some debate (and largely beyond the scope of this module), but object-oriented programming is pervasive in the industry and will likely remain so for a long time, so it makes sense to learn it.</p>
+<h2 id="1-defining-a-class-and-a-method"><a class="header" href="#1-defining-a-class-and-a-method">1. Defining a Class and a Method</a></h2>
+<p>Before we define our first class, let's take a quick look back at types.</p>
+<h1 id="11-types-and-objects"><a class="header" href="#11-types-and-objects">1.1 Types and Objects</a></h1>
+<p>So far we have been using built-in types that Python gives us like <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. An object was an instance of one of these types, e.g. <code>5</code> is an object of type <code>int</code>.</p>
+<p>Python lets us check what type an object is with the <code>type()</code> function.</p>
+<pre><code class="language-python">x = 5
+print(type(x))
+</code></pre>
+<pre><code>&lt;class 'int'&gt;
+</code></pre>
+<p>Now, what if we want to build our own types? This is exactly where classes come in, object orientation is a way of representing types and this is what we are about to learn.</p>
+<p>Let's start by making a simple <code>class</code> that represents a pet. Yes, that is right, a pet, you can represent whatever you like, you are the architect!</p>
+<p>This <code>class</code> will be a blueprint (template) that will let us create many pets.</p>
+<p>We will start by giving our <code>Pet</code> class a single method (this is like a function, but it belongs to the class) called <code>talk()</code> which will just allow an instance of a pet to say Hi.</p>
+<p>The following code does this and also create two instances of Pet and invokes (calls) the <code>talk()</code> method for each instance of the class (object). You will also notice that <code>talk</code> is defined with the word <code>self</code> as the first parameter. This will be explained in the next lesson.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+
+    # This is a method, it belongs to the instance of the pet created
+    def talk(self):
+        print("Hi, I am an instance of pet")
+
+if __name__ == "__main__":
+    # create an instance of Pet
+    pet_one = Pet()
+    # create another instance of Pet
+    pet_two = Pet()
+    # call the method talks on the object pet_one
+    pet_one.talk()
+    # call the method talks on the object pet_two
+    pet_two.talk()
+</code></pre>
+<div style="page-break-after:always"></div>
+<pre><code>Hi, I am an instance of pet
+Hi, I am an instance of pet
+</code></pre>
+<p>OK, so nothing really magic here yet...</p>
+<h3 id="11-type-of-a-class"><a class="header" href="#11-type-of-a-class">1.1 Type of a Class</a></h3>
+<p>Before we move on, back to types, let's check what type our <code>Pet</code> objects are.</p>
+<pre><code class="language-python">pet_one = Pet()
+print(type(pet_one))
+</code></pre>
+<pre><code>&lt;class 'Pet'&gt;
+</code></pre>
+<p>Ah so the type of <code>pet_one</code> is the <code>Pet</code> class, this now starts to shed some light on other built-in types such as <code>int</code>, <code>float</code>, <code>str</code> and also why we got the <code>class</code> word in front of our type.</p>
+<p>Internally Python uses classes to build its built-in types.</p>
+<h1 id="-task--42"><a class="header" href="#-task--42">=== TASK ===</a></h1>
+<p>Create a class to represent a person.</p>
+<p>Your person class should be called <code>Person</code> and have one method called <code>wave()</code> which should print out <code>Hi, I am a person and I am waving!</code></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="constructors-and-attributes"><a class="header" href="#constructors-and-attributes">Constructors and Attributes</a></h1>
+<h2 id="1-constructors"><a class="header" href="#1-constructors">1. Constructors</a></h2>
+<p>Constructors are a special method that you can define that is called when you first create an instance of a class. In Python it is given the name <code>__init__()</code> (for initialise the object), again we put the word <code>self</code> as the first parameter.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self):
+        print("Creating a new pet")
+
+    def talk(self):
+        print("Hi, I am an instance of pet")
+
+if __name__ == "__main__":
+    # create an instance of Pet, which will invoke the constructor
+    pet_one = Pet()
+    # create another instance of Pet, which will invoke the constructor
+    pet_two = Pet()
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<pre><code>Creating a new pet
+Creating a new pet
+Hi, I am an instance of pet
+Hi, I am an instance of pet
+</code></pre>
+<p>OK, again that is all very nice, but why!?</p>
+<div style="page-break-after:always"></div>
+<h2 id="2-attributes"><a class="header" href="#2-attributes">2. Attributes</a></h2>
+<p>Attributes are names (variables) that we can define in classes, this is where the real power starts to show.</p>
+<p>It allows us to create instances of the <code>class</code> with different data for the attributes. Hence we can now have different instances (objects) of <code>Pet</code> that have different names.</p>
+<h3 id="21-initialising-attributes"><a class="header" href="#21-initialising-attributes">2.1 Initialising Attributes</a></h3>
+<p>We do this by creating a name attribute that our constructor <code>__init__()</code> takes as a parameter and then sets for the instance of the class using <code>self</code>.</p>
+<p>It is key to note the use of <code>self</code>. In both <code>__init__()</code> and <code>talk()</code> it is the first parameter. You don't have to call it <code>self</code>, but it is convention.</p>
+<p><code>self</code> gives us access to the data for the given instance. That is <code>self.name</code> contains different data for the instance <code>pet_one</code> and the instance <code>pet_two</code>.</p>
+<p>The <code>class</code> now looks as follows:</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    # take 1 parameter into the constructor - name
+    def __init__(self, name):
+        print("Creating a new pet")
+        # set the instance attribute to the one passed into the constructor
+        self.name = name 
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name}")
+
+if __name__ == "__main__":
+    # create an instance of Pet, which will invoke the constructor
+    pet_one = Pet("Fidget")
+    # create another instance of Pet, which will invoke the constructor
+    pet_two = Pet("Rex")
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>This now prints out:</p>
+<pre><code>Creating a new pet
+Creating a new pet
+Hi, my name is Fidget
+Hi, my name is Rex
+</code></pre>
+<p>We can extend this so that our pets have an age.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age 
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_two = Pet("Rex", 5)
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+Hi, my name is Rex and I am 5 years old.
+</code></pre>
+<h3 id="22-keyword-attributes"><a class="header" href="#22-keyword-attributes">2.2 Keyword Attributes</a></h3>
+<p>We can also add attributes that have a default value by using a keyword argument in our constructor <code>__init__()</code>.</p>
+<p>Here we add an attribute for the number of legs a <code>Pet</code> has. We will assume a <code>Pet</code> has <code>4</code> legs unless overridden.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age, no_legs=4):
+        self.name = name
+        self.age = age 
+        self.no_legs = no_legs
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+        print(f"I have {self.no_legs} legs.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_two = Pet("Cuckoo", 5, 2)
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+I have 4 legs.
+Hi, my name is Cuckoo and I am 5 years old.
+I have 2 legs.
+</code></pre>
+<h3 id="23-accessing-attributes"><a class="header" href="#23-accessing-attributes">2.3 Accessing Attributes</a></h3>
+<p>We can also access the name and age via the class instance (object).</p>
+<pre><code class="language-python">print(pet_one.name) # prints Fidget
+print(pet_one.age)  # prints 12
+</code></pre>
+<h3 id="24-editing-attributes"><a class="header" href="#24-editing-attributes">2.4 Editing Attributes</a></h3>
+<p>All attributes are public in Python and can be changed. We will talk about how to make something private later (in Python it is more obfuscated and not really private).</p>
+<p>Here we amend the <code>age</code> attribute of <code>pet_one</code>.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age 
+
+    def talk(self):
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_one.talk()
+    pet_one.age = 13
+    pet_one.talk()
+</code></pre>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+Hi, my name is Fidget and I am 13 years old.
+</code></pre>
+<h1 id="-task--43"><a class="header" href="#-task--43">=== TASK ===</a></h1>
+<p>Create a class called <code>Book</code>.</p>
+<p>Your class should have the following attributes:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>Title of the book</td></tr>
+<tr><td><code>author</code></td><td>Author of the book</td></tr>
+<tr><td><code>price</code></td><td>Price  of the book</td></tr>
+</tbody></table>
+</div>
+<p>And optional parameters:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th><th>Default Value</th></tr></thead><tbody>
+<tr><td><code>no_pages</code></td><td>Number of pages in the book</td><td><code>None</code></td></tr>
+<tr><td><code>year</code></td><td>Year first published</td><td><code>None</code></td></tr>
+</tbody></table>
+</div>
+<p>It should also have a method called <code>description()</code> - HINT: Remember <code>self</code>.</p>
+<p>When called, <code>description()</code> should return the description.</p>
+<p>Here is an example of how <code>Book</code> should work.</p>
+<h3 id="example-1-1"><a class="header" href="#example-1-1">Example 1</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+</code></pre>
+<h3 id="example-2-1"><a class="header" href="#example-2-1">Example 2</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+No. of Pages: 328
+</code></pre>
+<h3 id="example-3-1"><a class="header" href="#example-3-1">Example 3</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, year=1949)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+Year Published: 1949
+</code></pre>
+<h3 id="example-4"><a class="header" href="#example-4">Example 4</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328, year=1949)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+Year Published: 1949
+No. of Pages: 328
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="magic-methods"><a class="header" href="#magic-methods">Magic Methods</a></h1>
+<p>In Python methods that start with a double underscore (dunder) and end with a double underscore are known as magic methods or dunder methods.</p>
+<p>These methods are not supposed to be used by the programmer, but they are used by Python for special operations on the class.</p>
+<p>For example, when you add two numbers of type <code>int</code>, python invokes (calls) the <code>__add__()</code> method for the <code>int</code> class.</p>
+<p>If you type <code>dir(int)</code> into the <strong>terminal</strong> you will get a list of all the method names defined in the <code>int</code> class:</p>
+<pre><code>['__abs__', '__add__', '__and__', '__bool__', '__ceil__', '__class__', '__delattr__', '__dir__', '__divmod__', '__doc__', '__eq__', '__float__', '__floor__', '__floordiv__', '__format__', '__ge__', '__getattribute__', '__getnewargs__', '__gt__', '__hash__', '__index__', '__init__', '__init_subclass__', '__int__', '__invert__', '__le__', '__lshift__', '__lt__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__', '__or__', '__pos__', '__pow__', '__radd__', '__rand__', '__rdivmod__', '__reduce__', '__reduce_ex__', '__repr__', '__rfloordiv__', '__rlshift__', '__rmod__', '__rmul__', '__ror__', '__round__', '__rpow__', '__rrshift__', '__rshift__', '__rsub__', '__rtruediv__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__truediv__', '__trunc__', '__xor__', 'as_integer_ratio', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'numerator', 'real', 'to_bytes']
+</code></pre>
+<p>You can see that <code>int</code> has an <code>__add__()</code> method, this is the method that is actually invoked (called) when you use the <code>+</code> operator. e.g. <code>5 + 3</code>.</p>
+<p>We can even do this manually (try it in the terminal):</p>
+<pre><code class="language-python">x = 5
+x.__add__(3) # will return a new int object 8
+</code></pre>
+<p>What Python does is provide you with the <code>+</code> operator because it makes sense too, but really it is doing the above.</p>
+<p><strong>NOTE: You should never invoke (call) a magic method yourself, they are used by other methods or special symbols like <code>+</code>.</strong></p>
+<h2 id="1-__init__-method"><a class="header" href="#1-__init__-method">1. __init__() Method</a></h2>
+<p>We have already seen this method. This is the method that gets invoked when an instance of a class is created.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+</code></pre>
+<p>Here <code>Person("Sarah")</code> creates an instance of the class by passing <code>__init__()</code> the value <code>Sarah</code>, this is then bound to <code>name</code> and in turn, this is then set as the instance attribute <code>self.name</code>.</p>
+<h2 id="2-__str__-method"><a class="header" href="#2-__str__-method">2. __str__() Method</a></h2>
+<p>The <code>__str__()</code> method is the method called when we try and print an object. It returns a <code>str</code> (string).</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+  print(person_one) # prints something like &lt;__main__.Person object at 0x7fdf15fe3640&gt;
+</code></pre>
+<p>The default printing of an object is just its name and the memory location of the object.</p>
+<p>Python knows to call the <code>__str()__</code> method, but we can do it manually:</p>
+<pre><code class="language-python">print(person_one.__str__()) # prints something like &lt;__main__.Person object at 0x7fdf15fe3640&gt;
+</code></pre>
+<p>We can choose to overwrite this to print something more sensible.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name):
+    self.name = name
+
+  def __str__(self):
+    desc = "Instance of Person\n\n"
+      desc +=  f"Name: {self.name}"
+    return desc
+
+if __name__ == "__main__":
+  person_one = Person("Sarah") # Here we call __init__("Sarah") i.e. name = "Sarah"
+  print(person_one)
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Instance of Person
+
+Name: Sarah
+</code></pre>
+<h2 id="3-__eq__-method"><a class="header" href="#3-__eq__-method">3. __eq__() Method</a></h2>
+<p>The <code>__eq__()</code> method is the method called when we use the <code>==</code> operator.</p>
+<p>We can make use of this for our <code>Person</code> class. While this is a bit odd, it demonstrates how to use it. We will say an instance of a <code>Person</code> is equal to another instance if the <code>name</code> and <code>age</code> are the same in both instances.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  # test if the name and age are the same.
+  def __eq__(self, other):
+    # test if this instance (self) has the same name and age as other.
+    if self.name == other.name and self.age == other.age:
+      return True
+    else:
+      return False
+    
+
+if __name__ == "__main__":
+  person_one = Person("Sarah", 27) 
+  person_two = Person("Sarah", 29) 
+  person_three = Person("Sarah", 27)
+  print(person_one == person_two) # prints False because age is different
+  print(person_one == person_three) # prints True because name and age are the same
+</code></pre>
+<h2 id="4-__add__-method"><a class="header" href="#4-__add__-method">4. __add()__ Method</a></h2>
+<p>The last method we will look at (we also started with it) is  <code>__add__()</code> which is called when we use the <code>+</code> operator.</p>
+<p>Again we can make use of this for our <code>Person</code> class. Again this is a bit odd, but it demonstrates how to use it. We will say that we add an instance of a <code>Person</code>with another instance by adding the names and the ages and creating a new person.</p>
+<p>Clearly this is nonsense, but it shows how we can add two instances of the same <code>class</code> and get a new instance of a the same <code>class</code>.</p>
+<p>If we think about adding two ints, <code>1+2</code> will create a new int with value 3. This is essentially what we are doing here.</p>
+<pre><code class="language-python">class Person:
+  """ A simple person class """
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+  # add the ages of this instance and other
+  def __add__(self, other):
+    name = self.name + other.name
+    age = self.age + other.age
+    return Person(name, age)   # clearly this is nonsense, but you are returning a new Person object by adding the other two person objects
+
+if __name__ == "__main__":
+  person_one = Person("Sarah", 27) 
+  person_two = Person("Bob", 35) 
+  print(person_one + person_two) # prints 62
+</code></pre>
+<h2 id="list-of-all-built-in-methods"><a class="header" href="#list-of-all-built-in-methods">List of all Built-in Methods</a></h2>
+<p>You can find a comprehensive list of magic methods via the following link:</p>
+<p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
+<h1 id="-task--44"><a class="header" href="#-task--44">=== TASK ===</a></h1>
+<p>Create a class called <code>Point</code>.</p>
+<p><code>Point</code> should have two attributes:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>x-coordinate of the point</td></tr>
+<tr><td><code>y</code></td><td>y-cordinate of the point</td></tr>
+</tbody></table>
+</div>
+<p><strong>Make sure the attributes are named as per the table.</strong></p>
+<p>You should override the <code>__init__()</code>, <code>__str__()</code>, <code>__add__()</code>, <code>__sub__()</code> and <code>__mul__()</code> methods.</p>
+<hr />
+<h2 id="__init__-method"><a class="header" href="#__init__-method"><code>__init__()</code> Method</a></h2>
+<p>You should be able to create a new point as follows.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+</code></pre>
+<h2 id="__str__-method"><a class="header" href="#__str__-method"><code>__str__()</code> Method</a></h2>
+<p>You should be able to print out a point as follows.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+print(point_one)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 3
+y: 2
+</code></pre>
+<h2 id="__add__-method"><a class="header" href="#__add__-method"><code>__add__()</code> Method</a></h2>
+<p>You should be able to add two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one + point_two # creates a new instance of point (object) x=8, y=5, i.e. Point(8,5)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 8
+y: 5
+</code></pre>
+<h2 id="__sub__-method"><a class="header" href="#__sub__-method"><code>__sub__()</code> Method</a></h2>
+<p>You should be able to subtract two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one - point_two # creates a new instance of point (object) x=-2, y=-1, i.e. Point(-2,-1)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: -2
+y: -1
+</code></pre>
+<h2 id="__mul__-method"><a class="header" href="#__mul__-method"><code>__mul__()</code> Method</a></h2>
+<p>You should be able to multiply two points as follows. NOTE: This should return a new <code>Point</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,3) # creates a point with x=5, y=3
+point_three = point_one * point_two # creates a new instance of point (object) x=15, y=6, i.e. Point(15,6)
+print(point_three)
+</code></pre>
+<p>Should print:</p>
+<pre><code>Instance of Point
+
+x: 15
+y: 6
+</code></pre>
+<h2 id="__eq__-method"><a class="header" href="#__eq__-method"><code>__eq__()</code> Method</a></h2>
+<p>You should be able to test if two points are equal as follows. NOTE: This should return a new <code>bool</code> object.</p>
+<pre><code class="language-python">point_one = Point(3,2) # creates a point with x=3, y=2
+point_two = Point(5,2) # creates a point with x=5, y=2
+point_three = Point(3,2) # creates a point with x=3, y=2
+print(point_one == point_two) # prints False because x is different
+print(point_one == point_three) # prints True because x and y are the same
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">class Point:
+  """ A simple representation of a point in 2d space"""
+  pass
+
+
+if __name__ == "__main__":
+  point_one = Point(3,2)
+  print(point_one)
+  print()
+  point_two = Point(5,3)
+  print(point_two)
+  print()
+  point_three = point_one + point_two
+  print(point_three)
+  print()
+  point_four = point_one - point_two
+  print(point_four)
+  print()
+  point_five = point_one * point_two
+  print(point_five)
+  print()
+  print(point_one == point_two) 
+</code></pre>
+<p>If your class is implemented correctly it will print out the following.</p>
+<pre><code>Instance of Point
+
+x: 3
+y: 2
+
+Instance of Point
+
+x: 5
+y: 3
+
+Instance of Point
+
+x: 8
+y: 5
+
+Instance of Point
+
+x: -2
+y: -1
+
+Instance of Point
+
+x: 15
+y: 6
+
+False
+</code></pre>
+<h1 id="references-17"><a class="header" href="#references-17">References</a></h1>
+<p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h2 id="class-attributes-vs-instance-attributes"><a class="header" href="#class-attributes-vs-instance-attributes">Class Attributes vs Instance Attributes</a></h2>
+<p>So far our attributes have belonged to the instance of a class (object).</p>
+<p>We can do something else and make an attribute that belongs to the class (type) itself.</p>
+<h2 id="1-instance-attributes"><a class="header" href="#1-instance-attributes">1. Instance Attributes</a></h2>
+<p>Instance attributes are those that belong to the instance of a class (object). An instance attribute is attached to the instance, by convention, using the word <code>self</code>.</p>
+<p>There are used to access the data within a given instance of the class.</p>
+<p>You will also hear them referred to as member variables or member fields, especially in other languages.</p>
+<p>For example:</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+
+  # access the pet_one instance attribute name
+  print(pet_one.name)  # prints Fidget
+  print(vars(pet_one)) # print pet_one instance attributes
+  print(vars(pet_two)) # print pet_two instance attributes
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Fidget
+{'name': 'Fidget', 'age': 12}
+{'name': 'Rex', 'age': 5}
+</code></pre>
+<p>You will notice that we printed out <code>vars(pet_one)</code> and <code>vars(pet_two)</code>.</p>
+<p><code>vars()</code> returns the <code>__dict__</code> (dictionary mapping) attribute of the given object. <code>__dict__</code> is a dictionary that stores the attributes associated with the instance of the class (object). So <code>pet_one.__dict__</code> stores the attributes associated with <code>pet_one</code> and <code>pet_two.__dict__</code> stores the attributes associated with <code>pet_two</code>.</p>
+<p>You can see that both contain <code>name</code> and <code>age</code> but they have different data because they are separate instances of the class <code>Pet</code>.</p>
+<h2 id="2-class-attributes"><a class="header" href="#2-class-attributes">2. Class Attributes</a></h2>
+<p>As well as having attributes that belong to instances of the class, we can also have attributes that belong to the class.</p>
+<p>This simple example now defines a <code>no_pets</code> attribute that belongs to the class, it will track how many instances have been created, i.e. the number of pets.</p>
+<p>Notice that it is not attached using <code>self</code>.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  no_pets = 0  # number of pets
+
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 2
+
+  pet_three = Pet("Indie", 7)
+
+  # access the class attribute via instance
+  print(pet_one.no_pets) # prints 3
+  print(pet_two.no_pets) # prints 3
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 3
+</code></pre>
+<p>Prints out:</p>
+<pre><code>2
+3
+3
+3
+</code></pre>
+<p>Each time a new instance is created, the <code>__init__()</code> method (constructor) is called. This then increments the class attribute by <code>1</code> using <code>Pet.no_pets += 1</code>. Notice that instead of using <code>self</code>, we used the class name <code>Pet</code>.</p>
+<p>The example above demonstrates that you can access a class attribute via either an instance or the class itself.</p>
+<p>We can list all the attributes and methods of the class using <code>vars()</code>.</p>
+<pre><code class="language-python">print(vars(Pet))
+</code></pre>
+<p>You will see this has an attribute <code>no_pets</code>, confirming it is a class attribute. You can look up the mappingproxy, but it is sort of a wrapped read-only version of the dictionary. Just see it as a dictionary unless you are overly interested.</p>
+<pre><code>mappingproxy({'__module__': '__main__', '__doc__': ' A pet class ', 'no_pets': 3, '__init__': &lt;function Pet.__init__ at 0x7ff0bd764b80&gt;, '__dict__': &lt;attribute '__dict__' of 'Pet' objects&gt;, '__weakref__': &lt;attribute '__weakref__' of 'Pet' objects&gt;})
+</code></pre>
+<h2 id="3-instance-namespace-vs-class-namespace"><a class="header" href="#3-instance-namespace-vs-class-namespace">3. Instance Namespace vs Class Namespace</a></h2>
+<p>Beneath the hood, Python is using something called namespaces.</p>
+<p><em>"A namespace is a mapping from names to objects. Most namespaces are currently implemented as Python dictionaries, but that’s normally not noticeable in any way (except for performance), and it may change in the future.</em></p>
+<p><em>Examples of namespaces are the set of built-in names (containing functions such as <code>abs(),</code> and built-in exception names); the global names in a module; and the local names in a function invocation. In a sense, the set of attributes of an object also forms a namespace.</em></p>
+<p><em>The important thing to know about namespaces is that there is no relation between names in different namespaces; for instance, two different modules may both define a function maximize without confusion — users of the modules must prefix it with the module name."</em></p>
+<p><a href="http://docs.python.org/2/tutorial/classes.html">Python Scopes and Namespaces</a></p>
+<p>In the following example, we access the class attribute <code>no_pets</code> via the instance and the class.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  no_pets = 0  # number of pets
+
+  def __init__(self, name):
+    self.name = name
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 12)
+  # access the class attribute via instance
+  print(pet_one.no_pets)
+  # access the class attribute directly
+  print(Pet.no_pets)  # prints 3
+</code></pre>
+<p>What is happening here is that when we try and access it using <code>pet_one.no_pets</code>, Python looks in the instance namespace, that is it looks in <code>pet_one.__dict__</code>. When it fails to find this, it then looks in the class namespace, that is <code>Pet.__dict__</code>.</p>
+<p>The instance namespace always takes precedence over the class namespace.</p>
+<p><strong>Do not do the following, it is just an example to illustrate a point</strong>.</p>
+<p>We can do the following, define a class attribute and an instance attribute with the same name, e.g. <code>name</code>.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class variable
+  name = "Pet"  # number of pets
+
+  def __init__(self, name):
+    self.name = name
+    # increment class attribute by 1
+
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget")
+  # access the class attribute via instance
+  print(pet_one.name)
+  # access the class attribute directly
+  print(Pet.name) 
+</code></pre>
+<p>Which will print:</p>
+<pre><code>Fidget
+Pet
+</code></pre>
+<p>This is because the instance <code>pet_one</code> looks at its namespace first and finds <code>name</code>, so it uses that.</p>
+<p>You can check by printing out the instance and the class namespaces.</p>
+<pre><code class="language-python">print(vars(pet_one))
+</code></pre>
+<p>Prints outs,</p>
+<pre><code>{'name': 'Fidget'}
+</code></pre>
+<p>and,</p>
+<pre><code class="language-python">print(vars(Pet))
+</code></pre>
+<p>prints out:</p>
+<pre><code>mappingproxy({'__module__': '__main__', '__doc__': ' A pet class ', 'name': 'Pet', '__init__': &lt;function Pet.__init__ at 0x7fa1c82aeaf0&gt;, '__dict__': &lt;attribute '__dict__' of 'Pet' objects&gt;, '__weakref__': &lt;attribute '__weakref__' of 'Pet' objects&gt;})
+</code></pre>
+<h1 id="-task--45"><a class="header" href="#-task--45">=== TASK ===</a></h1>
+<p>Create a class called <code>Circle</code>.</p>
+<p>Your class should have one instance attribute named <code>radius</code>.</p>
+<p>It should also have a class attribute called <code>pi</code> set to a value of <code>3.14159</code>.</p>
+<pre><code class="language-python">print(Circle.pi) # prints 3.14159
+</code></pre>
+<p>Also, create two methods called <code>area()</code> and <code>circumference()</code>.</p>
+<h2 id="area-method"><a class="header" href="#area-method"><code>area()</code> Method</a></h2>
+<p>You can calculate the area using <code>pi * radius**2</code>. Remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
+<pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
+print(circle_one.area())
+circle_two = Circle(5)     # create an instance of a Circle with radius 5
+print(circle_two.area()) 
+</code></pre>
+<pre><code>314.159
+78.53975
+</code></pre>
+<h2 id="circumference-method"><a class="header" href="#circumference-method"><code>circumference()</code> Method</a></h2>
+<p>You can calculate the area using <code>2 * pi * radius</code>. Again, remember that <code>pi</code> will be a class attribute and radius an instance attribute, so you will have to amend the formula appropriately.</p>
+<pre><code class="language-python">circle_one = Circle(10)    # create an instance of a Circle with radius 10
+print(circle_one.circumference())
+circle_two = Circle(5)     # create an instance of a Circle with radius 5
+print(circle_two.circumference()) 
+62.8318
+31.4159
+</code></pre>
+<h2 id="getting-started-1"><a class="header" href="#getting-started-1">Getting Started</a></h2>
+<p>You can get started by copying and pasting the following into a new Python file.</p>
+<pre><code class="language-python">class Circle:
+  pass
+
+if __name__ == "__main__":
+  c1 = Circle(10)        # create an instance of a Circle with radius 10
+  print(c1.area())
+  print(c1.circumference())
+  
+  c2 = Circle(5)        # create an instance of a Circle with radius 5
+  print(c2.area())
+  print(c2.circumference())
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="instance-methods-vs-static-methods"><a class="header" href="#instance-methods-vs-static-methods">Instance Methods vs Static Methods</a></h1>
+<p>To date we have been using instance methods, these methods are bound to an instance of a class (object) and can access the attributes attached to that instance.</p>
+<p>In this lesson, we will take a look at another type, static methods.</p>
+<h1 id="instance-methods"><a class="header" href="#instance-methods">Instance Methods</a></h1>
+<p>Instance methods are methods that are bound to a given instance of a class (object) and therefore have access to the instance data, the data attached to <code>self</code>.</p>
+<p>The first parameter, by convention, should be <code>self</code> which is a reference to the instance.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    ## instance attributes
+    self.name = name
+    self.age = age
+
+  # instance method, self should be the first parameter
+  def talk(self):
+    print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 17)
+  pet_one.talk()
+</code></pre>
+<p>will print out:</p>
+<pre><code>Hi, my name is Fidget and I am 17 years old.
+</code></pre>
+<p>We can also have other parameters in a method, but <code>self</code> is still the first parameter. For example, we can add another parameter <code>n</code> to <code>talk()</code>, this will actually be the first parameter of the method call.</p>
+<p>For example,</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+
+  def __init__(self, name, age):
+    ## instance attributes
+    self.name = name
+    self.age = age
+
+  # instance method, self should be the first parameter
+  def talk(self, n):
+    for _ in range(n):
+      print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+  pet_one = Pet("Fidget", 17)
+  pet_one.talk(3) # call the method pet_one with n=3
+</code></pre>
+<p>will print out:</p>
+<pre><code>Hi, my name is Fidget and I am 17 years old.
+Hi, my name is Fidget and I am 17 years old.
+Hi, my name is Fidget and I am 17 years old.
+</code></pre>
+<p>We say <code>talk()</code> takes 1 parameter, <code>self</code> is not included.</p>
+<h1 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h1>
+<p>A static method is a method that does not have access to the instance attributes, but it can access a class attribute (read-only). It is bound to the class. <strong>Therefore, we do not need an instance of the class to use the method</strong></p>
+<p>Here we have a single class attribute <code>no_pets</code> that tracks the number of pets (instances) of <code>Pet</code> created. We also create a static method called <code>print_no_pets</code>, which uses the class attribute.</p>
+<pre><code class="language-python">class Pet:
+  """ A pet class """
+  # define a class attribute
+  no_pets = 0
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+    # increment class attribute by 1
+    Pet.no_pets += 1
+
+  @staticmethod
+  def print_no_pets():
+    print(f"There are {Pet.no_pets} pets.")
+
+if __name__ == "__main__":
+  # call the static method on the class
+  Pet.print_no_pets() # prints There are 0 pets.
+  pet_one = Pet("Fidget", 12)
+  pet_two = Pet("Rex", 5)
+  pet_three = Pet("Indie", 7)
+  # call the static method on the class
+  Pet.print_no_pets() # prints There are 3 pets.
+  # call the static method via the instance 
+  pet_one.print_no_pets() # prints There are 3 pets.
+</code></pre>
+<p>You will notice that we have used the decorator <code>@staticmethod</code>. This tells the method that the first parameter should not be treated as the instance reference (normally  <code>self</code>).</p>
+<p>We also did not need an instance of the class to call the method, but we could also call the method using an instance. This is the same as with class attributes, please read the part about instance and class namespaces in the Class Attribute lesson.</p>
+<p>Here is another example of a <code>Mathematics</code> class, normally we would do this as a module in Python, but in other languages such as Java and C#, classes like this with static methods are quite common. Normally referred to as a utility (helper) class.</p>
+<p>It is also a pretty useless class as all of these are built into Python.</p>
+<p>The point is we do not need an instance of the class to use it!</p>
+<pre><code class="language-python">class Mathematics:
+  @staticmethod
+  def add(x,y):
+    return x + y
+  
+  @staticmethod
+  def sub(x,y):
+    return x - y
+
+  @staticmethod
+  def pow(x,n):
+    return x**n
+
+if __name__ == "__main__":
+  print(Mathematics.add(10,5)) # prints 15
+  print(Mathematics.sub(10,5)) # prints 5
+  print(Mathematics.pow(10,3)) # prints 100
+</code></pre>
+<h1 id="-task--46"><a class="header" href="#-task--46">=== TASK ===</a></h1>
+<p>Create a class called <code>Person</code>. This should have a <code>first_name</code>, <code>surname</code> and <code>age</code> attribute.</p>
+<p>Create a static method called <code>format_name_comma()</code>. The reason we want this to be static is we can imagine that it has a use even when we don't have an instance of the class.</p>
+<p>You should be able to invoke <code>format_name_comma()</code> as follows:</p>
+<pre><code class="language-python">print(Person.format_name_comma("Joe", "Bloggs")) # prints Bloggs, Joe
+</code></pre>
+<p>You should also implement the <code>__str__()</code> method which should return the formatted name using the instance attributes <code>first_name</code> and <code>surname</code>. Really you should reuse the static method <code>format_name_comma()</code> from within <code>__str__()</code>.</p>
+<p>You should then be able to run the following code.</p>
+<pre><code class="language-python">person_one = Person("Joe", "Bloggs", 27)
+print(person_one) # prints Bloggs, Joe
+</code></pre>
+<h2 id="getting-started-2"><a class="header" href="#getting-started-2">Getting Started</a></h2>
+<p>You can copy and paste the following into <strong>main.py</strong> to get started.</p>
+<pre><code class="language-python">class Person:
+  pass
+
+if __name__ == "__main__":
+  print(Person.format_name_comma("Joe", "Bloggs")) # prints Bloggs, Joe
+  person_one = Person("Joe", "Bloggs", 27)
+  print(person_one) # prints Bloggs, Joe
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-critter-program"><a class="header" href="#the-critter-program">The Critter Program</a></h1>
+<p>The following is a very simple program that demonstrates creating an instance of a class.</p>
+<p>The class also contains:</p>
+<ul>
+<li><code>__init__()</code> - constructor for the class.</li>
+<li><code>total</code> - a class attribute which tracks the number of instances of the class created.</li>
+<li><code>status</code> - a static method that prints out how many instances of the class are created using the class attribute <code>total</code>.</li>
+</ul>
+<pre><code class="language-python">class Critter:
+  """A virtual critter class"""
+  total = 0
+
+  def __init__(self, name):
+   print("A critter has been born!")
+   self.name = name
+   Critter.total += 1
+
+  # this stops the first argument being the instance
+  @staticmethod
+  def status():
+    print("\nThe total number of critters is", Critter.total)
+
+def main():
+  print("Accessing the class attribute Critter.total:", end=" ")
+  print(Critter.total)
+  print("\nCreating critters.")
+  crit_one = Critter("critter 1")
+  crit_two = Critter("critter 2")
+  crit_three = Critter("critter 3")
+  Critter.status()
+  print("\nAccessing the class attribute through an object:", end= " ")
+  print(crit_one.total)
+  input("\n\nPress the enter key to exit.")
+  
+
+if __name__ == "__main__":  
+  main()
+</code></pre>
+<p>You can copy this program into a new Python file and run the tests to pass them.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="encapsulation"><a class="header" href="#encapsulation">Encapsulation</a></h1>
+<p>In this lesson, we will learn about encapsulation and how to implement it in Python. Python differs from C-style languages in its implementation of this concept.</p>
+<p>We will explore:</p>
+<ul>
+<li>Encapsulation</li>
+<li>Private Attributes and Private Methods</li>
+<li>Getters and Setters</li>
+<li>Properties</li>
+</ul>
+<p>The Python way to do things now is properties, so please read the guidance at the end of the lesson on how to design classes.</p>
+<h2 id="1-encapsulation"><a class="header" href="#1-encapsulation">1. Encapsulation</a></h2>
+<p>We say that an instance of a class (object) “can take care of itself”. In other words, you can ask an instance to do things (by invoking its methods), but you don’t have to know or care how the instance does it. You communicate with the instance – i.e., tell it to do things, or retrieve or change its data – through public methods and (in C# and some but not all other object-oriented languages) properties. The internal implementation details of the instance are kept hidden (i.e. private). This hiding of the internal implementation and data is often known as encapsulation.</p>
+<p>Python has its interpretation and implementation of this concept. Different, but neither right nor wrong!</p>
+<p>You should imagine your class as having publicly exposed things that let you interact with an instance. This is known as the classes API (application programming interface).</p>
+<h3 id="11-an-insightful-analogy"><a class="header" href="#11-an-insightful-analogy">1.1 An Insightful Analogy</a></h3>
+<p>An analogy is that you have 5 senses that allow you to interact with the world, for example, I can communicate with you with sound (ear) or visually (eyes), but I can't directly access your brain. In a way, your senses are like public methods exposed to the outside world, but your brain and other internal parts are private, they are used internally by your body.</p>
+<p><img src="unit_9/assets/public_vs_private.png" alt="Public and Private Methods" title="Public and Private Methods" /></p>
+<h2 id="2-private-attributes-and-private-methods"><a class="header" href="#2-private-attributes-and-private-methods">2. Private Attributes and Private Methods</a></h2>
+<p>In Python there is no such thing as privacy, everything is public, and you can always access it. So no point in this section right?</p>
+<p>Well not quite. Python has two ways of doing this.</p>
+<ol>
+<li>Use one leading underscore only for non-public methods and instance variables.</li>
+<li>To avoid name clashes with subclasses, use two leading underscores to invoke Python’s name-mangling rules.</li>
+</ol>
+<p>No 2. does not make sense in this unit as we have not yet introduced inheritance. We will come back to this when we do.</p>
+<h3 id="21-single-leading-underscore-attribute"><a class="header" href="#21-single-leading-underscore-attribute">2.1 Single Leading Underscore (Attribute)</a></h3>
+<p>By convention when you want to indicate that an attribute or method should only be used within a class itself, you name it with a single leading underscore.</p>
+<p>This is directly from the official Python documentation.</p>
+<p>"a name prefixed with an underscore (e.g. _spam) should be treated as a non-public part of the API"</p>
+<p><a href="https://docs.python.org/3/tutorial/classes.html">Python Docs - Classes</a></p>
+<p>Here is an example that represents a student that uses a single leading underscore to indicate that <code>_first_name</code>, <code>_surname</code> and <code>_id</code> are private and should not be accessed or edited outside the class. We leave <code>age</code> and <code>email</code> as public as we want to access these from outside the class.</p>
+<p>We also include a public method (no leading underscore) that returns the full name of the student.</p>
+<pre><code class="language-python">class Student:
+  def __init__(self, first_name, surname, age, email, id):
+    self._first_name = first_name
+    self._surname = surname
+    self.age = age
+    self.email = email
+    self._id = id  
+  
+  def get_full_name(self):
+    return f"{self._first_name} {self._surname}"
+    
+if __name__ == "__main__":
+  student_one = Student("Ada", "Lovelace", 36, "a.lovelace@derby.ac.uk", "10010101")
+
+  # DO NOT DO THIS! You can, but the convention is this is now a non-public (private) attribute
+  print(student_one._id) # prints 10010101
+  print(student_one._first_name) # prints Ada
+
+  # DO NOT DO THIS! You can, but now you are messing with something that should only be messed with inside the class!
+  student_one._id = "12345678" # overwrites the non-public (private) attribute 
+
+  print(student_one.get_full_name())
+</code></pre>
+<p>Here the public API for the class is the instance attributes <code>age</code> and <code>email</code> and the instance method <code>get_full_name()</code>.</p>
+<p><strong>Question: Should <code>age</code> be public?</strong></p>
+<h2 id="3-getters-and-setters"><a class="header" href="#3-getters-and-setters">3. Getters and Setters</a></h2>
+<p>How do we give access to our private attributes then?</p>
+<p>The answer in most languages is to use getters (accessors) and setters (mutators). These are methods that get the value of our private attribute and set the value of our private attribute. They do this internally.</p>
+<p>The following is an example of a class that represents a food item on a menu for a restaurant.</p>
+<p>Here we are happy to let the <code>title</code> be updated and thus we leave it public. However, we have a condition on <code>price</code>, that is it cannot be less than a pound.</p>
+<p>We can create a getter and setter method that manages a non-public (private) attribute <code>_price</code>.</p>
+<p>We can access <code>_price</code> via the method <code>get_price()</code> and we can set the <code>_price</code> via the method <code>set_price()</code>.</p>
+<p><code>set_price()</code> takes in a single parameter <code>value</code> (remember <code>self</code> is just the instance reference) and checks the <code>value</code> to see if it is less than <code>1</code>, if it is it raises a <code>ValueError</code>.</p>
+<pre><code class="language-python">class FoodItem:
+  def __init__(self, title, price):
+    self.title = title
+    # use the setter to set the _price
+    self.set_price(price)
+
+  # getter
+  def get_price(self):
+    print("Getting value...")
+    return self._price
+
+  # setter
+  def set_price(self, value):
+    print("Setting value...")
+    if value &lt; 1:
+        raise ValueError("Cannot set a price less than 1")
+    self._price = value
+
+if __name__ == "__main__":
+  food_one = FoodItem("Smoked Salmon on Toast", 8.99)
+  print(food_one.get_price())
+  food_one.set_price(6.99) # getting cheaper
+  print(food_one.get_price())
+  food_one.set_price(0.5) # too cheap, raises an error!
+  print(food_one.get_price())
+</code></pre>
+<p>will print out:</p>
+<pre><code>Setting value...
+Getting value...
+8.99
+Setting value...
+Getting value...
+6.99
+Setting value...
+Traceback (most recent call last):
+  File "main.py", line 24, in &lt;module&gt;
+    food_one.set_price(-2) # too cheap, raises an error!
+  File "main.py", line 16, in set_price
+    raise ValueError("Cannot set a negative price")
+ValueError: Cannot set a negative price
+</code></pre>
+<p>This demonstrates the nature of encapsulation, we control the private variables through the public getters and setters. This means that if we change things in the future. People interacting with our class can still just call <code>get_price()</code> and <code>set_price()</code>.</p>
+<p>For example, we decide to lower our limit on the price to <code>0</code>. We update our <code>set_price()</code> method as follows:</p>
+<pre><code class="language-python">  # setter
+  def set_price(self, value):
+    print("Setting value...")
+    if value &lt; 0:
+        raise ValueError("Cannot set a negative price")
+    self._price = value
+</code></pre>
+<p>The code would now print out:</p>
+<pre><code>Setting value...
+Getting value...
+8.99
+Setting value...
+Getting value...
+6.99
+Setting value...
+Getting value...
+0.5
+</code></pre>
+<h2 id="4-properties"><a class="header" href="#4-properties">4. Properties</a></h2>
+<p>Python allows us to do something much neater using properties.</p>
+<p>Here we can create a <code>property</code> with our getter and setter methods that act like an attribute.</p>
+<pre><code class="language-python">class FoodItem:
+  def __init__(self, title, price):
+    self.title = title
+    # use the property (actually calls the method set_price) to set the _price
+    self.price = price
+
+  # getter
+  def get_price(self):
+    print("Getting value...")
+    return self._price
+
+  # setter
+  def set_price(self, value):
+    print("Setting value...")
+    if value &lt; 1:
+        raise ValueError("Cannot set a price less than 1")
+    self._price = value
+
+  # creating a property object, this is key
+  price = property(get_price, set_price)
+
+
+if __name__ == "__main__":
+  food_one = FoodItem("Smoked Salmon on Toast", 8.99)
+  # we can now use price like an attribute
+  # it is actually calling get_price()
+  print(food_one.price)
+  # we can now use price like an attribute
+  # it is actually calling set_price()
+  food_one.price = 6.99 # getting cheaper
+  print(food_one.price)
+  food_one.price = 0.5 # too cheap, raises an error!
+  print(food_one.price)
+  
+</code></pre>
+<p>Now <code>food_one.price</code> looks and acts like an attribute returning a value, but it is calling <code>get_value()</code>. Similarly, <code>food_one.price = 6.99</code> is acting like an attribute, but it is really calling <code>set_value(6.99)</code>.</p>
+<h3 id="41-the-python-way-decorators"><a class="header" href="#41-the-python-way-decorators">4.1 The Python Way (Decorators)</a></h3>
+<p>Python lets us do this in a more Pythonic way with a decorator.</p>
+<p>We call our getter and setter the same as the attribute. For example, our private attribute is <code>_price</code>, so our getter and setter are both called <code>price</code>. We also put <code>@property</code> above the getter and <code>@price.setter</code> above the setter.</p>
+<p>Make sure you look at the code in <code>if __name__ == "__main__"</code> as we can now access our getters and setters using <code>.price</code> as if they are attributes! e.g. <code>food_one.price = 10.99</code>. As far as the person using the class is concerned, they just use them as attributes with no idea of the internal working.</p>
+<p>The beauty of this is that you can internally change your properties (getter/setter methods) and not affect the code that uses them. They still access them with the attribute name, e.g. <code>.price</code>.</p>
+<pre><code class="language-python">class FoodItem:
+  def __init__(self, title, price):
+    self.title = title
+    # use the property (actuall calls the method set_price) to set the _price
+    self.price = price
+
+  # getter use the name of the attribute
+  @property
+  def price(self):
+    print("Getting value...")
+    return self._price
+
+  # setter uses the name of the attribute
+  @price.setter
+  def price(self, value):
+    print("Setting value...")
+    if value &lt; 0:
+        raise ValueError("Cannot set a negative price")
+    self._price = value
+
+if __name__ == "__main__":
+  food_one = FoodItem("Smoked Salmon on Toast", 8.99)
+  print(food_one.price)
+  food_one.price = 6.99 # getting cheaper
+  print(food_one.price)
+  food_one.price = 0.5 # too cheap, raises an error!
+  print(food_one.price)
+</code></pre>
+<p>What is really cool is that you can use the <code>+=</code> and <code>-=</code> operators.</p>
+<p>Try this out:</p>
+<pre><code class="language-python">if __name__ == "__main__":
+  food_one = FoodItem("Smoked Salmon on Toast", 8.99)
+  print(food_one.price)
+  food_one.price += 1 # getting cheaper
+  print(food_one.price)
+  food_one.price += -10
+  print(food_one.price)
+</code></pre>
+<p>You will not get the following.</p>
+<pre><code>Setting value...
+Getting value...
+8.99
+Getting value...
+Setting value...
+Getting value...
+9.99
+Getting value...
+Setting value...
+Traceback (most recent call last):
+  File "main.py", line 26, in &lt;module&gt;
+    food_one.price += -10
+  File "main.py", line 18, in price
+    raise ValueError("Cannot set a negative price")
+ValueError: Cannot set a negative price
+</code></pre>
+<p>We can also create properties that don't directly manage a single attribute. For example,</p>
+<pre><code class="language-python">class Student:
+  def __init__(self, first_name, surname, age, email, id):
+    self._first_name = first_name
+    self._surname = surname
+    self.age = age
+    self.email = email
+    self._id = id  
+
+  # this is now a property that we can access with .full_name
+  @property
+  def full_name(self):
+    return f"{self._first_name} {self._surname}"
+    
+if __name__ == "__main__":
+  student_one = Student("Ada", "Lovelace", 36, "a.lovelace@derby.ac.uk", "10010101")
+
+  # DO NOT DO THIS! You can, but the convention is this is now a non-public (private) attribute
+  print(student_one._id) # prints 10010101
+  print(student_one._first_name) # prints Ada
+
+  # DO NOT DO THIS! You can, but now you are messing with something that should only be messed with inside the class!
+  student_one._id = "12345678" # overwrites the non-public (private) attribute 
+
+  # print the full name via the property
+  print(student_one.full_name)
+</code></pre>
+<h2 id="5-guidance-for-designing-classes"><a class="header" href="#5-guidance-for-designing-classes">5. Guidance for Designing Classes</a></h2>
+<p>The following guidance is given on <a href="https://realpython.com/python-getter-setter/">Real Python</a>.</p>
+<p>Because of properties, Python developers tend to design their classes’ APIs using a few guidelines:</p>
+<ul>
+<li>Use public attributes whenever appropriate, even if you expect the attribute to require functional behaviour in the future.</li>
+<li>Avoid defining setter and getter methods for your attributes. You can always turn them into properties if needed.</li>
+<li>Use properties when you need to attach behaviour to attributes and keep using them as regular attributes in your code.</li>
+<li>Avoid side effects in properties because no one would expect operations like assignments to cause any side effects. By side effects we mean slow operations, you expect an assignment like <code>food_one.price = 10.99</code> to be instantaneous. For slow operations use getters and setters.</li>
+</ul>
+<h1 id="-task--47"><a class="header" href="#-task--47">=== TASK ==</a></h1>
+<p>Create a class called <code>Position</code> that manages the position <code>x</code> and <code>y</code>.</p>
+<p>Your constructor should take in the initial position of <code>x</code> and of <code>y</code> and upper limits for <code>x</code> and <code>y</code> and then use properties to manage <code>x</code> and <code>y</code> so that they cannot be set above these limits. Note you will need a property (getter/setter) for both <code>x</code> and <code>y</code>.</p>
+<p>If an attempt to assign a value above the limit is made then it should raise a <code>ValueError</code>.</p>
+<p>Use the following examples as a reference. Note the message of the ValueError in both.</p>
+<pre><code class="language-python">p = Position(0,0,10,10) # x=0, y=0, upper limits of 10 and 10
+print(f"x={p.x} and y={p.y}") # prints x=0 and y=0
+p.x = 2
+print(f"x={p.x} and y={p.y}") # prints x=2 and y=0
+p.y += 3 
+print(f"x={p.x} and y={p.y}") # prints x=2 and y=3
+p.x = 11 # raises ValueError: x cannot be bigger than 10
+</code></pre>
+<pre><code class="language-python">p = Position(0,0,10,15) # x=0, y=0, 
+print(f"x={p.x} and y={p.y}") # prints x=0 and y=0
+p.x = 2
+print(f"x={p.x} and y={p.y}") # prints x=2 and y=0
+p.y += 3 
+print(f"x={p.x} and y={p.y}") # prints x=2 and y=3
+p.y += 13 # raises ValueError: y cannot be bigger than 15
+</code></pre>
+<h2 id="getting-started-3"><a class="header" href="#getting-started-3">Getting Started</a></h2>
+<p>You can copy and paste the following into a new Python file to get started.</p>
+<pre><code class="language-python">class Position:
+  pass
+
+if __name__ == "__main__":
+  p = Position(0,0,10,10) # x=0, y=0, 
+  print(f"x={p.x} and y={p.y}") # prints x=0 and y=0
+  p.x = 2
+  print(f"x={p.x} and y={p.y}") # prints x=2 and y=0
+  p.y += 3 
+  print(f"x={p.x} and y={p.y}") # prints x=2 and y=3
+  p.x = 11 # raises ValueError: x cannot be bigger than 10
+</code></pre>
+<h1 id="references-18"><a class="header" href="#references-18">References</a></h1>
+<p><a href="https://docs.python.org/3/tutorial/classes.html">Python Docs - Classes</a></p>
+<p><a href="https://realpython.com/python-getter-setter/">Real Python</a></p>
+<p><a href="https://www.programiz.com/python-programming/property">Programiz - Python Properties</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-critter-caretaker-program"><a class="header" href="#the-critter-caretaker-program">The Critter Caretaker Program</a></h1>
+<p>This program is from Chapter 8: Python Programming for the Absolute Beginner, Third Edition - Michael Dawson. It has some minor amendments.</p>
+<p>It extends the previous critter program to allow us to interact with the critter. The idea is that the critter can get hungry and bored which makes them frustrated or mad.</p>
+<p>We can then feed or play with our critter to improve its hunger and boredom to improve its mood.</p>
+<p>Our new <code>Critter</code> class adds instance attributes <code>hunger</code> and <code>boredom</code> to each critter, this allows them to have state. We can then manage and interact with this state through our program.</p>
+<p>Create a file called critter.py and copy in the following:</p>
+<pre><code class="language-python">#critter.py
+# A virtual pet to care for
+class Critter(object):
+  """A virtual pet"""
+
+  def __init__(self, name, hunger=0, boredom=0):
+    self.name = name
+    self.hunger = hunger
+    self.boredom = boredom
+
+  def __str__(self):
+    desc = ""
+    desc += f"Name: {self.name}\n"
+    desc += f"Hunger: {self.hunger}\n"
+    desc += f"Boredom: {self.boredom}\n"
+    return desc
+
+  # indicate that the method should only be used internally
+  # using a single leading underscore
+  def _pass_time(self):
+    self.hunger += 1
+    self.boredom += 1
+
+  # indicate that the method should only be used internally
+  # using a single leading underscore
+  def _mood(self):
+    unhappiness = self.hunger + self.boredom
+    if unhappiness &lt; 5:
+      m = "happy"
+    elif 5 &lt;= unhappiness &lt;= 10:
+      m = "okay"
+    elif 11 &lt;= unhappiness &lt;= 15:
+      m = "frustrated"
+    else:
+      m = "mad"
+    return m
+
+  def talk(self):
+    print(f"I'm {self.name} and I feel {self._mood()} now.\n")
+    self._pass_time()
+
+  def eat(self, food=5):
+    print("Brruppp. Thank you.")
+    self.hunger -= food
+    if self.hunger &lt; 0:
+      self.hunger = 0
+    self._pass_time()
+
+  def play(self, fun=5):
+    print("Wheee!")
+    self.boredom -= fun
+    if self.boredom &lt; 0:
+      self.boredom = 0
+    self._pass_time()
+</code></pre>
+<p>You will see a bunch of instance methods that allow us to interact with our critter. You should spend some time trying to understand what this class is doing.</p>
+<p>Our <strong>main.py</strong> file contains the following:</p>
+<pre><code class="language-python">from critter import Critter
+
+def main():
+  crit_name = input("What do you want to name your critter?: ")
+  crit = Critter(crit_name)
+
+  choice = None
+  while choice != "0":
+    print \
+    ("""
+    Critter Caretaker
+    0 - Quit
+    1 - Listen to your critter
+    2 - Feed your critter
+    3 - Play with your critter
+    4 - Print Critter Stats (does not pass time)
+    """)
+  
+    choice = input("Choice: ")
+    print()
+    # exit
+    if choice == "0":
+      print("Good-bye.")
+    # listen to your critter
+    elif choice == "1":
+      crit.talk()
+    # feed your critter
+    elif choice == "2":
+      crit.eat()
+    # play with your critter
+    elif choice == "3":
+      crit.play()
+    # print critter stats
+    elif choice == "4":
+      print(crit)
+    # some unknown choice
+    else:
+      print(f"\nSorry, but {choice} isn't a valid choice.")
+
+if __name__ == "__main__":
+  main()
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-critter-zoo-program"><a class="header" href="#the-critter-zoo-program">The Critter Zoo Program</a></h1>
+<p>This program extends the previous critter caretaker program to allow us to manage lots of critters, we create a critter zoo!</p>
+<p>We can then feed or play with our critters to improve their hunger and boredom to improve their mood.</p>
+<p>Our new <code>CritterZoo</code> class has an attribute called <code>critters</code> which is a dictionary that stores each of the <code>Critter</code> instances.</p>
+<p>We can then interact with individual <code>Critter</code> instances through this dictionary.</p>
+<p>In the next unit, we will see a different way of doing this by extending Python's built-in dictionary type <code>dict</code>.</p>
+<p>Create a file called critter.py and copy in the following:</p>
+<pre><code class="language-python"># critter.py
+# A virtual pet to care for
+class Critter:
+  """A virtual pet"""
+
+  total = 0
+
+  def __init__(self, name, hunger=0, boredom=0):
+    self.name = name
+    self.hunger = hunger
+    self.boredom = boredom
+    Critter.total += 1
+
+  def __str__(self):
+    desc = ""
+    desc += f"Name: {self.name}\n"
+    desc += f"Hunger: {self.hunger}\n"
+    desc += f"Boredom: {self.boredom}\n"
+    return desc
+  
+  def pass_time(self):
+    self.hunger += 1
+    self.boredom += 1
+    if self.hunger &gt; 16:
+      self.hunger = 16
+    if self.boredom &gt; 16:
+      self.boredom = 16
+
+  # indicate that the method is internal (non-public)
+  def _mood(self):
+    unhappiness = self.hunger + self.boredom
+    if unhappiness &lt; 5:
+      m = "happy"
+    elif 5 &lt;= unhappiness &lt;= 10:
+      m = "okay"
+    elif 11 &lt;= unhappiness &lt;= 15:
+      m = "frustrated"
+    else:
+      m = "mad"
+    return m
+
+  def talk(self):
+    print(f"I'm {self.name} and I feel {self._mood()} now.\n")
+
+  def eat(self, food=5):
+    print("Brruppp. Thank you.")
+    self.hunger -= food
+    if self.hunger &lt; 0:
+      self.hunger = 0
+
+  def play(self, fun=5):
+    print("Wheee!")
+    self.boredom -= fun
+    if self.boredom &lt; 0:
+      self.boredom = 0
+
+class CritterZoo:
+  """ A critter zoo"""
+  def __init__(self, no_critters):
+    self.critters = {}
+    for i in range(no_critters):
+      crit = Critter(f"Critter {i+1}")
+      self.critters[f"Critter {i+1}"] = crit
+
+  def __str__(self):
+    returnstring = ""
+    for critter in self.critters.values():
+      returnstring += critter.__str__()
+    return returnstring
+  
+  def feed_critter(self, name):
+    self.critters[name].eat()
+    self._pass_time()
+
+  def play_with_critter(self, name):
+    self.critters[name].play()
+    self._pass_time()
+
+  def list_critter_names(self):
+    for name in self.critters.keys():
+      print(name)
+
+  def list_critter_moods(self):
+    for critter in self.critters.values():
+      critter.talk()
+    self._pass_time()
+
+  # indicate that the method is internal (non-public)
+  def _pass_time(self):
+    for critter in self.critters.values():
+      critter.pass_time()
+</code></pre>
+<p>Take some time to look at the <code>CritterZoo</code> class and some of the amendments made to the <code>Critter</code> class. For, example <code>pass_time()</code> is now public and is called from within the <code>CritterZoo</code> class so that we can pass the time for all of the critters in one go.</p>
+<p>Our <strong>main.py</strong> file contains the following:</p>
+<pre><code class="language-python"># main.py
+# Critter Zoo
+from critter import CritterZoo
+
+def main():
+  no_critters = input("How many critters would you like?: ")
+  zoo = CritterZoo(int(no_critters))
+
+  choice = None
+  while choice != "0":
+    print \
+    ("""
+    Critter Caretaker
+    0 - Quit
+    1 - Listen to your critters
+    2 - Feed a critter
+    3 - Play with a critter
+    4 - List critters (does not pass time)
+    """)
+  
+    choice = input("Choice: ")
+    print()
+    # exit
+    if choice == "0":
+      print("Good-bye.")
+    # listen to your critter
+    elif choice == "1":
+      zoo.list_critter_moods()
+    # feed your critter
+    elif choice == "2":
+      print("Which critter do you want to feed?")
+      zoo.list_critter_names()
+      crit_num = input("Please enter the number you wish to feed.\n")
+      zoo.feed_critter(f"Critter {crit_num}")
+    # play with your critter
+    elif choice == "3":
+      print("Which critter do you want to play with?")
+      zoo.list_critter_names()
+      crit_num = input("Please enter the number you wish to play with.\n")
+      zoo.play_with_critter(f"Critter {crit_num}")
+    # list critters
+    elif choice == "4":
+      print(zoo)
+    else:
+      print(f"\nSorry, but {choice} isn't a valid choice.")
+
+if __name__ == "__main__":
+  main()
+</code></pre>
 
                     </main>
 

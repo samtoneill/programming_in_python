@@ -1,0 +1,398 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Constructors and Attributes - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="constructors-and-attributes"><a class="header" href="#constructors-and-attributes">Constructors and Attributes</a></h1>
+<h2 id="1-constructors"><a class="header" href="#1-constructors">1. Constructors</a></h2>
+<p>Constructors are a special method that you can define that is called when you first create an instance of a class. In Python it is given the name <code>__init__()</code> (for initialise the object), again we put the word <code>self</code> as the first parameter.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self):
+        print("Creating a new pet")
+
+    def talk(self):
+        print("Hi, I am an instance of pet")
+
+if __name__ == "__main__":
+    # create an instance of Pet, which will invoke the constructor
+    pet_one = Pet()
+    # create another instance of Pet, which will invoke the constructor
+    pet_two = Pet()
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<pre><code>Creating a new pet
+Creating a new pet
+Hi, I am an instance of pet
+Hi, I am an instance of pet
+</code></pre>
+<p>OK, again that is all very nice, but why!?</p>
+<div style="page-break-after:always"></div>
+<h2 id="2-attributes"><a class="header" href="#2-attributes">2. Attributes</a></h2>
+<p>Attributes are names (variables) that we can define in classes, this is where the real power starts to show.</p>
+<p>It allows us to create instances of the <code>class</code> with different data for the attributes. Hence we can now have different instances (objects) of <code>Pet</code> that have different names.</p>
+<h3 id="21-initialising-attributes"><a class="header" href="#21-initialising-attributes">2.1 Initialising Attributes</a></h3>
+<p>We do this by creating a name attribute that our constructor <code>__init__()</code> takes as a parameter and then sets for the instance of the class using <code>self</code>.</p>
+<p>It is key to note the use of <code>self</code>. In both <code>__init__()</code> and <code>talk()</code> it is the first parameter. You don't have to call it <code>self</code>, but it is convention.</p>
+<p><code>self</code> gives us access to the data for the given instance. That is <code>self.name</code> contains different data for the instance <code>pet_one</code> and the instance <code>pet_two</code>.</p>
+<p>The <code>class</code> now looks as follows:</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    # take 1 parameter into the constructor - name
+    def __init__(self, name):
+        print("Creating a new pet")
+        # set the instance attribute to the one passed into the constructor
+        self.name = name 
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name}")
+
+if __name__ == "__main__":
+    # create an instance of Pet, which will invoke the constructor
+    pet_one = Pet("Fidget")
+    # create another instance of Pet, which will invoke the constructor
+    pet_two = Pet("Rex")
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>This now prints out:</p>
+<pre><code>Creating a new pet
+Creating a new pet
+Hi, my name is Fidget
+Hi, my name is Rex
+</code></pre>
+<p>We can extend this so that our pets have an age.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age 
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_two = Pet("Rex", 5)
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+Hi, my name is Rex and I am 5 years old.
+</code></pre>
+<h3 id="22-keyword-attributes"><a class="header" href="#22-keyword-attributes">2.2 Keyword Attributes</a></h3>
+<p>We can also add attributes that have a default value by using a keyword argument in our constructor <code>__init__()</code>.</p>
+<p>Here we add an attribute for the number of legs a <code>Pet</code> has. We will assume a <code>Pet</code> has <code>4</code> legs unless overridden.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age, no_legs=4):
+        self.name = name
+        self.age = age 
+        self.no_legs = no_legs
+
+    def talk(self):
+        """ An instance method that says hi """
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+        print(f"I have {self.no_legs} legs.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_two = Pet("Cuckoo", 5, 2)
+    pet_one.talk()
+    pet_two.talk()
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+I have 4 legs.
+Hi, my name is Cuckoo and I am 5 years old.
+I have 2 legs.
+</code></pre>
+<h3 id="23-accessing-attributes"><a class="header" href="#23-accessing-attributes">2.3 Accessing Attributes</a></h3>
+<p>We can also access the name and age via the class instance (object).</p>
+<pre><code class="language-python">print(pet_one.name) # prints Fidget
+print(pet_one.age)  # prints 12
+</code></pre>
+<h3 id="24-editing-attributes"><a class="header" href="#24-editing-attributes">2.4 Editing Attributes</a></h3>
+<p>All attributes are public in Python and can be changed. We will talk about how to make something private later (in Python it is more obfuscated and not really private).</p>
+<p>Here we amend the <code>age</code> attribute of <code>pet_one</code>.</p>
+<pre><code class="language-python">class Pet:
+    """ A pet class """
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age 
+
+    def talk(self):
+        print(f"Hi, my name is {self.name} and I am {self.age} years old.")
+
+if __name__ == "__main__":
+    pet_one = Pet("Fidget", 12)
+    pet_one.talk()
+    pet_one.age = 13
+    pet_one.talk()
+</code></pre>
+<pre><code>Hi, my name is Fidget and I am 12 years old.
+Hi, my name is Fidget and I am 13 years old.
+</code></pre>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p>Create a class called <code>Book</code>.</p>
+<p>Your class should have the following attributes:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>Title of the book</td></tr>
+<tr><td><code>author</code></td><td>Author of the book</td></tr>
+<tr><td><code>price</code></td><td>Price  of the book</td></tr>
+</tbody></table>
+</div>
+<p>And optional parameters:</p>
+<div class="table-wrapper"><table><thead><tr><th>Attribute Name</th><th>Description</th><th>Default Value</th></tr></thead><tbody>
+<tr><td><code>no_pages</code></td><td>Number of pages in the book</td><td><code>None</code></td></tr>
+<tr><td><code>year</code></td><td>Year first published</td><td><code>None</code></td></tr>
+</tbody></table>
+</div>
+<p>It should also have a method called <code>description()</code> - HINT: Remember <code>self</code>.</p>
+<p>When called, <code>description()</code> should return the description.</p>
+<p>Here is an example of how <code>Book</code> should work.</p>
+<h3 id="example-1"><a class="header" href="#example-1">Example 1</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+</code></pre>
+<h3 id="example-2"><a class="header" href="#example-2">Example 2</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+No. of Pages: 328
+</code></pre>
+<h3 id="example-3"><a class="header" href="#example-3">Example 3</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, year=1949)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+Year Published: 1949
+</code></pre>
+<h3 id="example-4"><a class="header" href="#example-4">Example 4</a></h3>
+<pre><code class="language-python">book_one = Book("1984", "George Orwell", 6.99, no_pages=328, year=1949)
+print(book_one.description()) 
+</code></pre>
+<p>Should print:</p>
+<pre><code>Title: 1984
+Author: George Orwell
+Price: £6.99
+Year Published: 1949
+No. of Pages: 328
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_9/classes,_methods_and_objects.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_9/magic_methods.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_9/classes,_methods_and_objects.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_9/magic_methods.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
