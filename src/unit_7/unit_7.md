@@ -1,4 +1,4 @@
-# Unit 8 - Modules and Files
+# Unit 7 - Modules and Files
 
 Modules are essentially a collection of functions that you can then include in your project.
 
