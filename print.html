@@ -7149,6 +7149,26 @@ sum_list(empty_list) = 0
 print(sum_list([3,4,9])) # prints 16
 </code></pre>
 <p>To me that is pretty darn beautiful!</p>
+<p>Note that you can also do this in one less recursive call by noting the following:</p>
+<pre><code>sum_list([3,4,9]) = 3 + sum_list([4,9])
+             = 3 + 4 + sum_list([9])
+             = 3 + 4 + 9
+</code></pre>
+<p>i.e. a list with 1 item can also be considered a base case. We don't have to go all the way to the empty list.</p>
+<pre><code>sum_list(number_list) = item_one + sum_list(rest_of_list)
+Where,
+sum_list(single_item_list) = single_item_list
+
+</code></pre>
+<pre><code class="language-python">def sum_list(num_list):
+  # test for base case
+  if len(num_list) == 1:
+    return numlist[0]
+  # return head + sum of rest of list
+  return num_list[0] + sum_list(num_list[1:])
+
+print(sum_list([3,4,9])) # prints 16
+</code></pre>
 <p>Of course you can just use a loop.</p>
 <pre><code class="language-python">def sum_list(num_list):
   total = 0
