@@ -289,9 +289,9 @@ You'll see a lovely example of this in the exercise for the lesson on Memoizatio
 # ===TASK ===
 Create the functions ``string_list_concat()`` and ``string_list_concat_with_space()`` so that it takes a list of strings as input and concatenates (joins) them into one string as per the function docstring.
 
-**YOUR FUNCTION SHOULD USE RECURSION**.
+**YOUR FUNCTION SHOULD USE RECURSION AND USE THE MINIMAL AMOUNT OF RECURSIVE CALLS.**
 
-HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.
+HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to the recursive program given in Section 2.
 
 Copy and paste the following into a new Python file to get started.
 
