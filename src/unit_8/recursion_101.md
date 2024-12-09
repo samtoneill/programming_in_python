@@ -183,6 +183,34 @@ print(sum_list([3,4,9])) # prints 16
 
 To me that is pretty darn beautiful!
 
+Note that you can also do this in one less recursive call by noting the following:
+
+```
+sum_list([3,4,9]) = 3 + sum_list([4,9])
+             = 3 + 4 + sum_list([9])
+             = 3 + 4 + 9
+```
+
+i.e. a list with 1 item can also be considered a base case. We don't have to go all the way to the empty list.
+
+```
+sum_list(number_list) = item_one + sum_list(rest_of_list)
+Where,
+sum_list(single_item_list) = single_item_list
+
+```
+
+```python
+def sum_list(num_list):
+  # test for base case
+  if len(num_list) == 1:
+    return numlist[0]
+  # return head + sum of rest of list
+  return num_list[0] + sum_list(num_list[1:])
+
+print(sum_list([3,4,9])) # prints 16
+```
+
 Of course you can just use a loop.
 
 ```python
@@ -261,9 +289,9 @@ You'll see a lovely example of this in the exercise for the lesson on Memoizatio
 # ===TASK ===
 Create the functions ``string_list_concat()`` and ``string_list_concat_with_space()`` so that it takes a list of strings as input and concatenates (joins) them into one string as per the function docstring.
 
-**YOUR FUNCTION SHOULD USE RECURSION**.
+**YOUR FUNCTION SHOULD USE RECURSION AND USE THE MINIMAL AMOUNT OF RECURSIVE CALLS.**
 
-HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to to the recursive program given in Section 2.
+HINT: Section 2 on summing numbers is an excellent place to start. You should consider how this task is similar to the recursive program given in Section 2.
 
 Copy and paste the following into a new Python file to get started.
 
