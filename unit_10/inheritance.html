@@ -1,0 +1,686 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Inheritance - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="inheritance"><a class="header" href="#inheritance">Inheritance</a></h1>
+<p>Let's imagine we were creating a simple university record system that keeps track of both students and staff.</p>
+<p>Consider the following <code>class</code> that represents a student.</p>
+<h2 id="1-student-and-staff-no-inheritance"><a class="header" href="#1-student-and-staff-no-inheritance">1. Student and Staff (No Inheritance)</a></h2>
+<pre><code class="language-python">class Student:
+  """ Represents a student """
+
+  def __init__(self, first_name, surname, age, student_id, email):
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.student_id = student_id
+    self.email = email
+
+  def __str__(self):
+    return_string = ""
+    return_string += "Instance of Student\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"ID: {self.student_id}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+
+  def is_minor(self):
+    return self.age &lt; 18
+
+def main():
+    student_one = Student("Bradley", "Davis", 25, 87654321, "b.davis@derby.ac.uk")
+    student_two = Student("Joe", "Bloggs", 17, 12345678, "j.bloggs@derby.ac.uk")
+
+    print(student_one)
+    print(student_two)
+    
+    student_one.send_email()
+    student_two.send_email()
+
+    print(student_one.is_minor())
+    print(student_two.is_minor())
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<div style="page-break-after: always;"></div>
+<p>We could add another <code>class</code> that represents a staff member. Add this class to <strong>main.py</strong> and update the <code>main()</code> method.</p>
+<pre><code class="language-python">class Staff:
+  """ Represents a staff member """
+
+  def __init__(self, first_name, surname, age, staff_id, email, NI_no):
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.staff_id = staff_id
+    self.email = email
+    self.NI_no = NI_no
+
+  def __str__(self):
+    return_string = ""
+    return_string += "Instance of Staff\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"ID: {self.staff_id}\n"
+    return_string += f"NI_no: {self.NI_no}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+
+  def is_pensionable(self):
+    return self.age &gt;= 65
+</code></pre>
+<pre><code class="language-python">def main():
+    student_one = Student("Bradley", "Davis", 25, 87654321, "b.davis@derby.ac.uk")
+    student_two = Student("Joe", "Bloggs", 17, 12345678, "j.bloggs@derby.ac.uk")
+    staff_one = Staff("Sam", "O'Neill", 38, 12345678, "s.oneill@derby.ac.uk", "ABCDEF123")
+
+    print(student_one)
+    print(student_two)
+    print(staff_one)
+    
+    student_one.send_email()
+    student_two.send_email()
+    staff_one.send_email()
+
+    print(student_one.is_minor())
+    print(student_two.is_minor())
+    print(staff_one.is_pensionable())
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<p>If we look at the <code>Student</code> and <code>Staff</code> classes, we will see that they share a lot of characteristics and behaviour. They share a lot of code!</p>
+<p>Object orientation tries to deal with this type of code duplication using inheritance. Inheritance is the idea that some classes might have things in common with a base (parent) class.</p>
+<p>Sometimes the derived classes are called child classes. Much like you and I inherit genetics from our parents, you can think of derived (child) classes inheriting from their base (parent) class.</p>
+<p>Some simple examples are:</p>
+<div class="table-wrapper"><table><thead><tr><th>Base (child) class</th><th>Derived (child) class</th></tr></thead><tbody>
+<tr><td><code>Shape</code></td><td><code>Circle</code>, <code>Square</code>, <code>Triangle</code></td></tr>
+<tr><td><code>Animal</code></td><td><code>Dog</code>, <code>Cat</code>, <code>Cow</code></td></tr>
+<tr><td><code>Person</code></td><td><code>Student</code>, <code>Staff</code></td></tr>
+</tbody></table>
+</div>
+<p>The last example is exactly what is happening with the above. Both students and staff are people and they all have a name and age. In this case, they also share an email, and university ID and they have an identical method called <code>send_email()</code>. What they don't share is the national insurance number <code>NI_no</code> and the methods <code>is_minor()</code> and <code>is_pensionable()</code>.</p>
+<h2 id="2-person-class"><a class="header" href="#2-person-class">2. Person Class</a></h2>
+<p>We will create what is called a base (parent) class that will have all the shared characteristics (attributes) and behaviour (methods). We can then use this to define derived (child) classes that inherit all of these.</p>
+<pre><code class="language-python">class Person:
+  """ Represents a person """
+
+  def __init__(self, first_name, surname, age, id, email):
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.id = id
+    self.email = email
+
+  def __str__(self):
+    return_string = ""
+    return_string += f"Instance of {self.__class__}\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"ID: {self.id}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+</code></pre>
+<div style="page-break-after: always;"></div>
+<p>Now we have a person class, the only difference is that it does not have either of the methods <code>is_minor()</code> or <code>is_pensionable()</code> and does not have <code>NI_no</code>.</p>
+<pre><code class="language-python">person_one = Person("Bradley", "Davis", 25, 87654321)
+
+# person_one.is_minor() # This will result in an error
+# person_one.is_pensionable() # This will result in an error
+</code></pre>
+<h2 id="3-updating-student-and-staff-with-inheritance"><a class="header" href="#3-updating-student-and-staff-with-inheritance">3. Updating Student and Staff (with Inheritance)</a></h2>
+<p>Now that we have our <code>Parent</code> class, we can now use this to further define newly derived (child) classes.</p>
+<p>Here are the updated <code>Student</code> and <code>Staff</code> classes that inherit from <code>Person</code>.</p>
+<pre><code class="language-python">class Student(Person):
+  """ Represents a student """
+
+  def __init__(self, first_name, surname, age, student_id, email):
+    # this calls the base (parent) constructor
+    super().__init__(first_name, surname, age, student_id, email)
+
+  def is_minor(self):
+    return self.age &lt; 18
+
+
+class Staff(Person):
+  """ Represents a staff member """
+
+  def __init__(self, first_name, surname, age, staff_id, email, NI_no):
+    # this calls the base (parent) constructor
+    super().__init__(first_name, surname, age, staff_id, email)
+    self.NI_no = NI_no
+
+  def is_pensionable(self):
+    return self.age &gt;= 65
+</code></pre>
+<p>As you can see, our <code>Student</code> and <code>Staff</code> classes are now much more simple, they inherit from <code>Person</code> (notice Person is now in paratheses <code>()</code> e.g. <code>class Student(Person)</code>) and they then define their attributes and methods on top of that.</p>
+<p>Also, notice the use of <code>super()</code>. This is a special method that gives the derived (child) class access to the base (parent) class methods. Here we call the base (parent) constructor <code>__int__()</code> from within the derived (child) classes constructor <code>__init__()</code>.</p>
+<div style="page-break-after: always;"></div>
+<p>Here is the whole code.</p>
+<pre><code class="language-python">class Person:
+  """ Represents a person """
+
+  def __init__(self, first_name, surname, age, id, email):
+    print("Person constructor called.")
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.id = id
+    self.email = email
+
+  def __str__(self):
+    return_string = ""
+    return_string += f"Instance of {self.__class__}\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"ID: {self.id}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+
+class Student(Person):
+  """ Represents a student """
+
+  def __init__(self, first_name, surname, age, student_id, email):
+    print("Creating a staff member")
+    super().__init__(first_name, surname, age, student_id, email)
+
+  def is_minor(self):
+    return self.age &lt; 18
+
+
+class Staff(Person):
+  """ Represents a staff member """
+
+  def __init__(self, first_name, surname, age, staff_id, email, NI_no):
+    print("Creating a staff member")
+    super().__init__(first_name, surname, age, staff_id, email)
+    
+    self.NI_no = NI_no
+
+  def is_pensionable(self):
+    return self.age &gt;= 65
+
+def main():
+    student_one = Student("Bradley", "Davis", 25, 87654321, "b.davis@derby.ac.uk")
+    student_two = Student("Joe", "Bloggs", 17, 12345678, "j.bloggs@derby.ac.uk")
+    staff_one = Staff("Sam", "O'Neill", 38, 12345678, "s.oneill@derby.ac.uk", "ABCDEF123")
+
+    print(student_one)
+    print(student_two)
+    print(staff_one)
+
+    student_one.send_email()
+    student_two.send_email()
+    staff_one.send_email()
+
+    print(student_one.is_minor())
+    print(student_two.is_minor())
+    print(staff_one.is_pensionable())
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<p>The <code>Student</code> and <code>Staff</code> classes are now much more concise and only contain the things that are particular to each.</p>
+<h3 id="31-class-hierarchy"><a class="header" href="#31-class-hierarchy">3.1 Class Hierarchy</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Class</th><th>Inherits From</th></tr></thead><tbody>
+<tr><td><code>Person</code></td><td><code>object</code> Python's base class</td></tr>
+<tr><td><code>Student</code></td><td><code>Person</code></td></tr>
+<tr><td><code>Staff</code></td><td><code>Person</code></td></tr>
+</tbody></table>
+</div>
+<h2 id="4-object-class"><a class="header" href="#4-object-class">4. <code>object</code> Class</a></h2>
+<p>It also turns out that all classes inherit from Python's base class <code>object</code>. To see this we can write this explicitly. Instead of <code>class Person:</code> we can write <code>class Person(object)</code>. <code>object</code> has a bunch of things that all classes inherit and can be overridden like <code>__init__()</code>.</p>
+<pre><code class="language-python">class Person(object):
+  """ Represents a person """
+
+  def __init__(self, first_name, surname, age, id, email):
+    print("Person constructor called.")
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.id = id
+    self.email = email
+
+  def __str__(self):
+    return_string = ""
+    return_string += f"Instance of {self.__class__}\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"ID: {self.id}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+</code></pre>
+<p>You don't need to write this explicitly, but it is worth knowing.</p>
+<h2 id="5-multiple-levels-of-inheritance"><a class="header" href="#5-multiple-levels-of-inheritance">5. Multiple Levels of Inheritance</a></h2>
+<p>It is possible to keep inheriting from classes.</p>
+<p>Here we create a slightly different version of <code>Person</code> but we have a new class <code>UniversityMember</code> which inherits from <code>Person</code> and then <code>Student</code> and <code>Staff</code> will inherit from <code>UniversityMember</code>.</p>
+<h3 id="51-class-hierarchy"><a class="header" href="#51-class-hierarchy">5.1 Class Hierarchy</a></h3>
+<p>The following table now summarises the classes, which class they inherit from and their instance attributes and methods.</p>
+<div class="table-wrapper"><table><thead><tr><th><code>class</code></th><th>Inherits From</th><th>Instance Attributes</th><th>Instance Methods</th></tr></thead><tbody>
+<tr><td><code>Person</code></td><td><code>object</code> (Python's base class)</td><td><code>first_name</code>, <code>surname</code>,  <code>age</code>, <code>home_address</code></td><td></td></tr>
+<tr><td><code>UniversityMember</code></td><td><code>Person</code></td><td><code>id</code>, <code>email</code></td><td><code>send_email()</code></td></tr>
+<tr><td><code>Student</code></td><td><code>UniversityMember</code></td><td><code>uni_address</code></td><td><code>is_minor()</code></td></tr>
+<tr><td><code>Staff</code></td><td><code>UniversityMember</code></td><td><code>NI_no</code></td><td><code>is_pensionable()</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="52-implementaion"><a class="header" href="#52-implementaion">5.2 Implementaion</a></h3>
+<p>Here is our new code that implements this class hierarchy. Copy and paste this into <strong>main.py</strong> to see it working.</p>
+<pre><code class="language-python">class Person:
+  """ Represents a person """
+
+  def __init__(self, first_name, surname, age, home_address):
+    self.first_name = first_name
+    self.surname = surname
+    self.age = age
+    self.home_address = home_address
+  def __str__(self):
+    return_string = ""
+    return_string += f"Instance of {self.__class__}\n\n"
+    return_string += f"Name: {self.first_name} {self.surname}\n"
+    return_string += f"Age: {self.age}\n"
+    return_string += f"Address: {self.home_address}\n"
+    return return_string
+
+  def send_email(self):
+    print(f"Email sent to {self.email}")
+
+class UniversityMember(Person):
+  """ Represents a University Member"""
+  def __init__(self, first_name, surname, age, home_address, student_id, email):
+    super().__init__(first_name, surname, age, home_address)
+    self.id = id
+    self.email = email
+
+class Student(UniversityMember):
+  """ Represents a student """
+
+  def __init__(self, first_name, surname, age, home_address, uni_address, student_id, email):
+    super().__init__(first_name, surname, age, home_address, student_id, email)
+    self.uni_address = uni_address
+
+  def is_minor(self):
+    return self.age &lt; 18
+
+
+class Staff(UniversityMember):
+  """ Represents a staff member """
+
+  def __init__(self, first_name, surname, age, home_address, staff_id, email, NI_no):
+    super().__init__(first_name, surname, age, home_address, staff_id, email)
+    
+    self.NI_no = NI_no
+
+  def is_pensionable(self):
+    return self.age &gt;= 65
+
+def main():
+    student_one = Student("Bradley", "Davis", 25, "Somewhere he calls home", "XR lab, he sleeps here", 87654321, "b.davis@derby.ac.uk",)
+    student_two = Student("Joe", "Bloggs", 17, "Home sweet home", "Uni digs", 12345678, "j.bloggs@derby.ac.uk")
+    staff_one = Staff("Sam", "O'Neill", 38, "His house", 12345678, "s.oneill@derby.ac.uk", "ABCDEF123")
+
+    print(student_one)
+    print(student_two)
+    print(staff_one)
+
+    student_one.send_email()
+    student_two.send_email()
+    staff_one.send_email()
+
+    print(student_one.is_minor())
+    print(student_two.is_minor())
+    print(staff_one.is_pensionable())
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<h2 id="6-a-simple-animal-example"><a class="header" href="#6-a-simple-animal-example">6. A Simple Animal Example</a></h2>
+<p>The following example creates an <code>Animal</code> class with instance attributes <code>name</code>, <code>age</code>, <code>no_legs</code> and an instance method <code>talk()</code>.</p>
+<p>We then inherit from <code>Animal</code> to create a <code>Dog</code> and a <code>Duck</code> class.</p>
+<p>Notice that when we call <code>super().__init__()</code> in the <code>Dog</code> and <code>Duck</code> constructor (<code>__init__()</code>) we hardcode the <code>no_legs</code> to <code>4</code> and <code>2</code>, respectively.</p>
+<p>Why bother asking the person creating the instance of <code>Dog</code> or <code>Duck</code> the number of legs when you know the answer?</p>
+<p>Here is the code.</p>
+<pre><code class="language-python">class Animal:
+  """ class representing an animal"""
+  def __init__(self, name, age, no_legs):
+    self.name = name
+    self.age = age
+    self.no_legs = no_legs
+
+  def talk(self):
+    print(f"Hi I am {self.name}, I am {self.age} years old and I have {self.no_legs} legs")
+
+class Dog(Animal):
+  """ class representing a dog"""
+  def __init__(self, name, age):
+    # here we hardcode the no of legs to be 4
+    super().__init__(name, age, 4)
+
+  def bark(self):
+    print("Woof")
+
+class Duck(Animal):
+  """ class representing a duck"""
+  def __init__(self, name, age):
+    # here we hardcode the no of legs to be 4
+    super().__init__(name, age, 2)
+
+  def quack(self):
+    print("Quack")
+
+if __name__ == "__main__":
+  animal_list = []
+  dog_one = Dog("Rex", 11)
+  duck_one = Duck("Daffy", 84)
+  animal_list.append(dog_one)
+  animal_list.append(duck_one)
+  # because they both inherit from the Animal class we know they have a talk() method
+  for animal in animal_list:
+    animal.talk()
+
+  # however they have their own instance methods bark() and ``quack``
+
+  dog_one.bark()
+  duck_one.quack()
+</code></pre>
+<p>This will print out:</p>
+<pre><code>Hi I am Rex, I am 11 years old and I have 4 legs
+Hi I am Daffy, I am 84 years old and I have 2 legs
+Woof
+Quack
+</code></pre>
+<p>We will see a better way to do this using polymorphism in a later lesson.</p>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<p><em>Please note that we could probably do this <strong>TASK</strong> differently and there are arguments for that, however, it is a simple exercise to help test inheritance.</em></p>
+<p>Create a <code>RegularPolygon</code> class that has an attributes <code>no_sides</code>, <code>side_length</code> and instance methods <code>area()</code> and <code>perimeter()</code>.</p>
+<p>You can compute the area and perimeter of a regular polygon as follows.</p>
+<p><strong>You should compute the area and perimeter to 2 decimal places.</strong></p>
+<h3 id="area-of-a-regular-polygon"><a class="header" href="#area-of-a-regular-polygon">Area of A Regular Polygon</a></h3>
+<p><code>AREA = (1/4)*no_sides * (side_length**2 / math.tan(math.pi/no_sides))</code></p>
+<p>Note that you will need the <code>math</code> module to use <code>pi</code> and <code>tan</code>.</p>
+<h3 id="perimeter-of-a-regular-polygon"><a class="header" href="#perimeter-of-a-regular-polygon">Perimeter of A Regular Polygon</a></h3>
+<p><code>PERIMETER = no_sides * side_length</code></p>
+<p><a href="https://www.mathsisfun.com/geometry/regular-polygons.html#:~:text=A%20%22Regular%20Polygon%22%20has%3A,all%20angles%20equal.">Maths is Fun - Regular Polygons</a></p>
+<h2 id="extending-regularpolygon"><a class="header" href="#extending-regularpolygon">Extending RegularPolygon</a></h2>
+<p>Extend the <code>RegularPolygon</code> class to create <code>EquilateralTriangle</code>, <code>Square</code> and <code>Pentagon</code>. Each class should correctly set <code>no_sides</code> to <code>3</code>, <code>4</code> and <code>5</code>, respectively.</p>
+<p>Implement the <code>__str__()</code> method so that it returns the following string.</p>
+<div class="table-wrapper"><table><thead><tr><th><code>class</code></th><th><code>__str()__</code> returns</th></tr></thead><tbody>
+<tr><td><code>EquilateralTriangle</code></td><td><code>"EquilateralTriangle\n\nArea: {AREA}\n\nPerimeter: {PERIMETER}\n"</code></td></tr>
+<tr><td><code>Square</code></td><td><code>"Square\n\nArea: {AREA}\n\nPerimeter: {PERIMETER}\n"</code></td></tr>
+<tr><td><code>Pentagon</code></td><td><code>"Pentagon\n\nArea: {AREA}\n\nPerimeter: {PERIMETER}\n"</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="equilateral-triangle-example"><a class="header" href="#equilateral-triangle-example">Equilateral Triangle Example</a></h3>
+<pre><code class="language-python">tri = EquilateralTriangle(1)
+print(tri)
+</code></pre>
+<p>Prints out:</p>
+<pre><code>EquilateralTriangle
+
+Area: 0.43
+
+Perimeter: 3
+</code></pre>
+<h3 id="square-example"><a class="header" href="#square-example">Square Example</a></h3>
+<pre><code class="language-python">square = Square(1)
+print(square)
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Square
+
+Area: 1.0
+
+Perimeter: 4
+</code></pre>
+<h3 id="pentagon-example"><a class="header" href="#pentagon-example">Pentagon Example</a></h3>
+<pre><code class="language-python">pent = Pentagon(1)
+print(pent)
+</code></pre>
+<p>Prints out:</p>
+<pre><code>Pentagon
+
+Area: 1.72
+
+Perimeter: 5
+</code></pre>
+<p>You can generate more examples using <a href="https://www.calculatorsoup.com/calculators/geometry-plane/polygon.php">Calculator Soup - Regular Polygon Calculator</a>.</p>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can get started by copying and pasting the following into <strong>main.py</strong>.</p>
+<pre><code class="language-python">import math
+
+class RegularPolygon:
+  pass
+
+class EquilateralTriangle(RegularPolygon):
+  pass
+  
+class Square(RegularPolygon):
+  pass
+
+class Pentagon(RegularPolygon):
+  pass
+
+if __name__ == "__main__":
+  tri = EquilateralTriangle(1)
+  square = Square(1)
+  pent = Pentagon(1)
+
+  print(tri)
+  print(square)
+  print(pent)
+</code></pre>
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://www.mathsisfun.com/geometry/regular-polygons.html#:~:text=A%20%22Regular%20Polygon%22%20has%3A,all%20angles%20equal.">Maths is Fun - Regular Polygons</a></p>
+<p><a href="https://www.calculatorsoup.com/calculators/geometry-plane/polygon.php">Calculator Soup - Regular Polygon Calculator</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_10/the_playing_cards_program_1.0.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_10/the_playing_cards_program_2.0.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_10/the_playing_cards_program_1.0.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_10/the_playing_cards_program_2.0.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Composition and Aggregation - Programming in Python</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "base16-ocean-dark" : "ayu";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programming in Python</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="composition-and-aggregation"><a class="header" href="#composition-and-aggregation">Composition and Aggregation</a></h1>
+<p>This lesson briefly introduces the fundamental concept of association in object-oriented programming that allows us to create connections between objects.</p>
+<p>We often refer to classes as composite data types in that they are made up of lots of different data types, whether they are primitive data types like <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> or user-defined data types (classes in Python).</p>
+<p>There are two types of associations:</p>
+<ol>
+<li>Composition</li>
+<li>Aggregation</li>
+</ol>
+<h2 id="1-composition"><a class="header" href="#1-composition">1. Composition</a></h2>
+<p>Composition is one of the fundamental concepts of object-oriented programming (OOP). It is often confused with inheritance which we will talk about in the next unit.</p>
+<p>The idea of composition is that you can make up an object from other objects. Think about a car, a car is an object, but it has an engine, it has a gearstick, and it has some seats.</p>
+<p>In a sense, the car is now a composition of all these other objects. Those in turn might also be composed of other objects, an engine certainly has many parts.</p>
+<p>A good rule of thumb is to say out loud "a car has an engine" and see if it makes sense. Yes, a car does have an engine. If you can say X has a Y, and if Y cannot exist without X, then you should probably use composition. If Y can exist without X, then you probably need aggregation. It is often said to have ownership over the other object.</p>
+<p>A good example of this is a room in a house. Here X is the house and Y is the room. Clearly a house has a room but a room cannot exist without the house.</p>
+<p>Here we define two classes, an <code>Engine</code> class which has a <code>horse_power</code> attribute of type <code>int</code> and a <code>Car</code> which has an <code>engine</code> attribute of type <code>Engine</code>.</p>
+<p>So an instance of <code>Car</code> is now made up of an instance of another class.</p>
+<p>Importantly we pass a <code>horse_power</code> value to the constructor of <code>Car</code> and then construct the instance of an <code>Engine</code> within the <code>Car</code> instance. Crucially this means that the <code>Engine</code> instance belongs to the <code>Car</code> instance, it is said to be tightly coupled. This means if you delete the <code>Car</code> instance, the <code>Engine</code> instance is deleted as well.</p>
+<p>Here is the example:</p>
+<pre><code class="language-python">class Car:
+  def __init__(self, horse_power):
+    self.engine = Engine(horse_power)
+
+  def __str__(self):
+    return f"A car that has: \n{self.engine}"
+
+class Engine:
+  def __init__(self, horse_power):
+    self.horse_power = horse_power
+
+  def __str__(self):
+    return f"Engine with {self.horse_power} bhp"
+
+
+if __name__ == "__main__":
+  car_one = Car(200)
+  print(car_one.engine) # prints Engine with 200 bhp
+  print(car_one) 
+  # prints
+  # A car that has: 
+  # Engine with 200 bhp
+  del car_one
+</code></pre>
+<p>When we run the code, we create an instance of <code>Car</code> which in turn has a reference to an instance of <code>Engine</code>, you can see this visualised using Python Tutor. When we delete the instance <code>car_one</code>, both are removed from memory.</p>
+<p>Before deletion of the <code>Car</code> instance <code>car_one</code>.</p>
+<p><img src="assets/composition_1.png" alt="Before deletion of car_one" /></p>
+<p>After deletion of the <code>Car</code> instance <code>car_one</code>.</p>
+<p><img src="assets/composition_2.png" alt="After deletion of car_one" /></p>
+<h2 id="2-aggregation"><a class="header" href="#2-aggregation">2. Aggregation</a></h2>
+<p>Aggregation is very similar to composition except that the object is not explicitly tied to the instance, it is loosely coupled.</p>
+<p>You can think of it using the object, but not owning it.</p>
+<p>Here we pass an instance of an <code>Engine</code> to the <code>Car</code> constructor, this will act the same apart from when you delete the instance of the Car, the engine will remain in memory, it exists in its own right!</p>
+<p>Which is the right choice depends on the objects and what they represent and how they are associated.</p>
+<pre><code class="language-python">class Car:
+  def __init__(self, engine):
+    self.engine = engine
+
+  def __str__(self):
+    return f"A car that has: \n{self.engine}"
+
+class Engine:
+  def __init__(self, horse_power):
+    self.horse_power = horse_power
+
+  def __str__(self):
+    return f"Engine with {self.horse_power} bhp"
+
+
+if __name__ == "__main__":
+  engine_one = Engine(200)
+  car_one = Car(engine_one)
+  print(car_one.engine) # prints Engine with 200 bhp
+  print(car_one) 
+  # prints
+  # A car that has: 
+  # Engine with 200 bhp
+  del car_one
+</code></pre>
+<p>Before deletion of the <code>Car</code> instance <code>car_one</code>.</p>
+<p><img src="assets/aggregation_1.png" alt="Before deletion of car_one" /></p>
+<p>After deletion of the <code>Car</code> instance <code>car_one</code>.</p>
+<p><img src="assets/aggregation_2.png" alt="After deletion of car_one" /></p>
+<h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
+<h2 id="student-class"><a class="header" href="#student-class">Student Class</a></h2>
+<p>Create a <code>Student</code> class that has a <code>first_name</code>, <code>surname</code>, <code>age</code>, <code>email</code> and <code>id</code>.</p>
+<p>These can all be public attributes.</p>
+<p>Override the <code>__str__()</code> method so that it prints out the as follows.</p>
+<pre><code class="language-python">student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+print(student_one)
+</code></pre>
+<pre><code>Name: Joe Bloggs
+Age: 25
+Email: j.bloggs@derby.ac.uk
+ID: 12345678
+</code></pre>
+<h2 id="records-class"><a class="header" href="#records-class">Records Class</a></h2>
+<p>Create a <code>Records</code> class that manages a non-public list of <code>_students</code> (i.e. a list that will contain instances of <code>Student</code>).</p>
+<p><code>Records</code> should have two methods:</p>
+<ol>
+<li><code>add_student()</code> that adds an instance of <code>Student</code> to <code>_students</code>.</li>
+</ol>
+<pre><code class="language-python">records = Records()
+student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+records.add_student(student_one)
+</code></pre>
+<ol start="2">
+<li><code>add_students_from_list()</code> that takes a list as a parameter and adds this list to the internal list of students <code>_students</code>.</li>
+</ol>
+<pre><code class="language-python">records = Records()
+student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+student_two = Student("Ada", "Lovelace", 36, "a.lovelace@derby.ac.uk", 87654321)
+records.add_student_from_list([student_one, student_two])
+</code></pre>
+<p>You should also override the Record <code>__str__()</code> method so that it prints out each of the students in the student list <code>_students</code> by using the <code>Student</code> <code>__str__()</code> method.</p>
+<p>Instead of accessing the Student <code>__str__()</code> method directly, you should use the <code>str()</code> method which will get the value returned from <code>__str__()</code>.</p>
+<p>e.g.</p>
+<pre><code class="language-python">student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+student_one_str = str(student_one) 
+# student_one_str should contain - "Name: Joe Bloggs\nAge: 25\nEmail: j.bloggs@derby.ac.uk\nID: 12345678\n"
+print(student_one)
+</code></pre>
+<pre><code>Name: Joe Bloggs
+Age: 25
+Email: j.bloggs@derby.ac.uk
+ID: 12345678
+</code></pre>
+<h2 id="some-examples"><a class="header" href="#some-examples">Some Examples</a></h2>
+<p>The below code snippets provide examples of how the classes should operate.</p>
+<h3 id="adding-a-single-student"><a class="header" href="#adding-a-single-student">Adding a Single Student</a></h3>
+<pre><code class="language-python">records = Records()
+student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+records.add_student(student_one)
+print(records)
+</code></pre>
+<pre><code>Name: Joe Bloggs
+Age: 25
+Email: j.bloggs@derby.ac.uk
+ID: 12345678
+</code></pre>
+<h3 id="adding-a-list-of-students"><a class="header" href="#adding-a-list-of-students">Adding a List of Students</a></h3>
+<pre><code class="language-python">records = Records()
+student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+student_two = Student("Ada", "Lovelace", 36, "a.lovelace@derby.ac.uk", 87654321)
+records.add_student_from_list([student_one, student_two])
+print(records)
+</code></pre>
+<pre><code>Name: Joe Bloggs
+Age: 25
+Email: j.bloggs@derby.ac.uk
+ID: 12345678
+Name: Ada Lovelace
+Age: 36
+Email: a.lovelace@derby.ac.uk
+ID: 87654321
+</code></pre>
+<h2 id="getting-started"><a class="header" href="#getting-started">Getting Started</a></h2>
+<p>You can get started by copying the following into <strong>main.py</strong>.</p>
+<pre><code class="language-python">class Student:
+  pass
+
+
+class Records:
+  pass
+
+
+if __name__ == "__main__":
+  records = Records()
+  student_one = Student("Joe", "Bloggs", 25, "j.bloggs@derby.ac.uk", 12345678)
+  student_two = Student("Ada", "Lovelace", 36, "a.lovelace@derby.ac.uk",
+                        87654321)
+  records.add_student_from_list([student_one, student_two])
+  print(records)
+</code></pre>
+<h1 id="references"><a class="header" href="#references">References</a></h1>
+<p><a href="https://www.softwaretestinghelp.com/composition-in-java/">Composition and Aggregation in Java</a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../unit_10/sending_and_receiving_messages.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../unit_10/the_playing_cards_program_1.0.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../unit_10/sending_and_receiving_messages.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../unit_10/the_playing_cards_program_1.0.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
