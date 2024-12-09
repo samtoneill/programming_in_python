@@ -82,7 +82,6 @@
     - [Encapsulation](./unit_9/encapsulation.md)
     - [The Critter Caretaker Program](./unit_9/the_critter_caretaker_program.md)
     - [The Critter Zoo Program](./unit_9/the_critter_zoo_program.md)
-<!--
 - [Unit 10 - Object Oriented Programming 2 (OOP)](./unit_10/unit_10.md)
     - [Sending and Receiving Messages](./unit_10/sending_and_receiving_messages.md)
     - [Composition and Aggregation](./unit_10/composition_and_aggregation.md)
@@ -92,4 +91,4 @@
     - [Method Overriding and Polymorphism](./unit_10/method_overriding_and_polymorphism.md)
     - [The Playing Cards Program 3](./unit_10/the_playing_cards_program_3.0.md)
     - [Modules and Classes](./unit_10/modules_and_classes.md)
-    - [The Blackjack Game](./unit_10/the_blackjack_game.md) -->
+    - [The Blackjack Game](./unit_10/the_blackjack_game.md)

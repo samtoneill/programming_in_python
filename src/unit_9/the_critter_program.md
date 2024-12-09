@@ -39,5 +39,3 @@ def main():
 if __name__ == "__main__":  
   main()
 ```
-
-You can copy this program into a new Python file and run the tests to pass them.

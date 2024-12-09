@@ -153,7 +153,7 @@ print(person_one) # prints Bloggs, Joe
 
 ## Getting Started
 
-You can copy and paste the following into **main.py** to get started.
+You can copy and paste the following into a new Python file to get started.
 
 ```python
 class Person:

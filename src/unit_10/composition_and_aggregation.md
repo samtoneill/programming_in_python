@@ -215,7 +215,7 @@ ID: 87654321
 
 ## Getting Started
 
-You can get started by copying the following into **main.py**
+You can get started by copying the following into **main.py**.
 
 ```python
 class Student:
