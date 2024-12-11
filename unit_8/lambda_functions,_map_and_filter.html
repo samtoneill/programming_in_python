@@ -234,9 +234,12 @@ print(result)  # Output: [5, 7, 9]
 <h3 id="parameter-values-1"><a class="header" href="#parameter-values-1">Parameter Values</a></h3>
 <div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody>
 <tr><td>function</td><td>Required. The function to execute for each item. Returns a bool</td></tr>
-<tr><td>iterable</td><td>Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.</td></tr>
+<tr><td>iterable</td><td>Required. A sequence, collection, or iterator to filter.</td></tr>
 </tbody></table>
 </div>
+<p>The <code>filter()</code> function returns a filter object. To see the results, you need to convert it to a list or another iterable type.</p>
+<h3 id="filtering-even-numbers"><a class="header" href="#filtering-even-numbers">Filtering Even Numbers</a></h3>
+<p>Here, we filter even numbers from a list using both a named function and a lambda function:</p>
 <pre><code class="language-python">def is_even(x):
   return x % 2 == 0
 
@@ -250,17 +253,16 @@ print(list(even_nums)) # prints [2,6,26]
 print(list(even_nums)) # prints [2,6,26]
 </code></pre>
 <p>Again, really neat and pretty funky.</p>
-<p>We can also filter using multiple lists. Here we compare each item of <code>list1</code> and <code>list2</code>. We only keep items if the item in <code>list1</code> is bigger than the corresponding item in <code>list2</code>.</p>
-<pre><code class="language-python">def greater_than_filter(x, y):
-    return x &gt; y
-
-list1 = [3, 6, 1, 8, 5]
+<h3 id="filtering-based-on-multiple-lists"><a class="header" href="#filtering-based-on-multiple-lists">Filtering Based on Multiple Lists</a></h3>
+<p>You can filter items using multiple lists by combining them with ``zip()```:</p>
+<pre><code class="language-python">list1 = [3, 6, 1, 8, 5]
 list2 = [2, 5, 4, 7, 2]
 
-result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
-print(result)  # Output: [6, 8, 7]
-
+# Keep items from list1 if they are greater than the corresponding items in list2
+result = filter(lambda pair: pair[0] &gt; pair[1], zip(list1, list2))
+print([x[0] for x in result])  # Output: [6, 8, 5]
 </code></pre>
+<h3 id="filtering-and-mapping-strings"><a class="header" href="#filtering-and-mapping-strings">Filtering and Mapping Strings</a></h3>
 <p>As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into <strong>main.py</strong> to see the output.</p>
 <pre><code class="language-python">str_one = "We've known each other for so long Your heart's been aching, but you're too shy to say it (say it) Inside, we both know what's been going on (going on) We know the game and we're gonna play it"
 
