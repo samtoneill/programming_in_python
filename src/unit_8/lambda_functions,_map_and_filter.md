@@ -124,7 +124,13 @@ It takes two arguments, a function (must return a bool) and a list.
 | Parameter	| Description |
 | --- | --- |
 | function |	Required. The function to execute for each item. Returns a bool |
-| iterable |	Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable. |
+| iterable |	Required. A sequence, collection, or iterator to filter. |
+
+The ``filter()`` function returns a filter object. To see the results, you need to convert it to a list or another iterable type.
+
+### Filtering Even Numbers
+
+Here, we filter even numbers from a list using both a named function and a lambda function:
 
 ```python
 def is_even(x):
@@ -145,18 +151,19 @@ print(list(even_nums)) # prints [2,6,26]
 
 Again, really neat and pretty funky.
 
-We can also filter using multiple lists. Here we compare each item of ``list1`` and ``list2``. We only keep items if the item in ``list1`` is bigger than the corresponding item in ``list2``.
-```python 
-def greater_than_filter(x, y):
-    return x > y
+### Filtering Based on Multiple Lists
 
+You can filter items using multiple lists by combining them with ``zip()```:
+```python 
 list1 = [3, 6, 1, 8, 5]
 list2 = [2, 5, 4, 7, 2]
 
-result = list(filter(lambda x, y: greater_than_filter(x, y), list1, list2))
-print(result)  # Output: [6, 8, 7]
-
+# Keep items from list1 if they are greater than the corresponding items in list2
+result = filter(lambda pair: pair[0] > pair[1], zip(list1, list2))
+print([x[0] for x in result])  # Output: [6, 8, 5]
 ```
+
+### Filtering and Mapping Strings
 
 As a final example we will take a list of string, filter out those less than 5 and then convert them to upper case. Try copying these into **main.py** to see the output.
 
