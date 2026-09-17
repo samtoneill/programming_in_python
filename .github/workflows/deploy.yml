@@ -21,7 +21,8 @@ jobs:
     - name: Setup mdBook
       uses: peaceiris/actions-mdbook@v2
       with:
-          mdbook-version: 'latest'
+          # Pin the renderer so a future breaking release cannot break deploys.
+          mdbook-version: '0.5.4'
       
     - name: Build the book
       run: mdbook build
