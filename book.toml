@@ -6,9 +6,8 @@ src = "src"
 title = "Programming in Python"
 
 [output.html]
-default-theme = "ayu"
-preferred-dark-theme = "base16-ocean-dark"
-preferred-light-theme = "ayu-highlight"
+default-theme = "light"
+preferred-dark-theme = "ayu"
 
 
 [output.html.code.hidelines]
