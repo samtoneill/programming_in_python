@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-6828e6b7.js";
+            window.path_to_searchindex_js = "searchindex-279052b9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-e4859d2b.js"></script>
+        <script src="toc-185b0dbc.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -5891,10 +5891,10 @@ if __name__ == "__main__":
 <ol>
 <li>Module Basics</li>
 <li>Creating Modules</li>
-<li>Unit Testing with Pytest</li>
 <li>The Calculator Program</li>
 <li>Reading from Files</li>
 <li>Writing to Files</li>
+<li>Unit Testing with Pytest</li>
 <li>Serialisation with JSON</li>
 </ol>
 <h1 id="references-13"><a class="header" href="#references-13">References</a></h1>
@@ -6151,145 +6151,6 @@ if __name__ == "__main__":
 Goodbye Joe
 </code></pre>
 <hr><div style="break-before: page; page-break-before: always;"></div>
-<h1 id="unit-testing-with-pytest"><a class="header" href="#unit-testing-with-pytest">Unit Testing with Pytest</a></h1>
-<p>To date, many of the exercises in this book have been checked using unit tests. It is now time to look at how we can write our own unit tests.</p>
-<p>A <strong>unit test</strong> checks that a small unit of a program works as expected. In our programs, a unit will normally be a function.</p>
-<p>For example, if we have an <code>add()</code> function, we could test that <code>add(3, 4)</code> returns <code>7</code>. If somebody changes the function later, we can run the test again to make sure that it still works.</p>
-<p>We will use a Python testing library called <strong>pytest</strong>.</p>
-<h2 id="1-installing-pytest"><a class="header" href="#1-installing-pytest">1. Installing Pytest</a></h2>
-<p>Pytest is not part of the Python standard library, so you may need to install it.</p>
-<p>You can see the packages that are already installed by running the following command in the terminal:</p>
-<pre><code class="language-console">python -m pip list
-</code></pre>
-<p>Look through the list for <code>pytest</code>. If it is not there, install it using:</p>
-<pre><code class="language-console">python -m pip install pytest
-</code></pre>
-<p>Using <code>python -m</code> makes sure that <code>pip</code> and <code>pytest</code> are run using the same Python installation that you use to run your programs.</p>
-<h2 id="2-writing-testable-programs"><a class="header" href="#2-writing-testable-programs">2. Writing Testable Programs</a></h2>
-<p>Ideally, a function should have a single purpose. Small functions that take arguments and return values are normally easier to test.</p>
-<p>Consider the following program:</p>
-<pre><code class="language-python">width = float(input("Enter the width:\n"))
-height = float(input("Enter the height:\n"))
-area = width * height
-print(f"The area is {area}")
-</code></pre>
-<p>The calculation is mixed together with the user input and output. We could run the program and check the answer ourselves, but it is awkward to test the calculation automatically.</p>
-<p>Instead, we can move the calculation into a small function with one purpose:</p>
-<pre><code class="language-python">def rectangle_area(width, height):
-    return width * height
-
-if __name__ == "__main__":
-    width = float(input("Enter the width:\n"))
-    height = float(input("Enter the height:\n"))
-    area = rectangle_area(width, height)
-    print(f"The area is {area}")
-</code></pre>
-<p>The <code>rectangle_area()</code> function can now be called without asking for input or printing anything. This makes it much easier to test.</p>
-<p>Breaking a program into smaller parts is called <strong>decomposition</strong>. We will discuss decomposition and abstraction properly in Unit 8. For now, the important point is that small functions with a single purpose are easier to understand, reuse, debug and test.</p>
-<h2 id="3-writing-a-test-with-pytest"><a class="header" href="#3-writing-a-test-with-pytest">3. Writing a Test with Pytest</a></h2>
-<p>Create a file called <code>shapes.py</code> containing the following function:</p>
-<pre><code class="language-python"># shapes.py
-
-def rectangle_area(width, height):
-    return width * height
-</code></pre>
-<p>Next, create a second file in the same directory called <code>test_shapes.py</code>:</p>
-<pre><code class="language-python"># test_shapes.py
-
-import shapes
-
-def test_rectangle_area():
-    result = shapes.rectangle_area(5, 4)
-    assert result == 20
-</code></pre>
-<p>There are a few important things happening here:</p>
-<ol>
-<li>We import the <code>shapes</code> module so that we can use its functions.</li>
-<li>The test file is named with <code>test_</code> at the beginning.</li>
-<li>The test function is also named with <code>test_</code> at the beginning.</li>
-<li>The <code>assert</code> statement checks that the actual result is equal to the expected result.</li>
-</ol>
-<p>Pytest uses the <code>test_</code> names to discover our test files and test functions automatically.</p>
-<p>We could add more tests to check different values:</p>
-<pre><code class="language-python">import shapes
-
-def test_rectangle_area():
-    assert shapes.rectangle_area(5, 4) == 20
-
-def test_rectangle_area_with_zero_width():
-    assert shapes.rectangle_area(0, 4) == 0
-
-def test_rectangle_area_with_decimal_values():
-    assert shapes.rectangle_area(2.5, 4) == 10
-</code></pre>
-<p>The test names describe the behaviour that each test checks. This makes it easier to understand which behaviour has failed.</p>
-<h2 id="4-running-the-tests"><a class="header" href="#4-running-the-tests">4. Running the Tests</a></h2>
-<p>Open the terminal in the directory containing <code>shapes.py</code> and <code>test_shapes.py</code>. Run the tests using:</p>
-<pre><code class="language-console">python -m pytest
-</code></pre>
-<p>Pytest will find the test file and run each test function. If all three tests work, you should see output that includes:</p>
-<pre><code class="language-console">3 passed
-</code></pre>
-<p>Now deliberately change one expected result so that it is incorrect:</p>
-<pre><code class="language-python">def test_rectangle_area():
-    assert shapes.rectangle_area(5, 4) == 21
-</code></pre>
-<p>Run the tests again. Pytest will report a failed test and show that the function returned <code>20</code> when the test expected <code>21</code>.</p>
-<p>This feedback helps us find out what has gone wrong. Remember to change the expected result back to <code>20</code> afterwards!</p>
-<h2 id="5-imports-and-the-main-block"><a class="header" href="#5-imports-and-the-main-block">5. Imports and the Main Block</a></h2>
-<p>Pytest imports the module that contains the code being tested. This is why we put code that runs our program inside an <code>if __name__ == "__main__":</code> block.</p>
-<p>Consider the following version of <code>shapes.py</code>:</p>
-<pre><code class="language-python">def rectangle_area(width, height):
-    return width * height
-
-if __name__ == "__main__":
-    width = float(input("Enter the width:\n"))
-    height = float(input("Enter the height:\n"))
-    print(rectangle_area(width, height))
-</code></pre>
-<p>When we run <code>shapes.py</code> directly, Python asks the user for the width and height. When pytest imports <code>shapes.py</code>, the code inside the <code>if __name__ == "__main__":</code> block does not run.</p>
-<p>Without this block, the tests could stop and wait for somebody to enter a width and height!</p>
-<h2 id="6-good-practice"><a class="header" href="#6-good-practice">6. Good Practice</a></h2>
-<p>When writing functions and unit tests, I suggest that you follow these guidelines:</p>
-<ul>
-<li>Give each function a single clear purpose.</li>
-<li>Where possible, keep calculations separate from <code>input()</code> and <code>print()</code>.</li>
-<li>Give test functions names that explain the behaviour being tested.</li>
-<li>Test normal values as well as boundary values, such as <code>0</code> or an empty string.</li>
-<li>Keep each test focused on one behaviour.</li>
-<li>Make sure tests always give the same result when the code has not changed.</li>
-<li>Run your tests after changing your program.</li>
-</ul>
-<p>Unit tests are very useful, but passing tests do not prove that a program is completely correct. Your tests only check the cases that you have written. You still need to think carefully about cases that could go wrong.</p>
-<hr>
-<h1 id="-task--34"><a class="header" href="#-task--34">=== TASK ===</a></h1>
-<p>Create a file called <code>number_tools.py</code> and copy the following functions into it:</p>
-<pre><code class="language-python">def is_even(number):
-    return number % 2 == 0
-
-def maximum(x, y):
-    if x &gt; y:
-        return x
-    return y
-</code></pre>
-<p>Create another file in the same directory called <code>test_number_tools.py</code>.</p>
-<p>Import <code>number_tools</code> and write unit tests for both functions. You should include tests for:</p>
-<ul>
-<li>an even number</li>
-<li>an odd number</li>
-<li>a negative even number</li>
-<li>when <code>x</code> is the maximum</li>
-<li>when <code>y</code> is the maximum</li>
-<li>when <code>x</code> and <code>y</code> are equal</li>
-</ul>
-<p>Run your tests using:</p>
-<pre><code class="language-console">python -m pytest
-</code></pre>
-<p>All of your tests should pass.</p>
-<hr>
-<h1 id="references-15"><a class="header" href="#references-15">References</a></h1>
-<p><a href="https://docs.pytest.org/en/stable/getting-started.html">Pytest - Get Started</a></p>
-<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-calculator-program"><a class="header" href="#the-calculator-program">The Calculator Program</a></h1>
 <p>This is a simple demonstration of a program that acts like a calculator.</p>
 <p>The main point of this program is to demonstrate that all the functionality of the calculator that does that hard work is stored in the module <code>calc.py</code>.</p>
@@ -6519,7 +6380,7 @@ with open('example1.txt', "r") as file:
 except FileNotFoundError:
   print("File not found")
 </code></pre>
-<h1 id="-task--35"><a class="header" href="#-task--35">=== TASK ===</a></h1>
+<h1 id="-task--34"><a class="header" href="#-task--34">=== TASK ===</a></h1>
 <p>Amend the function <code>number_of_lines()</code> so that it reads the contents of the file stored at  <code>filename</code> and counts the number of lines in the file. It should then return this number.</p>
 <p>Copy and paste the following into a new Python file to get started.</p>
 <pre><code class="language-python">def number_of_lines(filename):
@@ -6629,7 +6490,7 @@ with open(filepath) as file:
 print("-----Reading content after second write-----")
 print(lines)
 </code></pre>
-<h1 id="-task--36"><a class="header" href="#-task--36">=== TASK ===</a></h1>
+<h1 id="-task--35"><a class="header" href="#-task--35">=== TASK ===</a></h1>
 <p>Write a function called <code>write_nums()</code> that outputs the first positive n numbers to a txt file called <code>nums.txt</code></p>
 <p>For example,</p>
 <pre><code class="language-python">write_nums(10)
@@ -6653,6 +6514,145 @@ if __name__ == "__main__":
   write_nums(10) 
   # writes out the first 10 positive numbers to nums.txt
 </code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="unit-testing-with-pytest"><a class="header" href="#unit-testing-with-pytest">Unit Testing with Pytest</a></h1>
+<p>To date, many of the exercises in this book have been checked using unit tests. It is now time to look at how we can write our own unit tests.</p>
+<p>A <strong>unit test</strong> checks that a small unit of a program works as expected. In our programs, a unit will normally be a function.</p>
+<p>For example, if we have an <code>add()</code> function, we could test that <code>add(3, 4)</code> returns <code>7</code>. If somebody changes the function later, we can run the test again to make sure that it still works.</p>
+<p>We will use a Python testing library called <strong>pytest</strong>.</p>
+<h2 id="1-installing-pytest"><a class="header" href="#1-installing-pytest">1. Installing Pytest</a></h2>
+<p>Pytest is not part of the Python standard library, so you may need to install it.</p>
+<p>You can see the packages that are already installed by running the following command in the terminal:</p>
+<pre><code class="language-console">python -m pip list
+</code></pre>
+<p>Look through the list for <code>pytest</code>. If it is not there, install it using:</p>
+<pre><code class="language-console">python -m pip install pytest
+</code></pre>
+<p>Using <code>python -m</code> makes sure that <code>pip</code> and <code>pytest</code> are run using the same Python installation that you use to run your programs.</p>
+<h2 id="2-writing-testable-programs"><a class="header" href="#2-writing-testable-programs">2. Writing Testable Programs</a></h2>
+<p>Ideally, a function should have a single purpose. Small functions that take arguments and return values are normally easier to test.</p>
+<p>Consider the following program:</p>
+<pre><code class="language-python">width = float(input("Enter the width:\n"))
+height = float(input("Enter the height:\n"))
+area = width * height
+print(f"The area is {area}")
+</code></pre>
+<p>The calculation is mixed together with the user input and output. We could run the program and check the answer ourselves, but it is awkward to test the calculation automatically.</p>
+<p>Instead, we can move the calculation into a small function with one purpose:</p>
+<pre><code class="language-python">def rectangle_area(width, height):
+    return width * height
+
+if __name__ == "__main__":
+    width = float(input("Enter the width:\n"))
+    height = float(input("Enter the height:\n"))
+    area = rectangle_area(width, height)
+    print(f"The area is {area}")
+</code></pre>
+<p>The <code>rectangle_area()</code> function can now be called without asking for input or printing anything. This makes it much easier to test.</p>
+<p>Breaking a program into smaller parts is called <strong>decomposition</strong>. We will discuss decomposition and abstraction properly in Unit 8. For now, the important point is that small functions with a single purpose are easier to understand, reuse, debug and test.</p>
+<h2 id="3-writing-a-test-with-pytest"><a class="header" href="#3-writing-a-test-with-pytest">3. Writing a Test with Pytest</a></h2>
+<p>Create a file called <code>shapes.py</code> containing the following function:</p>
+<pre><code class="language-python"># shapes.py
+
+def rectangle_area(width, height):
+    return width * height
+</code></pre>
+<p>Next, create a second file in the same directory called <code>test_shapes.py</code>:</p>
+<pre><code class="language-python"># test_shapes.py
+
+import shapes
+
+def test_rectangle_area():
+    result = shapes.rectangle_area(5, 4)
+    assert result == 20
+</code></pre>
+<p>There are a few important things happening here:</p>
+<ol>
+<li>We import the <code>shapes</code> module so that we can use its functions.</li>
+<li>The test file is named with <code>test_</code> at the beginning.</li>
+<li>The test function is also named with <code>test_</code> at the beginning.</li>
+<li>The <code>assert</code> statement checks that the actual result is equal to the expected result.</li>
+</ol>
+<p>Pytest uses the <code>test_</code> names to discover our test files and test functions automatically.</p>
+<p>We could add more tests to check different values:</p>
+<pre><code class="language-python">import shapes
+
+def test_rectangle_area():
+    assert shapes.rectangle_area(5, 4) == 20
+
+def test_rectangle_area_with_zero_width():
+    assert shapes.rectangle_area(0, 4) == 0
+
+def test_rectangle_area_with_decimal_values():
+    assert shapes.rectangle_area(2.5, 4) == 10
+</code></pre>
+<p>The test names describe the behaviour that each test checks. This makes it easier to understand which behaviour has failed.</p>
+<h2 id="4-running-the-tests"><a class="header" href="#4-running-the-tests">4. Running the Tests</a></h2>
+<p>Open the terminal in the directory containing <code>shapes.py</code> and <code>test_shapes.py</code>. Run the tests using:</p>
+<pre><code class="language-console">python -m pytest
+</code></pre>
+<p>Pytest will find the test file and run each test function. If all three tests work, you should see output that includes:</p>
+<pre><code class="language-console">3 passed
+</code></pre>
+<p>Now deliberately change one expected result so that it is incorrect:</p>
+<pre><code class="language-python">def test_rectangle_area():
+    assert shapes.rectangle_area(5, 4) == 21
+</code></pre>
+<p>Run the tests again. Pytest will report a failed test and show that the function returned <code>20</code> when the test expected <code>21</code>.</p>
+<p>This feedback helps us find out what has gone wrong. Remember to change the expected result back to <code>20</code> afterwards!</p>
+<h2 id="5-imports-and-the-main-block"><a class="header" href="#5-imports-and-the-main-block">5. Imports and the Main Block</a></h2>
+<p>Pytest imports the module that contains the code being tested. This is why we put code that runs our program inside an <code>if __name__ == "__main__":</code> block.</p>
+<p>Consider the following version of <code>shapes.py</code>:</p>
+<pre><code class="language-python">def rectangle_area(width, height):
+    return width * height
+
+if __name__ == "__main__":
+    width = float(input("Enter the width:\n"))
+    height = float(input("Enter the height:\n"))
+    print(rectangle_area(width, height))
+</code></pre>
+<p>When we run <code>shapes.py</code> directly, Python asks the user for the width and height. When pytest imports <code>shapes.py</code>, the code inside the <code>if __name__ == "__main__":</code> block does not run.</p>
+<p>Without this block, the tests could stop and wait for somebody to enter a width and height!</p>
+<h2 id="6-good-practice"><a class="header" href="#6-good-practice">6. Good Practice</a></h2>
+<p>When writing functions and unit tests, I suggest that you follow these guidelines:</p>
+<ul>
+<li>Give each function a single clear purpose.</li>
+<li>Where possible, keep calculations separate from <code>input()</code> and <code>print()</code>.</li>
+<li>Give test functions names that explain the behaviour being tested.</li>
+<li>Test normal values as well as boundary values, such as <code>0</code> or an empty string.</li>
+<li>Keep each test focused on one behaviour.</li>
+<li>Make sure tests always give the same result when the code has not changed.</li>
+<li>Run your tests after changing your program.</li>
+</ul>
+<p>Unit tests are very useful, but passing tests do not prove that a program is completely correct. Your tests only check the cases that you have written. You still need to think carefully about cases that could go wrong.</p>
+<hr>
+<h1 id="-task--36"><a class="header" href="#-task--36">=== TASK ===</a></h1>
+<p>Create a file called <code>number_tools.py</code> and copy the following functions into it:</p>
+<pre><code class="language-python">def is_even(number):
+    return number % 2 == 0
+
+def maximum(x, y):
+    if x &gt; y:
+        return x
+    return y
+</code></pre>
+<p>Create another file in the same directory called <code>test_number_tools.py</code>.</p>
+<p>Import <code>number_tools</code> and write unit tests for both functions. You should include tests for:</p>
+<ul>
+<li>an even number</li>
+<li>an odd number</li>
+<li>a negative even number</li>
+<li>when <code>x</code> is the maximum</li>
+<li>when <code>y</code> is the maximum</li>
+<li>when <code>x</code> and <code>y</code> are equal</li>
+</ul>
+<p>Run your tests using:</p>
+<pre><code class="language-console">python -m pytest
+</code></pre>
+<p>All of your tests should pass.</p>
+<hr>
+<h1 id="references-15"><a class="header" href="#references-15">References</a></h1>
+<p><a href="https://docs.pytest.org/en/stable/getting-started.html">Pytest - Get Started</a></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="serialisation-with-json"><a class="header" href="#serialisation-with-json">Serialisation with JSON</a></h1>
 <p>OK, so imagine we have a simple student records system that uses a dictionary for storing the data. What if we would like to save this so that at a later date we can load it?</p>
