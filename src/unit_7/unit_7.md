@@ -14,10 +14,10 @@ In this unit we will look at:
 
 1. Module Basics
 2. Creating Modules
-3. Unit Testing with Pytest
-4. The Calculator Program
-5. Reading from Files
-6. Writing to Files
+3. The Calculator Program
+4. Reading from Files
+5. Writing to Files
+6. Unit Testing with Pytest
 7. Serialisation with JSON
 
 
