@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-5cd333b1.js";
+            window.path_to_searchindex_js = "searchindex-6828e6b7.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-cbad993e.js"></script>
+        <script src="toc-e4859d2b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -3002,6 +3002,7 @@ print(f"{num} + 5 = {num+5}")
 <li>Return Values</li>
 <li>Variable Scope</li>
 <li>Passing by Assignment</li>
+<li>Type Hinting</li>
 </ul>
 <p>A function consists of three parts:</p>
 <ol>
@@ -4197,6 +4198,75 @@ if __name__ == "__main__":
 <h1 id="references-8"><a class="header" href="#references-8">References</a></h1>
 <p><a href="https://docs.python.org/3/faq/programming.html#how-do-i-write-a-function-with-output-parameters-call-by-reference">Python Docs - Passing by Assignment</a></p>
 <p><a href="https://www.cs.toronto.edu/~david/course-notes/csc110-111/05-memory-model/03-python-memory-model-1.html#:~:text=However%2C%20now%20that%20we%20know%20about%20reassignment%20and,stored%20in%20a%20Python%20program%20in%20an%20object.">Python Memory Model</a></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="type-hinting"><a class="header" href="#type-hinting">Type Hinting</a></h1>
+<p>You may come across Python code that includes <strong>type hints</strong>. Type hints allow us to show what type of value a variable, parameter, or return value is expected to have.</p>
+<p>For example, here is our familiar <code>add()</code> function without type hints:</p>
+<pre><code class="language-python">def add(x, y):
+    return x + y
+</code></pre>
+<p>We could write the same function with type hints:</p>
+<pre><code class="language-python">def add(x: int, y: int) -&gt; int:
+    return x + y
+</code></pre>
+<p>The <code>: int</code> after each parameter tells us that <code>x</code> and <code>y</code> are expected to be integers. The <code>-&gt; int</code> tells us that the function is expected to return an integer.</p>
+<p><strong>In this book we do not use type hints.</strong> I want you to concentrate on learning the fundamentals of programming without adding extra syntax. However, you should be aware of type hints because you will see them in other people’s Python code and may be asked to use them in the future.</p>
+<h2 id="1-type-hints-do-not-enforce-types"><a class="header" href="#1-type-hints-do-not-enforce-types">1. Type Hints Do Not Enforce Types</a></h2>
+<p>It is important to understand that Python does not normally enforce type hints when it runs your program.</p>
+<p>Consider the following function:</p>
+<pre><code class="language-python">def print_hello(name: str) -&gt; None:
+    print(f"Hello {name}")
+</code></pre>
+<p>The <code>name: str</code> tells the reader that <code>name</code> should be a string. The <code>-&gt; None</code> tells the reader that the function does not return a value.</p>
+<p>However, Python will not automatically stop us from calling the function with an integer:</p>
+<pre><code class="language-python">print_hello(5)
+</code></pre>
+<p>This will print:</p>
+<pre><code>Hello 5
+</code></pre>
+<p>Type hints are hints, not instructions that Python must enforce. Their main purpose is to make code easier to understand. Code editors and additional tools can also use them to warn us about possible mistakes before we run our program.</p>
+<h2 id="2-some-common-type-hints"><a class="header" href="#2-some-common-type-hints">2. Some Common Type Hints</a></h2>
+<p>The following examples show type hints for types you have already met:</p>
+<pre><code class="language-python">def double(number: int) -&gt; int:
+    return number * 2
+
+def calculate_price(price: float) -&gt; float:
+    return price * 1.2
+
+def is_even(number: int) -&gt; bool:
+    return number % 2 == 0
+
+def print_message(message: str) -&gt; None:
+    print(message)
+</code></pre>
+<p>We can also show that a function expects a list of a particular type:</p>
+<pre><code class="language-python">def total(numbers: list[int]) -&gt; int:
+    result = 0
+    for number in numbers:
+        result += number
+    return result
+</code></pre>
+<p>Here <code>list[int]</code> means a list containing integers. The function is expected to return an integer.</p>
+<h2 id="3-type-hints-and-docstrings"><a class="header" href="#3-type-hints-and-docstrings">3. Type Hints and Docstrings</a></h2>
+<p>Type hints do not replace a good docstring. A type hint describes the expected types, while a docstring explains what the function does.</p>
+<pre><code class="language-python">def calculate_price(price: float, discount: float = 0) -&gt; float:
+    """
+    Returns the price after applying a percentage discount.
+    """
+    return price * (1 - discount / 100)
+</code></pre>
+<p>The type hints tell us that <code>price</code> and <code>discount</code> should be floats and that the function returns a float. The docstring tells us the purpose of the function and what the discount represents.</p>
+<h2 id="4-good-practice"><a class="header" href="#4-good-practice">4. Good Practice</a></h2>
+<p>If you use type hints in your own programs, I suggest that you follow these guidelines:</p>
+<ul>
+<li>Make sure your type hints match what the function actually expects and returns.</li>
+<li>Use type hints consistently. Do not add them to one function and ignore every other similar function.</li>
+<li>Keep them simple and readable. A complicated type hint can make beginner code harder to understand.</li>
+<li>Remember that type hints do not replace testing or checking user input.</li>
+<li>Continue to use docstrings to explain what a function does when an explanation is needed.</li>
+<li>Do not add type hints just for the sake of it. They should make the code clearer.</li>
+</ul>
+<p>For this book, continue to write functions without type hints unless an exercise specifically asks you to use them. The important thing at this stage is that you recognise the syntax and understand its purpose when you see it elsewhere.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="unit-6---lists-tuples-sets-and-dictionaries"><a class="header" href="#unit-6---lists-tuples-sets-and-dictionaries">Unit 6 - Lists, Tuples, Sets, and Dictionaries</a></h1>
 <p><strong>Data structures</strong> are a fundamental concept in all programming languages as a means of organising and accessing data in your programs.</p>
@@ -5821,7 +5891,9 @@ if __name__ == "__main__":
 <ol>
 <li>Module Basics</li>
 <li>Creating Modules</li>
-<li>Reading to Files</li>
+<li>Unit Testing with Pytest</li>
+<li>The Calculator Program</li>
+<li>Reading from Files</li>
 <li>Writing to Files</li>
 <li>Serialisation with JSON</li>
 </ol>
@@ -6079,6 +6151,145 @@ if __name__ == "__main__":
 Goodbye Joe
 </code></pre>
 <hr><div style="break-before: page; page-break-before: always;"></div>
+<h1 id="unit-testing-with-pytest"><a class="header" href="#unit-testing-with-pytest">Unit Testing with Pytest</a></h1>
+<p>To date, many of the exercises in this book have been checked using unit tests. It is now time to look at how we can write our own unit tests.</p>
+<p>A <strong>unit test</strong> checks that a small unit of a program works as expected. In our programs, a unit will normally be a function.</p>
+<p>For example, if we have an <code>add()</code> function, we could test that <code>add(3, 4)</code> returns <code>7</code>. If somebody changes the function later, we can run the test again to make sure that it still works.</p>
+<p>We will use a Python testing library called <strong>pytest</strong>.</p>
+<h2 id="1-installing-pytest"><a class="header" href="#1-installing-pytest">1. Installing Pytest</a></h2>
+<p>Pytest is not part of the Python standard library, so you may need to install it.</p>
+<p>You can see the packages that are already installed by running the following command in the terminal:</p>
+<pre><code class="language-console">python -m pip list
+</code></pre>
+<p>Look through the list for <code>pytest</code>. If it is not there, install it using:</p>
+<pre><code class="language-console">python -m pip install pytest
+</code></pre>
+<p>Using <code>python -m</code> makes sure that <code>pip</code> and <code>pytest</code> are run using the same Python installation that you use to run your programs.</p>
+<h2 id="2-writing-testable-programs"><a class="header" href="#2-writing-testable-programs">2. Writing Testable Programs</a></h2>
+<p>Ideally, a function should have a single purpose. Small functions that take arguments and return values are normally easier to test.</p>
+<p>Consider the following program:</p>
+<pre><code class="language-python">width = float(input("Enter the width:\n"))
+height = float(input("Enter the height:\n"))
+area = width * height
+print(f"The area is {area}")
+</code></pre>
+<p>The calculation is mixed together with the user input and output. We could run the program and check the answer ourselves, but it is awkward to test the calculation automatically.</p>
+<p>Instead, we can move the calculation into a small function with one purpose:</p>
+<pre><code class="language-python">def rectangle_area(width, height):
+    return width * height
+
+if __name__ == "__main__":
+    width = float(input("Enter the width:\n"))
+    height = float(input("Enter the height:\n"))
+    area = rectangle_area(width, height)
+    print(f"The area is {area}")
+</code></pre>
+<p>The <code>rectangle_area()</code> function can now be called without asking for input or printing anything. This makes it much easier to test.</p>
+<p>Breaking a program into smaller parts is called <strong>decomposition</strong>. We will discuss decomposition and abstraction properly in Unit 8. For now, the important point is that small functions with a single purpose are easier to understand, reuse, debug and test.</p>
+<h2 id="3-writing-a-test-with-pytest"><a class="header" href="#3-writing-a-test-with-pytest">3. Writing a Test with Pytest</a></h2>
+<p>Create a file called <code>shapes.py</code> containing the following function:</p>
+<pre><code class="language-python"># shapes.py
+
+def rectangle_area(width, height):
+    return width * height
+</code></pre>
+<p>Next, create a second file in the same directory called <code>test_shapes.py</code>:</p>
+<pre><code class="language-python"># test_shapes.py
+
+import shapes
+
+def test_rectangle_area():
+    result = shapes.rectangle_area(5, 4)
+    assert result == 20
+</code></pre>
+<p>There are a few important things happening here:</p>
+<ol>
+<li>We import the <code>shapes</code> module so that we can use its functions.</li>
+<li>The test file is named with <code>test_</code> at the beginning.</li>
+<li>The test function is also named with <code>test_</code> at the beginning.</li>
+<li>The <code>assert</code> statement checks that the actual result is equal to the expected result.</li>
+</ol>
+<p>Pytest uses the <code>test_</code> names to discover our test files and test functions automatically.</p>
+<p>We could add more tests to check different values:</p>
+<pre><code class="language-python">import shapes
+
+def test_rectangle_area():
+    assert shapes.rectangle_area(5, 4) == 20
+
+def test_rectangle_area_with_zero_width():
+    assert shapes.rectangle_area(0, 4) == 0
+
+def test_rectangle_area_with_decimal_values():
+    assert shapes.rectangle_area(2.5, 4) == 10
+</code></pre>
+<p>The test names describe the behaviour that each test checks. This makes it easier to understand which behaviour has failed.</p>
+<h2 id="4-running-the-tests"><a class="header" href="#4-running-the-tests">4. Running the Tests</a></h2>
+<p>Open the terminal in the directory containing <code>shapes.py</code> and <code>test_shapes.py</code>. Run the tests using:</p>
+<pre><code class="language-console">python -m pytest
+</code></pre>
+<p>Pytest will find the test file and run each test function. If all three tests work, you should see output that includes:</p>
+<pre><code class="language-console">3 passed
+</code></pre>
+<p>Now deliberately change one expected result so that it is incorrect:</p>
+<pre><code class="language-python">def test_rectangle_area():
+    assert shapes.rectangle_area(5, 4) == 21
+</code></pre>
+<p>Run the tests again. Pytest will report a failed test and show that the function returned <code>20</code> when the test expected <code>21</code>.</p>
+<p>This feedback helps us find out what has gone wrong. Remember to change the expected result back to <code>20</code> afterwards!</p>
+<h2 id="5-imports-and-the-main-block"><a class="header" href="#5-imports-and-the-main-block">5. Imports and the Main Block</a></h2>
+<p>Pytest imports the module that contains the code being tested. This is why we put code that runs our program inside an <code>if __name__ == "__main__":</code> block.</p>
+<p>Consider the following version of <code>shapes.py</code>:</p>
+<pre><code class="language-python">def rectangle_area(width, height):
+    return width * height
+
+if __name__ == "__main__":
+    width = float(input("Enter the width:\n"))
+    height = float(input("Enter the height:\n"))
+    print(rectangle_area(width, height))
+</code></pre>
+<p>When we run <code>shapes.py</code> directly, Python asks the user for the width and height. When pytest imports <code>shapes.py</code>, the code inside the <code>if __name__ == "__main__":</code> block does not run.</p>
+<p>Without this block, the tests could stop and wait for somebody to enter a width and height!</p>
+<h2 id="6-good-practice"><a class="header" href="#6-good-practice">6. Good Practice</a></h2>
+<p>When writing functions and unit tests, I suggest that you follow these guidelines:</p>
+<ul>
+<li>Give each function a single clear purpose.</li>
+<li>Where possible, keep calculations separate from <code>input()</code> and <code>print()</code>.</li>
+<li>Give test functions names that explain the behaviour being tested.</li>
+<li>Test normal values as well as boundary values, such as <code>0</code> or an empty string.</li>
+<li>Keep each test focused on one behaviour.</li>
+<li>Make sure tests always give the same result when the code has not changed.</li>
+<li>Run your tests after changing your program.</li>
+</ul>
+<p>Unit tests are very useful, but passing tests do not prove that a program is completely correct. Your tests only check the cases that you have written. You still need to think carefully about cases that could go wrong.</p>
+<hr>
+<h1 id="-task--34"><a class="header" href="#-task--34">=== TASK ===</a></h1>
+<p>Create a file called <code>number_tools.py</code> and copy the following functions into it:</p>
+<pre><code class="language-python">def is_even(number):
+    return number % 2 == 0
+
+def maximum(x, y):
+    if x &gt; y:
+        return x
+    return y
+</code></pre>
+<p>Create another file in the same directory called <code>test_number_tools.py</code>.</p>
+<p>Import <code>number_tools</code> and write unit tests for both functions. You should include tests for:</p>
+<ul>
+<li>an even number</li>
+<li>an odd number</li>
+<li>a negative even number</li>
+<li>when <code>x</code> is the maximum</li>
+<li>when <code>y</code> is the maximum</li>
+<li>when <code>x</code> and <code>y</code> are equal</li>
+</ul>
+<p>Run your tests using:</p>
+<pre><code class="language-console">python -m pytest
+</code></pre>
+<p>All of your tests should pass.</p>
+<hr>
+<h1 id="references-15"><a class="header" href="#references-15">References</a></h1>
+<p><a href="https://docs.pytest.org/en/stable/getting-started.html">Pytest - Get Started</a></p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-calculator-program"><a class="header" href="#the-calculator-program">The Calculator Program</a></h1>
 <p>This is a simple demonstration of a program that acts like a calculator.</p>
 <p>The main point of this program is to demonstrate that all the functionality of the calculator that does that hard work is stored in the module <code>calc.py</code>.</p>
@@ -6308,7 +6519,7 @@ with open('example1.txt', "r") as file:
 except FileNotFoundError:
   print("File not found")
 </code></pre>
-<h1 id="-task--34"><a class="header" href="#-task--34">=== TASK ===</a></h1>
+<h1 id="-task--35"><a class="header" href="#-task--35">=== TASK ===</a></h1>
 <p>Amend the function <code>number_of_lines()</code> so that it reads the contents of the file stored at  <code>filename</code> and counts the number of lines in the file. It should then return this number.</p>
 <p>Copy and paste the following into a new Python file to get started.</p>
 <pre><code class="language-python">def number_of_lines(filename):
@@ -6418,7 +6629,7 @@ with open(filepath) as file:
 print("-----Reading content after second write-----")
 print(lines)
 </code></pre>
-<h1 id="-task--35"><a class="header" href="#-task--35">=== TASK ===</a></h1>
+<h1 id="-task--36"><a class="header" href="#-task--36">=== TASK ===</a></h1>
 <p>Write a function called <code>write_nums()</code> that outputs the first positive n numbers to a txt file called <code>nums.txt</code></p>
 <p>For example,</p>
 <pre><code class="language-python">write_nums(10)
@@ -6555,7 +6766,7 @@ print(new_dict)
 <pre><code>{'100456789': ["Sam O'Neill", 'Computer Science'], '100123456': ['Roisin Hunt', 'Computer Games `Modelling and Animation'], '100654321': ['Tom Hughes-Roberts', 'Computer Games Programming'], '100987654': ['Bradley Davis', 'Computer Science'], '100345678': ['Rich Conniss', 'Mathematics'], '100876543': ['Patrick Merritt', 'Computer Games Programming']}
 </code></pre>
 <p>Much better!</p>
-<h1 id="-task--36"><a class="header" href="#-task--36">=== TASK ===</a></h1>
+<h1 id="-task--37"><a class="header" href="#-task--37">=== TASK ===</a></h1>
 <p>This should be a nice easy one.</p>
 <p>Create a <code>load()</code> function that takes in a filename and loads the data stored in the filename.</p>
 <p>Copy and paste the following into a new Python file to get started.</p>
@@ -6720,7 +6931,7 @@ print_formatted(name_list, formatted_list)
 <p>Ideally a function should <strong>do one thing only</strong>. This makes them easier to test and reuse. It’s hard to define a length restriction but going over 15 lines should make you pause and reflect.</p>
 <p>This is an example of something called the single-responsibility principle (SRP).</p>
 <hr>
-<h1 id="-task--37"><a class="header" href="#-task--37">=== TASK ===</a></h1>
+<h1 id="-task--38"><a class="header" href="#-task--38">=== TASK ===</a></h1>
 <p>Rewrite the code below so that it uses the functions specified in the remainder of the TASK.</p>
 <pre><code class="language-python"># main program
 # list of strings
@@ -6790,7 +7001,7 @@ if __name__ == "__main__":
 </code></pre>
 <p>HINT: You should be calling the <code>is_palindrome()</code> function from inside the <code>filter_palindromes()</code> function.</p>
 <hr>
-<h1 id="references-15"><a class="header" href="#references-15">References</a></h1>
+<h1 id="references-16"><a class="header" href="#references-16">References</a></h1>
 <p>[1] Guttag, J.V. (2021) Introduction to Computation and Programming Using Python, third edition: With Application to Computational Modeling. The MIT Press.</p>
 <p>[2] https://cs.stanford.edu/people/nick/py/python-style-decomposition.html</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -7069,7 +7280,7 @@ def my_func(x, y, *args, **kwargs, z=10):
   pass
 </code></pre>
 <hr>
-<h1 id="-task--38"><a class="header" href="#-task--38">=== TASK ===</a></h1>
+<h1 id="-task--39"><a class="header" href="#-task--39">=== TASK ===</a></h1>
 <p>Create a function called initials that takes in a persons names and then returns the initials. You should pass the names using <code>*args</code>.</p>
 <p>For example for <code>James Marshall Hendrix</code> it should return <code>J.M.H</code>.</p>
 <p>Or, for John Ronald Reuel Tolkien it should return <code>J.R.R.T</code> (one <code>*args</code> to rule them all).</p>
@@ -7236,7 +7447,7 @@ print(list(upper_filtered_list))
 <p>We won’t do any more on this, but it is important to have seen them as they will appear when you see Python code.</p>
 <p>I wasn’t taught them and for years I’d either just copy and paste or ignore them. Really you should know what a bit of code does.</p>
 <hr>
-<h1 id="-task--39"><a class="header" href="#-task--39">=== TASK ===</a></h1>
+<h1 id="-task--40"><a class="header" href="#-task--40">=== TASK ===</a></h1>
 <p>For a list of strings, filter out the strings that are odd in length and then reverse each of these strings and return the resulting list.</p>
 <p>You can reverse a string using:</p>
 <pre><code class="language-python">str_one = "test"
@@ -7631,7 +7842,7 @@ plt.ylabel("Time (s)")
 plt.legend(["Fib Recursive", "Fib Loop", "Fib Recursive Memo"])
 plt.show()
 </code></pre>
-<h1 id="-task--40"><a class="header" href="#-task--40">=== TASK ===</a></h1>
+<h1 id="-task--41"><a class="header" href="#-task--41">=== TASK ===</a></h1>
 <p><strong>Please note that this is an advanced topic and you are by no means expected to be able to do this straight away. In fact you shouldn’t worry if you can’t complete it. If you are struggling then I would move on.</strong></p>
 <p>We have a grid. Your goal is to walk through the grid from start to finish by only moving right or down.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="unit_8/assets/grid_walk.png" alt="Grid Walk"><span class="img-wrapper"><img src="unit_8/assets/grid_walk.png" alt="Grid Walk"></span></label></p>
@@ -7710,7 +7921,7 @@ if __name__ == "__main__":
   end_time = timeit.default_timer()
   print(f"Time taken: {end_time - start_time}")
 </code></pre>
-<h1 id="references-16"><a class="header" href="#references-16">References</a></h1>
+<h1 id="references-17"><a class="header" href="#references-17">References</a></h1>
 <p><a href="https://realpython.com/fibonacci-sequence-python/">Real Python Memoization</a></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="closures-and-decorators-advanced"><a class="header" href="#closures-and-decorators-advanced">Closures and Decorators (Advanced)</a></h1>
@@ -8155,7 +8366,7 @@ funky_func(3,4,z=10)
 4
 10
 </code></pre>
-<h1 id="-task--41"><a class="header" href="#-task--41">=== TASK ===</a></h1>
+<h1 id="-task--42"><a class="header" href="#-task--42">=== TASK ===</a></h1>
 <p>If you have read everything and understand it, then this should be reasonably straight forward.</p>
 <p>Create a logger for a function called <code>logger()</code>. (I would use the examples below as your starting point.)</p>
 <p>Your logger should decorate a function and do the following:</p>
@@ -8375,7 +8586,7 @@ print(type(pet_one))
 </code></pre>
 <p>Ah so the type of <code>pet_one</code> is the <code>Pet</code> class, this now starts to shed some light on other built-in types such as <code>int</code>, <code>float</code>, <code>str</code> and also why we got the <code>class</code> word in front of our type.</p>
 <p>Internally Python uses classes to build its built-in types.</p>
-<h1 id="-task--42"><a class="header" href="#-task--42">=== TASK ===</a></h1>
+<h1 id="-task--43"><a class="header" href="#-task--43">=== TASK ===</a></h1>
 <p>Create a class to represent a person.</p>
 <p>Your person class should be called <code>Person</code> and have one method called <code>wave()</code> which should print out <code>Hi, I am a person and I am waving!</code></p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -8514,7 +8725,7 @@ if __name__ == "__main__":
 <pre><code>Hi, my name is Fidget and I am 12 years old.
 Hi, my name is Fidget and I am 13 years old.
 </code></pre>
-<h1 id="-task--43"><a class="header" href="#-task--43">=== TASK ===</a></h1>
+<h1 id="-task--44"><a class="header" href="#-task--44">=== TASK ===</a></h1>
 <p>Create a class called <code>Book</code>.</p>
 <p>Your class should have the following attributes:</p>
 <div class="table-wrapper">
@@ -8696,7 +8907,7 @@ if __name__ == "__main__":
 <h2 id="list-of-all-built-in-methods"><a class="header" href="#list-of-all-built-in-methods">List of all Built-in Methods</a></h2>
 <p>You can find a comprehensive list of magic methods via the following link:</p>
 <p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
-<h1 id="-task--44"><a class="header" href="#-task--44">=== TASK ===</a></h1>
+<h1 id="-task--45"><a class="header" href="#-task--45">=== TASK ===</a></h1>
 <p>Create a class called <code>Point</code>.</p>
 <p><code>Point</code> should have two attributes:</p>
 <div class="table-wrapper">
@@ -8828,7 +9039,7 @@ y: 6
 
 False
 </code></pre>
-<h1 id="references-17"><a class="header" href="#references-17">References</a></h1>
+<h1 id="references-18"><a class="header" href="#references-18">References</a></h1>
 <p><a href="https://www.tutorialsteacher.com/python/magic-methods-in-python">Tutorials Teacher - Magic Methods</a></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="class-attributes-vs-instance-attributes-1"><a href="#class-attributes-vs-instance-attributes-1" class="header">Class Attributes vs Instance Attributes</a></h1>
@@ -8972,7 +9183,7 @@ Pet
 <p>prints out:</p>
 <pre><code>mappingproxy({'__module__': '__main__', '__doc__': ' A pet class ', 'name': 'Pet', '__init__': &lt;function Pet.__init__ at 0x7fa1c82aeaf0&gt;, '__dict__': &lt;attribute '__dict__' of 'Pet' objects&gt;, '__weakref__': &lt;attribute '__weakref__' of 'Pet' objects&gt;})
 </code></pre>
-<h1 id="-task--45"><a class="header" href="#-task--45">=== TASK ===</a></h1>
+<h1 id="-task--46"><a class="header" href="#-task--46">=== TASK ===</a></h1>
 <p>Create a class called <code>Circle</code>.</p>
 <p>Your class should have one instance attribute named <code>radius</code>.</p>
 <p>It should also have a class attribute called <code>pi</code> set to a value of <code>3.14159</code>.</p>
@@ -9115,7 +9326,7 @@ if __name__ == "__main__":
   print(Mathematics.sub(10,5)) # prints 5
   print(Mathematics.pow(10,3)) # prints 100
 </code></pre>
-<h1 id="-task--46"><a class="header" href="#-task--46">=== TASK ===</a></h1>
+<h1 id="-task--47"><a class="header" href="#-task--47">=== TASK ===</a></h1>
 <p>Create a class called <code>Person</code>. This should have a <code>first_name</code>, <code>surname</code> and <code>age</code> attribute.</p>
 <p>Create a static method called <code>format_name_comma()</code>. The reason we want this to be static is we can imagine that it has a use even when we don’t have an instance of the class.</p>
 <p>You should be able to invoke <code>format_name_comma()</code> as follows:</p>
@@ -9437,7 +9648,7 @@ if __name__ == "__main__":
 <li>Use properties when you need to attach behaviour to attributes and keep using them as regular attributes in your code.</li>
 <li>Avoid side effects in properties because no one would expect operations like assignments to cause any side effects. By side effects we mean slow operations, you expect an assignment like <code>food_one.price = 10.99</code> to be instantaneous. For slow operations use getters and setters.</li>
 </ul>
-<h1 id="-task--47"><a class="header" href="#-task--47">=== TASK ==</a></h1>
+<h1 id="-task--48"><a class="header" href="#-task--48">=== TASK ==</a></h1>
 <p>Create a class called <code>Position</code> that manages the position <code>x</code> and <code>y</code>.</p>
 <p>Your constructor should take in the initial position of <code>x</code> and of <code>y</code> and upper limits for <code>x</code> and <code>y</code> and then use properties to manage <code>x</code> and <code>y</code> so that they cannot be set above these limits. Note you will need a property (getter/setter) for both <code>x</code> and <code>y</code>.</p>
 <p>If an attempt to assign a value above the limit is made then it should raise a <code>ValueError</code>.</p>
@@ -9472,7 +9683,7 @@ if __name__ == "__main__":
   print(f"x={p.x} and y={p.y}") # prints x=2 and y=3
   p.x = 11 # raises ValueError: x cannot be bigger than 10
 </code></pre>
-<h1 id="references-18"><a class="header" href="#references-18">References</a></h1>
+<h1 id="references-19"><a class="header" href="#references-19">References</a></h1>
 <p><a href="https://docs.python.org/3/tutorial/classes.html">Python Docs - Classes</a></p>
 <p><a href="https://realpython.com/python-getter-setter/">Real Python</a></p>
 <p><a href="https://www.programiz.com/python-programming/property">Programiz - Python Properties</a></p>
@@ -9859,7 +10070,7 @@ Name: Ava
 Fed: 1 times
 </code></pre>
 <p>We can see that we have asked the instance of <code>Caretaker</code>, <code>bob</code>, to do the feeding. We pass in either <code>alan</code> or <code>ava</code>, and <code>bob</code> will feed them by invoking (calling) their <code>feed()</code> method.</p>
-<h1 id="-task--48"><a class="header" href="#-task--48">=== TASK ===</a></h1>
+<h1 id="-task--49"><a class="header" href="#-task--49">=== TASK ===</a></h1>
 <p>Create a <code>Plumber</code> class and a <code>Roomba</code> class.</p>
 <p>You might want to look at a <a href="https://en.wikipedia.org/wiki/Goomba">Goomba</a>…</p>
 <p>An instance of <code>Plumber</code> should be able to squash the <code>Roomba</code>.</p>
@@ -10004,7 +10215,7 @@ if __name__ == "__main__":
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="unit_10/assets/aggregation_1.png" alt="Before deletion of car_one"><span class="img-wrapper"><img src="unit_10/assets/aggregation_1.png" alt="Before deletion of car_one"></span></label></p>
 <p>After deletion of the <code>Car</code> instance <code>car_one</code>.</p>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="unit_10/assets/aggregation_2.png" alt="After deletion of car_one"><span class="img-wrapper"><img src="unit_10/assets/aggregation_2.png" alt="After deletion of car_one"></span></label></p>
-<h1 id="-task--49"><a class="header" href="#-task--49">=== TASK ===</a></h1>
+<h1 id="-task--50"><a class="header" href="#-task--50">=== TASK ===</a></h1>
 <h2 id="student-class"><a class="header" href="#student-class">Student Class</a></h2>
 <p>Create a <code>Student</code> class that has a <code>first_name</code>, <code>surname</code>, <code>age</code>, <code>email</code> and <code>id</code>.</p>
 <p>These can all be public attributes.</p>
@@ -10095,7 +10306,7 @@ if __name__ == "__main__":
   records.add_student_from_list([student_one, student_two])
   print(records)
 </code></pre>
-<h1 id="references-19"><a class="header" href="#references-19">References</a></h1>
+<h1 id="references-20"><a class="header" href="#references-20">References</a></h1>
 <p><a href="https://www.softwaretestinghelp.com/composition-in-java/">Composition and Aggregation in Java</a></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-playing-cards-program-10"><a class="header" href="#the-playing-cards-program-10">The Playing Cards Program 1.0</a></h1>
@@ -10613,7 +10824,7 @@ Woof
 Quack
 </code></pre>
 <p>We will see a better way to do this using polymorphism in a later lesson.</p>
-<h1 id="-task--50"><a class="header" href="#-task--50">=== TASK ===</a></h1>
+<h1 id="-task--51"><a class="header" href="#-task--51">=== TASK ===</a></h1>
 <p><em>Please note that we could probably do this <strong>TASK</strong> differently and there are arguments for that, however, it is a simple exercise to help test inheritance.</em></p>
 <p>Create a <code>RegularPolygon</code> class that has an attributes <code>no_sides</code>, <code>side_length</code> and instance methods <code>area()</code> and <code>perimeter()</code>.</p>
 <p>You can compute the area and perimeter of a regular polygon as follows.</p>
@@ -10698,7 +10909,7 @@ if __name__ == "__main__":
   print(square)
   print(pent)
 </code></pre>
-<h1 id="references-20"><a class="header" href="#references-20">References</a></h1>
+<h1 id="references-21"><a class="header" href="#references-21">References</a></h1>
 <p><a href="https://www.mathsisfun.com/geometry/regular-polygons.html#:~:text=A%20%22Regular%20Polygon%22%20has%3A,all%20angles%20equal.">Maths is Fun - Regular Polygons</a></p>
 <p><a href="https://www.calculatorsoup.com/calculators/geometry-plane/polygon.php">Calculator Soup - Regular Polygon Calculator</a></p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -11224,7 +11435,7 @@ Quack
     duck_one = Duck("Daffy", 84)
 TypeError: Can't instantiate abstract class Duck with abstract method talk
 </code></pre>
-<h1 id="-task--51"><a class="header" href="#-task--51">=== TASK ===</a></h1>
+<h1 id="-task--52"><a class="header" href="#-task--52">=== TASK ===</a></h1>
 <p>Create an abstract class called <code>Shape</code>, it should have two abstract methods; <code>area()</code> and <code>perimeter()</code> and one attribute <code>colour</code>.</p>
 <p>You should create classes for the following shapes given in the table below. You should inherit from <code>Shape</code> and override the <code>area()</code> and <code>perimeter()</code> methods. <strong>Round both area and circumference to 2 decimal places.</strong></p>
 <div class="table-wrapper">
@@ -11440,7 +11651,7 @@ Hi I am Alan
 </code></pre>
 <p>If you are interested in how to structure larger projects you can search on the internet and you will find lots of best practices and tutorials.</p>
 <p>However, it is out of the scope of this course.</p>
-<h1 id="-task--52"><a class="header" href="#-task--52">=== TASK ===</a></h1>
+<h1 id="-task--53"><a class="header" href="#-task--53">=== TASK ===</a></h1>
 <p>Create a module called <code>person.py</code>. It should contain a single class <code>Person</code> and a single function <code>say_hello()</code>.</p>
 <p>The class <code>Person</code> should have attributes <code>name</code> and <code>age</code> and you should override the <code>__str__()</code> method so that it returns <code>Hi I am NAME and I am AGE years old</code>.</p>
 <p>The function <code>say_hello()</code> should take in an instance of <code>Person</code> and print out the instance of <code>Person</code>.</p>
