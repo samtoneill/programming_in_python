@@ -10,6 +10,7 @@ In this unit we will be discussing:
 * Return Values
 * Variable Scope
 * Passing by Assignment
+* Type Hinting
 
 A function consists of three parts:
 

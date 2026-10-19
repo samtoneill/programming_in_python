@@ -13,10 +13,12 @@ We will also take a look at how to read and write to files to allow our programs
 In this unit we will look at:
 
 1. Module Basics
-3. Creating Modules
-4. Reading to Files
-5. Writing to Files
-6. Serialisation with JSON
+2. Creating Modules
+3. Unit Testing with Pytest
+4. The Calculator Program
+5. Reading from Files
+6. Writing to Files
+7. Serialisation with JSON
 
 
 # References
