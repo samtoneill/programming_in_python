@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-b3f2daa8.js";
+            window.path_to_searchindex_js = "../searchindex-3cda19ab.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-185b0dbc.js"></script>
@@ -175,25 +175,40 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="the-number-guessing-game"><a class="header" href="#the-number-guessing-game">The Number Guessing Game</a></h1>
-<p>This is an example mini-program to demonstrate the use of <code>while</code> loops and <code>if</code> .. <code>else</code> statements.</p>
-<p>The basic aim is a simple game to ask the user to guess a number between 1 and 10.</p>
+<p>This is an example mini-program to demonstrate the use of <code>while</code> loops, <code>if</code> … <code>elif</code> … <code>else</code> statements and Boolean flags.</p>
+<p>The basic aim is to create a simple game in which the user must guess a number between 1 and 10. The user can also choose to exit the game by entering <code>0</code>.</p>
 <p>Feel free to play around with the program as much as you like.</p>
-<p>Note: You will need to set the <code>secret_guess</code> to <code>4</code>.</p>
+<p><strong>Note:</strong> To pass the test, you will need to set <code>secret_guess</code> to <code>4</code>.</p>
 <h2 id="1-number-guessing-game"><a class="header" href="#1-number-guessing-game">1. Number Guessing Game</a></h2>
 <p>Planning the program is important. The basic pseudocode for this program is:</p>
 <pre><code>pick a random number
-while the player hasn’t guessed the number or chosen to exit
+set exit_flag to False
+set user_exit to False
+
+while exit_flag is False
     let the player guess
-if player guessed correct
+
+    if the guess is correct
+        set exit_flag to True
+    else if the player chooses to exit
+        set exit_flag to True
+        set user_exit to True
+    else
+        tell the player to try again
+
+if user_exit is True
+    display an exit message
+else
     congratulate the player
 </code></pre>
 <p>The program in Python is given below.</p>
-<pre><code class="language-python"># The Number Guessing Game 
+<pre><code class="language-python"># The Number Guessing Game
 import random
 
-# randomly generate a number between 1 and 10
-secret_guess = random.randint(1,10)
-# to pass the test uncomment this line
+# Randomly generate a number between 1 and 10
+secret_guess = random.randint(1, 10)
+
+# To pass the test uncomment this line
 # secret_guess = 4
 
 print("Welcome to the Number Guessing Game!")
@@ -201,23 +216,122 @@ print("You need to try and guess the number between 1 and 10...")
 print("If you wish to exit the game enter 0..")
 
 exit_flag = False
+user_exit = False
 
-while exit_flag:
-  guess = int(input("Please enter a guess:\n"))
-  if guess == secret_guess or guess == 0:
-    exit_flag = True
-  else:
-    print("That is not correct, please try again.")
+while not exit_flag:
+    guess = int(input("Please enter a guess:\n"))
 
-if guess != 0:
-  print(f"Well done the correct answer is {secret_guess}")
+    if guess == secret_guess:
+        exit_flag = True
+    elif guess == 0:
+        exit_flag = True
+        user_exit = True
+    else:
+        print("That is not correct, please try again.")
+
+if user_exit:
+    print("User exited the program.")
+else:
+    print(f"Well done the correct answer is {secret_guess}")
 </code></pre>
-<p>This program generates a random number and then asks the user to input a guess.</p>
-<p>The guess is then tested in the <code>while</code> condition and if it is not the correct number and not <code>0</code> we repeat the step. If it is the correct number we exit the <code>while</code>.</p>
+<h3 id="understanding-boolean-flags"><a class="header" href="#understanding-boolean-flags">Understanding Boolean Flags</a></h3>
+<p>A <strong>flag</strong> is a variable used to indicate whether a particular condition has been met or an event has occurred. Boolean flags can take one of two values: <code>True</code> or <code>False</code>.</p>
+<p>In this program, we use two Boolean flags:</p>
+<ul>
+<li><code>exit_flag</code> determines whether the loop should terminate.</li>
+<li><code>user_exit</code> records whether the user has chosen to exit the game.</li>
+</ul>
+<p>Initially, both flags are set to <code>False</code>.</p>
+<p>The condition:</p>
+<pre><code class="language-python">while not exit_flag:
+</code></pre>
+<p>means that the loop will continue to execute while <code>exit_flag</code> is <code>False</code>. This is equivalent to writing:</p>
+<pre><code class="language-python">while exit_flag == False:
+</code></pre>
+<p>Inside the loop, we ask the user to enter a guess and consider three possible outcomes:</p>
+<ul>
+<li>If the guess is correct, we set <code>exit_flag</code> to <code>True</code>.</li>
+<li>If the user enters <code>0</code>, we set both <code>exit_flag</code> and <code>user_exit</code> to <code>True</code>.</li>
+<li>Otherwise, we display a message asking the user to try again. Neither flag is changed.</li>
+</ul>
+<p>The following table summarises the values of the flags in each situation.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Situation</th><th><code>exit_flag</code></th><th><code>user_exit</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Start of the game</td><td><code>False</code></td><td><code>False</code></td></tr>
+<tr><td>Incorrect guess</td><td><code>False</code></td><td><code>False</code></td></tr>
+<tr><td>Correct guess</td><td><code>True</code></td><td><code>False</code></td></tr>
+<tr><td>User chooses to exit</td><td><code>True</code></td><td><code>True</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>When <code>exit_flag</code> becomes <code>True</code>, the <code>while</code> condition is no longer satisfied when it is next evaluated, and the loop terminates.</p>
+<p>Once outside the loop, we use <code>user_exit</code> to determine why the game ended and display the appropriate message.</p>
+<p>Note that:</p>
+<pre><code class="language-python">if user_exit:
+</code></pre>
+<p>is equivalent to:</p>
+<pre><code class="language-python">if user_exit == True:
+</code></pre>
+<h3 id="an-alternative-implementation"><a class="header" href="#an-alternative-implementation">An Alternative Implementation</a></h3>
+<p>The use of two Boolean flags may seem a little overcomplicated for such a simple program. In fact, we could achieve the same behaviour using the following, more concise implementation.</p>
+<pre><code class="language-python"># The Number Guessing Game
+import random
+
+# Randomly generate a number between 1 and 10
+secret_guess = random.randint(1, 10)
+
+# To pass the test uncomment this line
+# secret_guess = 4
+
+print("Welcome to the Number Guessing Game!")
+print("You need to try and guess the number between 1 and 10...")
+print("If you wish to exit the game enter 0..")
+
+guess = int(input("Please enter a guess:\n"))
+
+while guess != secret_guess and guess != 0:
+    print("That is not correct, please try again.")
+    guess = int(input("Please enter a guess:\n"))
+
+if guess == 0:
+    print("User exited the program.")
+else:
+    print(f"Well done the correct answer is {secret_guess}")
+</code></pre>
+<p>In this version, we directly test the value of <code>guess</code> in the <code>while</code> condition. The loop continues while the guess is neither the correct number nor <code>0</code>.</p>
+<p>Although this implementation is more concise, the first implementation demonstrates several important programming concepts:</p>
+<ul>
+<li>Using Boolean flags to control the execution of a loop.</li>
+<li>Terminating a loop for multiple reasons without introducing a more complicated loop condition.</li>
+<li>Recording information about the state of a program.</li>
+<li>Using information recorded inside a loop to make decisions outside the loop.</li>
+<li>Avoiding unnecessary duplication of code, such as the <code>input()</code> statement.</li>
+</ul>
+<p>These techniques become particularly useful when developing more complicated programs, where the decision to terminate a loop may depend on several conditions or events.</p>
+<p>There is often more than one way to solve a programming problem. As you develop your programming skills, you should consider not only whether your code works, but also how readable, maintainable and easily extended it is.</p>
 <h2 id="2-adding-better-feedback"><a class="header" href="#2-adding-better-feedback">2. Adding Better Feedback</a></h2>
-<p>If you try the program above you will get pretty frustrated by the lack of feedback.</p>
-<p>To improve the game we can let the user know if their guess is too low or too high.</p>
-<p>This is the subject of exercise 4.5.</p>
+<p>If you try either version of the program above, you will probably get frustrated by the lack of feedback.</p>
+<p>Currently, the program only tells the user whether their guess is correct or incorrect.</p>
+<p>To improve the game, we could provide more useful feedback by telling the user whether their guess is too low or too high.</p>
+<p>For example, if the secret number is <code>4</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Guess</th><th>Feedback</th></tr>
+</thead>
+<tbody>
+<tr><td>2</td><td>Your guess is too low.</td></tr>
+<tr><td>7</td><td>Your guess is too high.</td></tr>
+<tr><td>4</td><td>Well done!</td></tr>
+</tbody>
+</table>
+</div>
+<p>To implement this improvement, we will need to extend the conditional statements inside the loop while retaining the existing behaviour for correct guesses and the user’s choice to exit.</p>
+<p>This is the subject of <strong>Exercise 4.5</strong>.</p>
 
                     </main>
 
