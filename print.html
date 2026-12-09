@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-430940b4.js";
+            window.path_to_searchindex_js = "searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-185b0dbc.js"></script>
+        <script src="toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -572,8 +572,9 @@ print(f"{x} + 5 = {x + 5}")
 <li>Numbers</li>
 <li>Strings</li>
 <li>Casting</li>
-<li>String Indexing and Slicing</li>
+<li>The What’s My Age Again (in Hours)? Program</li>
 <li>String Methods</li>
+<li>String Indexing and Slicing</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="variables-and-assignment"><a class="header" href="#variables-and-assignment">Variables and Assignment</a></h1>
@@ -614,9 +615,9 @@ The circle with radius = 0 has circumference = 37.68
 <label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="unit_2/assets/variable_reassignment.png" title="Variable Assignment" alt="Variable Reassignment"><span class="img-wrapper"><img src="unit_2/assets/variable_reassignment.png" title="Variable Assignment" alt="Variable Reassignment"></span></label>
 Image reproduced from Chapter 2: Introduction to Computation and Programming Using Python.</p>
 <h2 id="3-objects-in-memory"><a class="header" href="#3-objects-in-memory">3. Objects in Memory</a></h2>
-<p>Python stores objects in memory and when you assign a variable it binds that variable to the location of the object in memory.</p>
-<p>You can find the unique id of an object by using the <code>id()</code> function. This refers to the object’s memory address and will be different each time you run the program.</p>
-<p>Input the following two lines into the terminal, remember to press enter after each line:</p>
+<p>Assignment binds a variable name to an object.</p>
+<p>The <code>id()</code> function returns an integer that identifies an object for as long as it exists. In CPython, that integer is the object’s memory address. Its value can differ between runs.</p>
+<p>Enter the following two lines at the Python prompt (<code>&gt;&gt;&gt;</code>), pressing Enter after each line:</p>
 <pre><code class="language-python">pi = 3.14
 </code></pre>
 <pre><code class="language-python">id(pi)
@@ -651,7 +652,7 @@ The circle with radius = 15 has circumference = 94.2
 <p>So far you have already seen examples of both <strong>statements</strong> and <strong>expressions</strong> and your Python programs will be made up of both of these.</p>
 <p>We will give a basic definition of the two, however, the real story is much more complicated.</p>
 <h2 id="1-statements"><a class="header" href="#1-statements">1. Statements</a></h2>
-<p><strong>Statements</strong> instruct Python to do something, that is the Python interpreter can execute the <strong>statement</strong>. To date, you have seen two types of <strong>statements</strong>: print and assignment.</p>
+<p><strong>Statements</strong> instruct Python to do something. You have already seen two examples: an expression statement that calls <code>print()</code> and an assignment statement.</p>
 <p>For example,</p>
 <pre><code class="language-python">print("Hello World!")
 </code></pre>
@@ -660,7 +661,7 @@ The circle with radius = 15 has circumference = 94.2
 </code></pre>
 <p>is a <strong>statement</strong> that instructs Python to assign <code>1</code> to the variable <code>int1</code>.</p>
 <h2 id="2-expressions"><a class="header" href="#2-expressions">2. Expressions</a></h2>
-<p><strong>Expressions</strong> differ from <strong>statements</strong> in that they evaluate to an object. They are a combination of objects and operators.</p>
+<p><strong>Expressions</strong> evaluate to a value. A literal such as <code>3</code>, a variable name, and a function call are all expressions. Operators such as <code>+</code> let you combine expressions.</p>
 <p>For example,</p>
 <pre><code class="language-python">3 + 5 
 </code></pre>
@@ -700,35 +701,34 @@ The circle with radius = 15 has circumference = 94.2
 </thead>
 <tbody>
 <tr><td><code>int</code></td><td>An integer. There is no upper or lower limit to how high or low it can be (Python 3).</td></tr>
-<tr><td><code>float</code></td><td>A decimal number. A double-precision floating-point number, equivalent to double in many other programming languages.</td></tr>
+<tr><td><code>float</code></td><td>A double-precision floating-point number, such as <code>3.14</code>. Some decimal values are stored approximately.</td></tr>
 </tbody>
 </table>
 </div>
 <h3 id="11-int"><a class="header" href="#11-int">1.1 int</a></h3>
 <p>An <code>int</code> (integer) is simply a whole number such as <code>5</code> or <code>-100</code>. If you assign a whole number to a variable, python will automatically know that the type of object is an <code>int</code>.</p>
-<p>Type the following two lines in the terminal:</p>
+<p>Start Python in the terminal. At the Python prompt (<code>&gt;&gt;&gt;</code>), enter these two lines:</p>
 <pre><code class="language-python">a = 10
 type(a)
 </code></pre>
 <p>You will see that the output confirms that <code>a</code> is of type <code>int</code>.</p>
 <h3 id="12-float"><a class="header" href="#12-float">1.2 float</a></h3>
-<p>An <code>float</code> (floating point number) is a number containing one or more decimals, such as <code>5.3</code> or <code>-100.43</code>. If you assign a decimal number to a variable, python will automatically know that the type of object is an <code>float</code>.</p>
-<p>Type the following two lines in the terminal:</p>
+<p>A <code>float</code> is a floating-point number. Writing a number with a decimal point, such as <code>5.3</code>, <code>-100.43</code>, or <code>5.0</code>, produces a <code>float</code>.</p>
+<p>Enter these two lines at the Python prompt:</p>
 <pre><code class="language-python">a = 10.6
 type(a)
 </code></pre>
 <p>You will see that the output confirms that <code>a</code> is of type <code>float</code>.</p>
-<p>You can find out the minimum and maximum float using</p>
+<p>You can use <code>sys.float_info</code> to find the limits of floats on your system:</p>
 <pre><code class="language-python">import sys
 print(sys.float_info.min)
 print(sys.float_info.max)
 </code></pre>
-<p>On the Repl.it systems it is
-<code>-2.2250738585072014e+308</code> to <code>1.7976931348623157e+308</code>. Which is approximately <code>-2.23*(10**308)</code> to <code>1.80*(10**308)</code></p>
-<p>That is astronomically big!</p>
-<h3 id="13-dynamic-typing"><a class="header" href="#13-dynamic-typing">1.3 Dynamic Typing</a></h3>
+<p>On a typical system, <code>sys.float_info.min</code> is <code>2.2250738585072014e-308</code>, the smallest positive normal float. <code>sys.float_info.max</code> is <code>1.7976931348623157e+308</code>, the largest finite float. The most negative finite float is <code>-sys.float_info.max</code>.</p>
+<p>That maximum is astronomically big!</p>
+<h3 id="13-mixing-integers-and-floats"><a class="header" href="#13-mixing-integers-and-floats">1.3 Mixing Integers and Floats</a></h3>
 <p>You can combine an <code>int</code> and a <code>float</code>. Python will internally understand to convert the <code>int</code> to a <code>float</code> so that you can combine two floats.</p>
-<p>For example, type the following into the terminal,</p>
+<p>For example, enter the following at the Python prompt:</p>
 <pre><code class="language-python">a = 1 + 3.3
 print(a)
 type(a)
@@ -755,7 +755,7 @@ type(a)
 <p>All of <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> will be familiar to you. However, <code>%</code>, <code>**</code> and <code>//</code> may not be.</p>
 <h4 id="201-modulus-"><a class="header" href="#201-modulus-">2.0.1 Modulus (<code>%</code>)</a></h4>
 <p>The modulus operator is very useful for testing if a whole number is divisible by another whole number. It is an implementation of modulo (clock) arithmetic in mathematics.</p>
-<p>If a number is divisible by another the output of <code>x % y</code> will be <code>0</code> (<code>x</code> and <code>y</code> can be positive or negative).</p>
+<p>If an integer <code>x</code> is divisible by a nonzero integer <code>y</code>, then <code>x % y</code> is <code>0</code>. This also works when either integer is negative.</p>
 <pre><code class="language-python">10 % 3 # output is 1 (not divisible)
 10 % 2 # output is 0 (divisible)
 14 % 4 # output is 2 (not divisible)
@@ -763,22 +763,13 @@ type(a)
 </code></pre>
 <p>You will see this in computational mathematics, for more info look at
 <a href="https://realpython.com/python-modulo-operator/">Modulus Operator - Real Python</a></p>
-<p>It can also be used to find the remainder, but be careful, this doesn’t work in all circumstances. I would always use <code>math.remainder()</code>.</p>
-<pre><code class="language-python">import math # imports extra maths stuff
-print(math.remainder(10, 3)) # remainder of 10/3 is 1
-print(10 % 3) # output is 1. (% WORKS)
-
-print(math.remainder(-10, 3)) # remainder of 10/3 is 1
-print(-10 % 3) # output is 2. (% DOES NOT WORK)
-
-print(math.remainder(10, -3)) # remainder of 10/3 is -1
-print(10 % -3) # output is -2. (% DOES NOT WORK)
-
-print(math.remainder(-10, -3)) # remainder of 10/3 is -1
-print(-10 % -3) # output is -1. (% WORKS)
+<p>For positive integers, <code>%</code> gives the usual remainder. With negative integers, a nonzero result has the same sign as the divisor (the right-hand operand):</p>
+<pre><code class="language-python">print(10 % 3)    # prints 1
+print(-10 % 3)   # prints 2
+print(10 % -3)   # prints -2
+print(-10 % -3)  # prints -1
 </code></pre>
-<p>So it works when both numbers are positive or both numbers are negative.</p>
-<p>My advice is don’t use it for the remainder.</p>
+<p>In Python, <code>%</code> goes with floor division (<code>//</code>), which rounds the quotient down. <code>math.remainder()</code> uses the nearest integer quotient, so it can give a different result even for positive inputs. For example, <code>5 % 3</code> gives <code>2</code>, while <code>math.remainder(5, 3)</code> gives <code>-1.0</code>. Use <code>%</code> when testing integer divisibility.</p>
 <h4 id="202-exponentiation-"><a class="header" href="#202-exponentiation-">2.0.2 Exponentiation (<code>**</code>)</a></h4>
 <p>The exponentiation operator <code>**</code> takes the number <code>x</code> (called the base) to the power of <code>y</code> (called the exponent).</p>
 <pre><code class="language-python">2**3 # Evaluates to 8 (i.e. 2*2*2)
@@ -802,7 +793,7 @@ So,</p>
 <p>For example,</p>
 <pre><code class="language-python">3 + 5 * 2
 </code></pre>
-<p>is <code>16</code> right? If you enter this into the terminal you will get <code>13</code>. Well done if you spotted this.</p>
+<p>is <code>16</code> right? If you enter this at the Python prompt you will get <code>13</code>. Well done if you spotted this.</p>
 <p>This is because the multiplication <code>*</code> operator has higher precedence than the addition <code>+</code> operator. Python is doing the following</p>
 <pre><code># This is not code, we are manually evaluating to see how Python works with this expression
 
@@ -813,7 +804,7 @@ So,</p>
 <p>If you want to force the <code>3 + 5</code> to be evaluated first, then you need to use parentheses.</p>
 <pre><code class="language-python">(3 + 5) * 2
 </code></pre>
-<p>This now evaluates to <code>16</code>. Try it in the terminal.</p>
+<p>This now evaluates to <code>16</code>. Try it at the Python prompt.</p>
 <p>The following table gives the arithmetic operator precedence. Higher entries have higher precedence.</p>
 <div class="table-wrapper">
 <table>
@@ -828,19 +819,20 @@ So,</p>
 </tbody>
 </table>
 </div>
-<h3 id="22-left-to-right-evaluation"><a class="header" href="#22-left-to-right-evaluation">2.2 Left-to-right Evaluation</a></h3>
-<p>You will notice from the table that some operators have the same precedence as each.</p>
+<h3 id="22-grouping-operators-with-the-same-precedence"><a class="header" href="#22-grouping-operators-with-the-same-precedence">2.2 Grouping Operators with the Same Precedence</a></h3>
+<p>Notice that addition and subtraction share the same precedence.</p>
 <p>What happens then with the following:</p>
 <pre><code class="language-python">5 - 2 + 1
 </code></pre>
-<p>If you try this in the terminal you will get the answer <code>4</code>. However, this could have been read as either <code>3 + 1</code> or <code>5 - 3</code> depending on whether you evaluated the <code>-</code> or <code>+</code> first.</p>
-<p>Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:</p>
+<p>If you try this at the Python prompt, you will get <code>4</code>. The two ways to group the expression are <code>(5 - 2) + 1</code> and <code>5 - (2 + 1)</code>, and they give different answers.</p>
+<p>Addition and subtraction group from left to right, so Python treats the expression as <code>(5 - 2) + 1</code>:</p>
 <pre><code># This is not code, we are manually evaluating to see how Python works with this expression
 
 5 - 2 + 1     # (Evaluate 5 - 2)
 3 + 1         # (Evaluate 3 + 1)
 4             # (Final Object)
 </code></pre>
+<p>Exponentiation groups from right to left. Python treats <code>2 ** 3 ** 2</code> as <code>2 ** (3 ** 2)</code>, which gives <code>512</code>.</p>
 <h2 id="3-comparison-operators"><a class="header" href="#3-comparison-operators">3. Comparison Operators</a></h2>
 <p>You can also compare two numbers and they will result in a <code>bool</code> object. Either <code>True</code> or <code>False</code>.</p>
 <div class="table-wrapper">
@@ -967,7 +959,7 @@ True
 <pre><code class="language-python">print("hello world!")
 </code></pre>
 <p>Prints <code>hello world!</code> to the terminal.</p>
-<p>Whatever is contained between the brackets will be printed out to the terminal using double quotes <code>""</code>.</p>
+<p>The double quotes mark the start and end of the string in your code. <code>print()</code> displays the contents between the quotes.</p>
 <h2 id="2-quotes"><a class="header" href="#2-quotes">2. Quotes</a></h2>
 <p>In Python strings can be enclosed in either single quotes <code>'...'</code> or double quotes <code>"..."</code></p>
 <p>For example:</p>
@@ -978,11 +970,11 @@ True
 <h2 id="3-escape-characters"><a class="header" href="#3-escape-characters">3. Escape Characters</a></h2>
 <pre><code>My first program was "Hello World!" in Python
 </code></pre>
-<p>Try the following in the <strong>terminal</strong>.</p>
+<p>Try the following at the Python prompt (<code>&gt;&gt;&gt;</code>).</p>
 <pre><code class="language-python">print("My first program was "Hello World!" in Python")
 </code></pre>
-<p>You will see a <code>SyntaxError: invalid syntax</code>, this is the Python interpreter telling you that it does not understand the code you have entered. If you look closely you will see that it is pointing to the <code>H</code>, the character after the second <code>""</code>. This is because it is illegal to put a double quote character <code>"</code> within a string.</p>
-<p>To fix this we need to use an <strong>escape character</strong>, in Python, this is the <code>\</code> (backslash) followed by a particular character.</p>
+<p>This raises a <code>SyntaxError</code>. The unescaped double quote before <code>Hello World!</code> matches the opening quote, so Python treats it as the end of the string. A double quote inside a single-quoted string is part of the text.</p>
+<p>To keep the double quotes around the string and include double quotes in its text, put a backslash (<code>\</code>) before each inner quote to form the escape sequence <code>\"</code>.</p>
 <p>Amend the previous line of code to include backslashes for the quotes in the string.</p>
 <pre><code class="language-python">print("My first program was \"Hello World!\" in Python")
 </code></pre>
@@ -997,8 +989,8 @@ True
 <tr><td>tab</td><td><code>\t</code></td></tr>
 <tr><td>new line</td><td><code>\n</code></td></tr>
 <tr><td>backslash</td><td><code>\\</code></td></tr>
-<tr><td>single quotation mark</td><td><code>\'</code> (You only need to use this when the string in enclosed is single quotation marks.)</td></tr>
-<tr><td>double quotation mark</td><td><code>\"</code> (You only need to use this when the string in enclosed is double quotation marks.)</td></tr>
+<tr><td>single quotation mark</td><td><code>\'</code> (Needed inside a single-quoted string.)</td></tr>
+<tr><td>double quotation mark</td><td><code>\"</code> (Needed inside a double-quoted string.)</td></tr>
 </tbody>
 </table>
 </div>
@@ -1019,11 +1011,12 @@ Python is cool!
 '''  
 print(numbers)
 </code></pre>
-<p>The above will print out the following to the terminal.</p>
+<p>This prints the following. The string ends with a newline after <code>7</code>, and <code>print()</code> adds another, leaving a blank line at the end.</p>
 <pre><code>3
 5
 6
 7
+
 </code></pre>
 <p>If you have an escape character in your multiline string and you want this to appear in the terminal you should escape it with another <code>\</code>.</p>
 <p>For example,</p>
@@ -1035,12 +1028,10 @@ The tab escape character in python is \t.
 <p>will result in the output:</p>
 <pre><code>This is a multiline string.
 
-print('''This is a multiline string.
+The tab escape character in python is 	.
 
-The tab escape character in python is   .
-''')
 </code></pre>
-<p>i.e. it will put a tab into the output. To get <code>\t</code> to show up you need to escape it with another <code>\</code> as follows:</p>
+<p>There is a tab before the final full stop. To display the literal text <code>\t</code>, escape the backslash as follows:</p>
 <pre><code class="language-python">print('''This is a multiline string.
 
 The tab escape character in python is \\t.
@@ -1098,7 +1089,7 @@ Bye string 1 and bye string 2.
 <p>We can achieve the previous output by doing the following:</p>
 <pre><code class="language-python">str1 = "string 1"
 str2 = "string 2"
-print(f"Hello {str1} and hello {st2}.\nBye {str1} and bye {str2}.")
+print(f"Hello {str1} and hello {str2}.\nBye {str1} and bye {str2}.")
 </code></pre>
 <p>which again results in the output:</p>
 <pre><code>Hello string 1 and hello string 2.
@@ -1156,21 +1147,21 @@ string 1 is before string 2 and string 2 is after string 1
 <hr><div style="break-before: page; page-break-before: always;"></div>
 <h1 id="casting"><a class="header" href="#casting">Casting</a></h1>
 <p>It is very common that you will need to convert one data type to another.</p>
-<p>Type the following into the terminal:</p>
+<p>Try the following at the Python prompt (<code>&gt;&gt;&gt;</code>):</p>
 <pre><code class="language-python">print("The meaning of life is " + 42)
 </code></pre>
-<p>You will the following <code>TypeError</code>:</p>
+<p>You will see the following <code>TypeError</code>:</p>
 <p><code>TypeError: can only concatenate str (not "int") to str</code></p>
 <p>This is because you are trying to add a <code>str</code> and an <code>int</code>. Python does not know how to do this. To correct this you need to do something called casting.</p>
 <p>The following code casts (converts) the <code>int</code> to a <code>str</code> using the constructor function <code>str()</code>:</p>
 <pre><code class="language-python">print("The meaning of life is " + str(42))
 </code></pre>
 <p>If you try this you will see that it works.</p>
-<p>Type <code>str(42)</code> into the terminal on its own and you will see that it returns the <code>str</code> <code>'42'</code> (note it uses single quotes, but that is the same as double quotes in Python!).</p>
+<p>Enter <code>str(42)</code> on its own at the Python prompt. Python displays the resulting string as <code>'42'</code>.</p>
 <p>Note that we could have done the following:</p>
 <pre><code class="language-python">print(f"The meaning of life is {42}")
 </code></pre>
-<p>This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.</p>
+<p>The f-string inserts the number <code>42</code> as text. Try it at the Python prompt.</p>
 <h2 id="1-how-to-cast"><a class="header" href="#1-how-to-cast">1. How to Cast</a></h2>
 <p>Casting in python is therefore done using constructor functions:</p>
 <div class="table-wrapper">
@@ -1187,7 +1178,7 @@ string 1 is before string 2 and string 2 is after string 1
 </table>
 </div>
 <h3 id="11-examples"><a class="header" href="#11-examples">1.1 Examples</a></h3>
-<p>Try these in the terminal:</p>
+<p>Try these at the Python prompt:</p>
 <pre><code class="language-python">int(1)           # Creates an int with value 1
 int("2")         # Creates an int with value 2
 int(4.3)         # Creates an int with value 4
@@ -1248,7 +1239,7 @@ The result of multiplying 5.2 by 3.4 is 17.68
 <h1 id="the-whats-my-age-again-in-hours-program"><a class="header" href="#the-whats-my-age-again-in-hours-program">The What’s My Age Again (in Hours)? Program</a></h1>
 <p>The following program is named after the pop-punk classic by <strong>Blink 182 - What’s My Age Again</strong> off the album <strong>Enema of the State</strong>.</p>
 <p>The program asks the user for the hour, day, month, and year of their birth.</p>
-<p>It then outputs the person’s age in hours.</p>
+<p>It then estimates the person’s age, rounded to the nearest hour. The program assumes a valid birth date and uses the start of the hour entered.</p>
 <p>Here is a plan for our program.</p>
 <p>In pseudocode:</p>
 <pre><code>Ask the user for the hour, day, month and, year of birth
@@ -1289,8 +1280,8 @@ print(f"Your age in hours is {round(hours)}.")
 <p>You can see a comprehensive list via the link in the <strong>References</strong>.</p>
 <h2 id="1-what-is-a-method"><a class="header" href="#1-what-is-a-method">1. What is a Method?</a></h2>
 <p>A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.</p>
-<p>For now, if we have a string we can call a method using the <code>.</code> notation and we will get back a new string.</p>
-<p>For example, type the following into the terminal,</p>
+<p>Use the <code>.</code> notation to call a method on a string. Transformation methods such as <code>upper()</code> return a string. Other methods can return different types. For example, <code>count()</code> returns an integer.</p>
+<p>For example, enter the following at the Python prompt (<code>&gt;&gt;&gt;</code>):</p>
 <pre><code class="language-python">"hello world".upper()
 </code></pre>
 <p>returns the new string:</p>
@@ -1298,7 +1289,7 @@ print(f"Your age in hours is {round(hours)}.")
 </code></pre>
 <p>Here we called the <code>upper()</code> method on the <code>str</code> object <code>"hello world"</code> and it gave us back the <code>str</code> <code>"HELLO WORLD"</code>.</p>
 <h3 id="11-be-careful"><a class="header" href="#11-be-careful">1.1 Be Careful</a></h3>
-<p>String methods return new strings, consider the following code:</p>
+<p>Calling <code>upper()</code> leaves the original string unchanged. Consider the following code:</p>
 <pre><code class="language-python">a = "hello world"    # (assign "hello world" to variable a)
 a.upper()            # (call upper() on variable a)
 print(a)             # (print a)

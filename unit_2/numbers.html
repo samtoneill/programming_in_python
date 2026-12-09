@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-430940b4.js";
+            window.path_to_searchindex_js = "../searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-185b0dbc.js"></script>
+        <script src="../toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,35 +191,34 @@
 </thead>
 <tbody>
 <tr><td><code>int</code></td><td>An integer. There is no upper or lower limit to how high or low it can be (Python 3).</td></tr>
-<tr><td><code>float</code></td><td>A decimal number. A double-precision floating-point number, equivalent to double in many other programming languages.</td></tr>
+<tr><td><code>float</code></td><td>A double-precision floating-point number, such as <code>3.14</code>. Some decimal values are stored approximately.</td></tr>
 </tbody>
 </table>
 </div>
 <h3 id="11-int"><a class="header" href="#11-int">1.1 int</a></h3>
 <p>An <code>int</code> (integer) is simply a whole number such as <code>5</code> or <code>-100</code>. If you assign a whole number to a variable, python will automatically know that the type of object is an <code>int</code>.</p>
-<p>Type the following two lines in the terminal:</p>
+<p>Start Python in the terminal. At the Python prompt (<code>&gt;&gt;&gt;</code>), enter these two lines:</p>
 <pre><code class="language-python">a = 10
 type(a)
 </code></pre>
 <p>You will see that the output confirms that <code>a</code> is of type <code>int</code>.</p>
 <h3 id="12-float"><a class="header" href="#12-float">1.2 float</a></h3>
-<p>An <code>float</code> (floating point number) is a number containing one or more decimals, such as <code>5.3</code> or <code>-100.43</code>. If you assign a decimal number to a variable, python will automatically know that the type of object is an <code>float</code>.</p>
-<p>Type the following two lines in the terminal:</p>
+<p>A <code>float</code> is a floating-point number. Writing a number with a decimal point, such as <code>5.3</code>, <code>-100.43</code>, or <code>5.0</code>, produces a <code>float</code>.</p>
+<p>Enter these two lines at the Python prompt:</p>
 <pre><code class="language-python">a = 10.6
 type(a)
 </code></pre>
 <p>You will see that the output confirms that <code>a</code> is of type <code>float</code>.</p>
-<p>You can find out the minimum and maximum float using</p>
+<p>You can use <code>sys.float_info</code> to find the limits of floats on your system:</p>
 <pre><code class="language-python">import sys
 print(sys.float_info.min)
 print(sys.float_info.max)
 </code></pre>
-<p>On the Repl.it systems it is
-<code>-2.2250738585072014e+308</code> to <code>1.7976931348623157e+308</code>. Which is approximately <code>-2.23*(10**308)</code> to <code>1.80*(10**308)</code></p>
-<p>That is astronomically big!</p>
-<h3 id="13-dynamic-typing"><a class="header" href="#13-dynamic-typing">1.3 Dynamic Typing</a></h3>
+<p>On a typical system, <code>sys.float_info.min</code> is <code>2.2250738585072014e-308</code>, the smallest positive normal float. <code>sys.float_info.max</code> is <code>1.7976931348623157e+308</code>, the largest finite float. The most negative finite float is <code>-sys.float_info.max</code>.</p>
+<p>That maximum is astronomically big!</p>
+<h3 id="13-mixing-integers-and-floats"><a class="header" href="#13-mixing-integers-and-floats">1.3 Mixing Integers and Floats</a></h3>
 <p>You can combine an <code>int</code> and a <code>float</code>. Python will internally understand to convert the <code>int</code> to a <code>float</code> so that you can combine two floats.</p>
-<p>For example, type the following into the terminal,</p>
+<p>For example, enter the following at the Python prompt:</p>
 <pre><code class="language-python">a = 1 + 3.3
 print(a)
 type(a)
@@ -246,7 +245,7 @@ type(a)
 <p>All of <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> will be familiar to you. However, <code>%</code>, <code>**</code> and <code>//</code> may not be.</p>
 <h4 id="201-modulus-"><a class="header" href="#201-modulus-">2.0.1 Modulus (<code>%</code>)</a></h4>
 <p>The modulus operator is very useful for testing if a whole number is divisible by another whole number. It is an implementation of modulo (clock) arithmetic in mathematics.</p>
-<p>If a number is divisible by another the output of <code>x % y</code> will be <code>0</code> (<code>x</code> and <code>y</code> can be positive or negative).</p>
+<p>If an integer <code>x</code> is divisible by a nonzero integer <code>y</code>, then <code>x % y</code> is <code>0</code>. This also works when either integer is negative.</p>
 <pre><code class="language-python">10 % 3 # output is 1 (not divisible)
 10 % 2 # output is 0 (divisible)
 14 % 4 # output is 2 (not divisible)
@@ -254,22 +253,13 @@ type(a)
 </code></pre>
 <p>You will see this in computational mathematics, for more info look at
 <a href="https://realpython.com/python-modulo-operator/">Modulus Operator - Real Python</a></p>
-<p>It can also be used to find the remainder, but be careful, this doesn’t work in all circumstances. I would always use <code>math.remainder()</code>.</p>
-<pre><code class="language-python">import math # imports extra maths stuff
-print(math.remainder(10, 3)) # remainder of 10/3 is 1
-print(10 % 3) # output is 1. (% WORKS)
-
-print(math.remainder(-10, 3)) # remainder of 10/3 is 1
-print(-10 % 3) # output is 2. (% DOES NOT WORK)
-
-print(math.remainder(10, -3)) # remainder of 10/3 is -1
-print(10 % -3) # output is -2. (% DOES NOT WORK)
-
-print(math.remainder(-10, -3)) # remainder of 10/3 is -1
-print(-10 % -3) # output is -1. (% WORKS)
+<p>For positive integers, <code>%</code> gives the usual remainder. With negative integers, a nonzero result has the same sign as the divisor (the right-hand operand):</p>
+<pre><code class="language-python">print(10 % 3)    # prints 1
+print(-10 % 3)   # prints 2
+print(10 % -3)   # prints -2
+print(-10 % -3)  # prints -1
 </code></pre>
-<p>So it works when both numbers are positive or both numbers are negative.</p>
-<p>My advice is don’t use it for the remainder.</p>
+<p>In Python, <code>%</code> goes with floor division (<code>//</code>), which rounds the quotient down. <code>math.remainder()</code> uses the nearest integer quotient, so it can give a different result even for positive inputs. For example, <code>5 % 3</code> gives <code>2</code>, while <code>math.remainder(5, 3)</code> gives <code>-1.0</code>. Use <code>%</code> when testing integer divisibility.</p>
 <h4 id="202-exponentiation-"><a class="header" href="#202-exponentiation-">2.0.2 Exponentiation (<code>**</code>)</a></h4>
 <p>The exponentiation operator <code>**</code> takes the number <code>x</code> (called the base) to the power of <code>y</code> (called the exponent).</p>
 <pre><code class="language-python">2**3 # Evaluates to 8 (i.e. 2*2*2)
@@ -293,7 +283,7 @@ So,</p>
 <p>For example,</p>
 <pre><code class="language-python">3 + 5 * 2
 </code></pre>
-<p>is <code>16</code> right? If you enter this into the terminal you will get <code>13</code>. Well done if you spotted this.</p>
+<p>is <code>16</code> right? If you enter this at the Python prompt you will get <code>13</code>. Well done if you spotted this.</p>
 <p>This is because the multiplication <code>*</code> operator has higher precedence than the addition <code>+</code> operator. Python is doing the following</p>
 <pre><code># This is not code, we are manually evaluating to see how Python works with this expression
 
@@ -304,7 +294,7 @@ So,</p>
 <p>If you want to force the <code>3 + 5</code> to be evaluated first, then you need to use parentheses.</p>
 <pre><code class="language-python">(3 + 5) * 2
 </code></pre>
-<p>This now evaluates to <code>16</code>. Try it in the terminal.</p>
+<p>This now evaluates to <code>16</code>. Try it at the Python prompt.</p>
 <p>The following table gives the arithmetic operator precedence. Higher entries have higher precedence.</p>
 <div class="table-wrapper">
 <table>
@@ -319,19 +309,20 @@ So,</p>
 </tbody>
 </table>
 </div>
-<h3 id="22-left-to-right-evaluation"><a class="header" href="#22-left-to-right-evaluation">2.2 Left-to-right Evaluation</a></h3>
-<p>You will notice from the table that some operators have the same precedence as each.</p>
+<h3 id="22-grouping-operators-with-the-same-precedence"><a class="header" href="#22-grouping-operators-with-the-same-precedence">2.2 Grouping Operators with the Same Precedence</a></h3>
+<p>Notice that addition and subtraction share the same precedence.</p>
 <p>What happens then with the following:</p>
 <pre><code class="language-python">5 - 2 + 1
 </code></pre>
-<p>If you try this in the terminal you will get the answer <code>4</code>. However, this could have been read as either <code>3 + 1</code> or <code>5 - 3</code> depending on whether you evaluated the <code>-</code> or <code>+</code> first.</p>
-<p>Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:</p>
+<p>If you try this at the Python prompt, you will get <code>4</code>. The two ways to group the expression are <code>(5 - 2) + 1</code> and <code>5 - (2 + 1)</code>, and they give different answers.</p>
+<p>Addition and subtraction group from left to right, so Python treats the expression as <code>(5 - 2) + 1</code>:</p>
 <pre><code># This is not code, we are manually evaluating to see how Python works with this expression
 
 5 - 2 + 1     # (Evaluate 5 - 2)
 3 + 1         # (Evaluate 3 + 1)
 4             # (Final Object)
 </code></pre>
+<p>Exponentiation groups from right to left. Python treats <code>2 ** 3 ** 2</code> as <code>2 ** (3 ** 2)</code>, which gives <code>512</code>.</p>
 <h2 id="3-comparison-operators"><a class="header" href="#3-comparison-operators">3. Comparison Operators</a></h2>
 <p>You can also compare two numbers and they will result in a <code>bool</code> object. Either <code>True</code> or <code>False</code>.</p>
 <div class="table-wrapper">

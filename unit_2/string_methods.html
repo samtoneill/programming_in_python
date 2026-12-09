@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-430940b4.js";
+            window.path_to_searchindex_js = "../searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-185b0dbc.js"></script>
+        <script src="../toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -179,8 +179,8 @@
 <p>You can see a comprehensive list via the link in the <strong>References</strong>.</p>
 <h2 id="1-what-is-a-method"><a class="header" href="#1-what-is-a-method">1. What is a Method?</a></h2>
 <p>A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.</p>
-<p>For now, if we have a string we can call a method using the <code>.</code> notation and we will get back a new string.</p>
-<p>For example, type the following into the terminal,</p>
+<p>Use the <code>.</code> notation to call a method on a string. Transformation methods such as <code>upper()</code> return a string. Other methods can return different types. For example, <code>count()</code> returns an integer.</p>
+<p>For example, enter the following at the Python prompt (<code>&gt;&gt;&gt;</code>):</p>
 <pre><code class="language-python">"hello world".upper()
 </code></pre>
 <p>returns the new string:</p>
@@ -188,7 +188,7 @@
 </code></pre>
 <p>Here we called the <code>upper()</code> method on the <code>str</code> object <code>"hello world"</code> and it gave us back the <code>str</code> <code>"HELLO WORLD"</code>.</p>
 <h3 id="11-be-careful"><a class="header" href="#11-be-careful">1.1 Be Careful</a></h3>
-<p>String methods return new strings, consider the following code:</p>
+<p>Calling <code>upper()</code> leaves the original string unchanged. Consider the following code:</p>
 <pre><code class="language-python">a = "hello world"    # (assign "hello world" to variable a)
 a.upper()            # (call upper() on variable a)
 print(a)             # (print a)

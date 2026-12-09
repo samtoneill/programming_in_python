@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-430940b4.js";
+            window.path_to_searchindex_js = "../searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-185b0dbc.js"></script>
+        <script src="../toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
 <pre><code class="language-python">print("hello world!")
 </code></pre>
 <p>Prints <code>hello world!</code> to the terminal.</p>
-<p>Whatever is contained between the brackets will be printed out to the terminal using double quotes <code>""</code>.</p>
+<p>The double quotes mark the start and end of the string in your code. <code>print()</code> displays the contents between the quotes.</p>
 <h2 id="2-quotes"><a class="header" href="#2-quotes">2. Quotes</a></h2>
 <p>In Python strings can be enclosed in either single quotes <code>'...'</code> or double quotes <code>"..."</code></p>
 <p>For example:</p>
@@ -194,11 +194,11 @@
 <h2 id="3-escape-characters"><a class="header" href="#3-escape-characters">3. Escape Characters</a></h2>
 <pre><code>My first program was "Hello World!" in Python
 </code></pre>
-<p>Try the following in the <strong>terminal</strong>.</p>
+<p>Try the following at the Python prompt (<code>&gt;&gt;&gt;</code>).</p>
 <pre><code class="language-python">print("My first program was "Hello World!" in Python")
 </code></pre>
-<p>You will see a <code>SyntaxError: invalid syntax</code>, this is the Python interpreter telling you that it does not understand the code you have entered. If you look closely you will see that it is pointing to the <code>H</code>, the character after the second <code>""</code>. This is because it is illegal to put a double quote character <code>"</code> within a string.</p>
-<p>To fix this we need to use an <strong>escape character</strong>, in Python, this is the <code>\</code> (backslash) followed by a particular character.</p>
+<p>This raises a <code>SyntaxError</code>. The unescaped double quote before <code>Hello World!</code> matches the opening quote, so Python treats it as the end of the string. A double quote inside a single-quoted string is part of the text.</p>
+<p>To keep the double quotes around the string and include double quotes in its text, put a backslash (<code>\</code>) before each inner quote to form the escape sequence <code>\"</code>.</p>
 <p>Amend the previous line of code to include backslashes for the quotes in the string.</p>
 <pre><code class="language-python">print("My first program was \"Hello World!\" in Python")
 </code></pre>
@@ -213,8 +213,8 @@
 <tr><td>tab</td><td><code>\t</code></td></tr>
 <tr><td>new line</td><td><code>\n</code></td></tr>
 <tr><td>backslash</td><td><code>\\</code></td></tr>
-<tr><td>single quotation mark</td><td><code>\'</code> (You only need to use this when the string in enclosed is single quotation marks.)</td></tr>
-<tr><td>double quotation mark</td><td><code>\"</code> (You only need to use this when the string in enclosed is double quotation marks.)</td></tr>
+<tr><td>single quotation mark</td><td><code>\'</code> (Needed inside a single-quoted string.)</td></tr>
+<tr><td>double quotation mark</td><td><code>\"</code> (Needed inside a double-quoted string.)</td></tr>
 </tbody>
 </table>
 </div>
@@ -235,11 +235,12 @@ Python is cool!
 '''  
 print(numbers)
 </code></pre>
-<p>The above will print out the following to the terminal.</p>
+<p>This prints the following. The string ends with a newline after <code>7</code>, and <code>print()</code> adds another, leaving a blank line at the end.</p>
 <pre><code>3
 5
 6
 7
+
 </code></pre>
 <p>If you have an escape character in your multiline string and you want this to appear in the terminal you should escape it with another <code>\</code>.</p>
 <p>For example,</p>
@@ -251,12 +252,10 @@ The tab escape character in python is \t.
 <p>will result in the output:</p>
 <pre><code>This is a multiline string.
 
-print('''This is a multiline string.
+The tab escape character in python is 	.
 
-The tab escape character in python is   .
-''')
 </code></pre>
-<p>i.e. it will put a tab into the output. To get <code>\t</code> to show up you need to escape it with another <code>\</code> as follows:</p>
+<p>There is a tab before the final full stop. To display the literal text <code>\t</code>, escape the backslash as follows:</p>
 <pre><code class="language-python">print('''This is a multiline string.
 
 The tab escape character in python is \\t.
@@ -314,7 +313,7 @@ Bye string 1 and bye string 2.
 <p>We can achieve the previous output by doing the following:</p>
 <pre><code class="language-python">str1 = "string 1"
 str2 = "string 2"
-print(f"Hello {str1} and hello {st2}.\nBye {str1} and bye {str2}.")
+print(f"Hello {str1} and hello {str2}.\nBye {str1} and bye {str2}.")
 </code></pre>
 <p>which again results in the output:</p>
 <pre><code>Hello string 1 and hello string 2.

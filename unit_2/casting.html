@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-430940b4.js";
+            window.path_to_searchindex_js = "../searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-185b0dbc.js"></script>
+        <script src="../toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -176,21 +176,21 @@
                     <main>
                         <h1 id="casting"><a class="header" href="#casting">Casting</a></h1>
 <p>It is very common that you will need to convert one data type to another.</p>
-<p>Type the following into the terminal:</p>
+<p>Try the following at the Python prompt (<code>&gt;&gt;&gt;</code>):</p>
 <pre><code class="language-python">print("The meaning of life is " + 42)
 </code></pre>
-<p>You will the following <code>TypeError</code>:</p>
+<p>You will see the following <code>TypeError</code>:</p>
 <p><code>TypeError: can only concatenate str (not "int") to str</code></p>
 <p>This is because you are trying to add a <code>str</code> and an <code>int</code>. Python does not know how to do this. To correct this you need to do something called casting.</p>
 <p>The following code casts (converts) the <code>int</code> to a <code>str</code> using the constructor function <code>str()</code>:</p>
 <pre><code class="language-python">print("The meaning of life is " + str(42))
 </code></pre>
 <p>If you try this you will see that it works.</p>
-<p>Type <code>str(42)</code> into the terminal on its own and you will see that it returns the <code>str</code> <code>'42'</code> (note it uses single quotes, but that is the same as double quotes in Python!).</p>
+<p>Enter <code>str(42)</code> on its own at the Python prompt. Python displays the resulting string as <code>'42'</code>.</p>
 <p>Note that we could have done the following:</p>
 <pre><code class="language-python">print(f"The meaning of life is {42}")
 </code></pre>
-<p>This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.</p>
+<p>The f-string inserts the number <code>42</code> as text. Try it at the Python prompt.</p>
 <h2 id="1-how-to-cast"><a class="header" href="#1-how-to-cast">1. How to Cast</a></h2>
 <p>Casting in python is therefore done using constructor functions:</p>
 <div class="table-wrapper">
@@ -207,7 +207,7 @@
 </table>
 </div>
 <h3 id="11-examples"><a class="header" href="#11-examples">1.1 Examples</a></h3>
-<p>Try these in the terminal:</p>
+<p>Try these at the Python prompt:</p>
 <pre><code class="language-python">int(1)           # Creates an int with value 1
 int("2")         # Creates an int with value 2
 int(4.3)         # Creates an int with value 4

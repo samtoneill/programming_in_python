@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-430940b4.js";
+            window.path_to_searchindex_js = "../searchindex-e8437f53.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-185b0dbc.js"></script>
+        <script src="../toc-6356793d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -212,9 +212,9 @@ The circle with radius = 0 has circumference = 37.68
 <label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="assets/variable_reassignment.png" title="Variable Assignment" alt="Variable Reassignment"><span class="img-wrapper"><img src="assets/variable_reassignment.png" title="Variable Assignment" alt="Variable Reassignment"></span></label>
 Image reproduced from Chapter 2: Introduction to Computation and Programming Using Python.</p>
 <h2 id="3-objects-in-memory"><a class="header" href="#3-objects-in-memory">3. Objects in Memory</a></h2>
-<p>Python stores objects in memory and when you assign a variable it binds that variable to the location of the object in memory.</p>
-<p>You can find the unique id of an object by using the <code>id()</code> function. This refers to the object’s memory address and will be different each time you run the program.</p>
-<p>Input the following two lines into the terminal, remember to press enter after each line:</p>
+<p>Assignment binds a variable name to an object.</p>
+<p>The <code>id()</code> function returns an integer that identifies an object for as long as it exists. In CPython, that integer is the object’s memory address. Its value can differ between runs.</p>
+<p>Enter the following two lines at the Python prompt (<code>&gt;&gt;&gt;</code>), pressing Enter after each line:</p>
 <pre><code class="language-python">pi = 3.14
 </code></pre>
 <pre><code class="language-python">id(pi)
