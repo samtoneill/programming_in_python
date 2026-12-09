@@ -2,17 +2,15 @@
 
 In programming, it is important to provide comments in your code to explain what you're doing. This is helpful for both yourself and others who might read your code later.
 
-Comments are not interpreted by Python, so they don't affect how your code runs. Python supports two types of comments:
-- Single Line Comments
-- Multiple Single-Line Comments
+Python ignores comments when it runs your code. You can write a single comment or use the same syntax on several consecutive lines.
 
 ## 1. Single Line Comments
 
-Single-line comments start with a `#` (hash symbol). Everything following the `#` on that line will be ignored by Python. For example:
+Outside a string, `#` (the hash symbol) starts a comment that continues to the end of the line. You can put a comment on its own line or after some code. A `#` inside a string is part of the text. For example:
 
 ```python
-# This is a single-line comment (This won't run).
-print("I am learning about comments")
+# This is a comment on its own line.
+print("Press # to continue")  # This comment follows some code.
 ```
 
 Notice that comments are usually shown in a different color in your code editor.
@@ -29,7 +27,7 @@ print("I am learning about comments")
 
 If you highlight multiple lines of code and press `Ctrl + /` (or `Cmd + /` on macOS), the editor will automatically add a `#` at the start of each line, turning them into comments.
 
-Note: While you might see triple quotes (`'''` or `"""`) used for what looks like multiline comments, these are actually docstrings used to document functions or classes. They should not be used for regular comments.
+Triple quotes (`'''` or `"""`) create a string that can span several lines. A string used as the first statement in a module, function, class, or method is a **docstring**. It documents that part of the program. Use `#` for regular comments.
 
 ## 3. A Note on Using Comments
 
@@ -64,27 +62,14 @@ print("Hello World!")
 
 ### 3.3 Keep Comments Brief and Clear
 
-Make sure your comments are concise and to the point. If you need to write a longer explanation, split it into multiple lines. For example:
+Keep your comments brief and explain details the code cannot show. For example, a comment can explain why a greeting is fixed:
 
 ```python
-# The following is a comment that has the job of telling the person reading the source code that this prints Hello World!
+# Keep the greeting fixed so students can compare their output with the example.
 print("Hello World!")
 ```
 
-would be better as
-
-```python
-# Prints Hello World!
-print("Hello World!")
-```
-
-or:
-
-```python
-# The following is a comment that has the following job.
-# To tell the person reading the source code that this prints Hello World!
-print("Hello World!")
-```
+If an explanation needs more room, split it across several comment lines.
 
 ***
 

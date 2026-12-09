@@ -18,7 +18,7 @@ For now, we can output a piece of text to the terminal by putting the following 
 print("Hello World!")
 ```
 
-Once you have added this line, hit the Run button at the top of Visual Studio Code.
+Once you have added this line, click **Run Python File** at the top right of the editor in Visual Studio Code. If the button is missing, check the [setup instructions](../running_code.md) for installing Python and setting up the Python extension.
 
 ![Run Button](assets/run.png)
 
@@ -46,7 +46,11 @@ A **TASK** will always look like the one given below.
 ***
 
 # === TASK ===
-Create a Python program in a new file that outputs `"Hello World! is cool!"` to the **Terminal** using the `print()` function.
+Create a Python program in a new file that uses `print()` to produce this output in the terminal:
+
+```text
+Hello World! is cool!
+```
 
 
 

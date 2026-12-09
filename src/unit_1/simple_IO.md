@@ -12,7 +12,7 @@ For example,
 input("Please enter something:\n")
 ```
 
-will print out ``Please enter something`` and then a blank line (this is because of the ``\n`` escape character in the string). 
+prints `Please enter something:`. The `\n` escape character moves the cursor to the next line, where the user types their response.
 
 The user can then enter something. Try this in a Python file.
 
@@ -35,31 +35,31 @@ The line,
 print(f"You entered - {input_string}")
 ```
 
-uses a Python **f-string**, which just lets you put the contents of the variable into the string. Here we put the contents of ``input_string`` in between the curly braces ``{}``.
+uses a Python **f-string**. Inside the curly braces `{}`, we write an expression. Python evaluates it and inserts the result into the string. Here, the expression is the variable name `input_string`, so Python inserts the text the user entered.
 
 We will discuss **variables** and **f-strings** a lot more in the next unit.
 
 ## 3. Casting the Input
 
-Whenever you get input from the user, it will be of type ``str``. Sometimes we wish to convert this to a number or other type. To do this we can cast the variable to another type. We can cast to an ``int`` using the ``int()`` function.
+The `input()` function returns a `str`. If the text represents an integer, we can convert it to an `int` using `int()`.
 
 ```python
-input_string = input("Please enter a number:\n")
+input_string = input("Please enter an integer:\n")
 x = int(input_string)
-print(f"{x} + 5 = {x+5}")
+print(f"{x} + 5 = {x + 5}")
 ```
 
-The above code asks for a number, then casts the ``str`` to an ``int`` and then prints the result of adding ``5`` to the number. 
+The code asks for an integer, converts the input text to an `int`, and then prints the result of adding `5` to it.
 
-Note that the line `print(f"{x} + 5 = {x+5}")` places the contents of `x` into the curly braces. 
+The f-string inserts the value of `x` at `{x}` and the result of the addition at `{x + 5}`.
 
-What happens if you don't enter a number? Copy the code into a Python file and have a play with this.
+Try entering `3.5` or `hello`. In both cases, `int()` raises a `ValueError` because the input text does not represent an integer.
 
 NOTE: We could have done the casting in one line.
 
 ```python
-x = int(input("Please enter a number:\n"))
-print(f"{x} + 5 = {x+5}")
+x = int(input("Please enter an integer:\n"))
+print(f"{x} + 5 = {x + 5}")
 ```
 
 ***
@@ -67,23 +67,23 @@ print(f"{x} + 5 = {x+5}")
 # === TASK ===
 Create a new Python file.
 
-Create a simple program that asks the user for a number and then prints out 10 times that number.
+Create a simple program that asks the user for an integer and then prints out 10 times that integer.
 
 If the user enters ``3`` the program should work as follows:
 ```
-Please enter a whole number:
+Please enter an integer:
 3
 3x10 = 30
 ```
 
 If the user enters ``10`` the program should work as follows:
 ```
-Please enter a whole number:
+Please enter an integer:
 10
 10x10 = 100
 ```
 
-I have seen students try to solve this with an ``if`` statement (we haven't even introduced this yet!). Please don't do this, your program should handle any number and print out the result of multiplying it by ``10``. The two examples above are just two particular cases.
+Use the same multiplication for every integer the user enters. The two examples above show what the output should look like for `3` and `10`.
 
 HINT: You will need to cast the input to an ``int``.
 

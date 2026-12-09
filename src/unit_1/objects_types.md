@@ -12,7 +12,7 @@ Python has several built-in **data types**, which it uses to represent data inte
 | Data Type | Description |
 | --- | --- |
 | ```int``` | An integer. This is a whole number, it can be positive, negative or zero. e.g. ``5``|
-| ```float``` | A decimal number. e.g. ``3.14``
+| ```float``` | A floating-point number, such as `3.14`. Some decimal values are stored approximately. |
 | ```str``` | Text.  It consists of individual characters. Strings are enclosed in single quotation marks `'` or double quotation marks `"`. e.g. ``"Hello World"``|
 | ```bool```   | The values `True` or `False`. Used to make decisions, more in Unit 3|
 
@@ -24,7 +24,7 @@ x = type(10)
 print(x)
 ```
 
-Here we are assigning the result of ``type(10)`` to the variable ``x``. Basically this stores the result in memory in a name called ``x``. We can then print out what is stored in ``x``.
+The assignment gives the result of `type(10)` the name `x`. We can then use that name to print the result.
 
 You could do this in one line like so. 
 
@@ -61,20 +61,20 @@ print(x)
 print(type(x))
 ```
 
-This first gets the type of the object, here a ``str`` and then passes that to the ``print()`` function.
+Each example prints the value first and then its type. The last example prints `True` followed by `<class 'bool'>`.
 
 ## 2. Operators and Expressions
 
-We can combine **objects** with **operators** to form **expressions**. When evaluated, these **expressions** produce a new **object**. 
+We can combine **objects** with **operators** to form **expressions**. When evaluated, these **expressions** produce a value.
 
 For example, we can combine the **objects** ```10``` and ```5``` with the ```+``` **operator**,
 
 ```python
-x = 10 + 5              # new object 15 assigned to x
+x = 10 + 5              # assign the result, 15, to x
 print(x)                # prints out 15
 print(type(x))          # prints out <class 'int'>
 ```
-to create a new object ```15``` of type ```int```.
+to get the result `15` of type `int`.
 
 All built-in **data types** have **operators** that we can use to form **expressions**. 
 
@@ -86,23 +86,21 @@ print(x)                # prints out True
 print(type(x))          # prints out <class 'bool'>
 ```
 
-This will return ```True```. Python knows how to test whether two numbers are equal and returns you a new **object** of type ```bool```.
+The comparison evaluates to `True`, a value of type `bool`.
 
-We will cover operators for numbers, strings, and bools in their respective lessons in this unit.
+We will cover operators for numbers and strings in Unit 2 and Boolean operators in Unit 3.
 
 ## 3. Help Function
 
-The ``help()`` function gets information about an object (it can also be used for other things.)
+The `help()` function shows information about an object. To try it, type `python` (or `python3`, depending on your installation) into the terminal to start the [Python interactive shell](https://docs.python.org/3/tutorial/interpreter.html#interactive-mode).
 
-Try typing the following into the terminal or a Python file:
+When you see the `>>>` prompt, type this line and press Enter:
 
 ```python
 help(str)
 ```
 
-You will need to click in the terminal and press ``Ctrl + c`` to exit this.
-
-You can also type **python** into the terminal to enter the [Python Interative Shell](https://www.python.org/shell/) and then type ``help(str)`` and press Enter. You can open this by typing ``python`` into a terminal.
+If the help viewer pauses for you to scroll, follow its on-screen instructions to close it. Back at the `>>>` prompt, enter `quit()` to return to the terminal.
 
 ***
 

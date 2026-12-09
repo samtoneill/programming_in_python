@@ -4,7 +4,7 @@ Python is unusual in that it requires indentation for lines of code. This will m
 
 For now, all you need to know is:
 
-* Do not put whitespace (spacing or tabs) in front of a line of code.
+* Start top-level statements, such as the `print()` calls below, at the left margin. When we work with blocks of code inside `if` statements and loops, we will indent the statements in those blocks.
 * Python doesn't care about blank lines.
 
 ***

@@ -69,45 +69,49 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 
 # === TASK ===
 
-1. Copy the following code into a new Python file. 
+1. Copy the following code into a new Python file and run it.
 
-```python
-# You need to fix the following lines
-# Run the code and then use the error messages to fix each line
+   ```python
+   # You need to fix the following lines
+   # Run the code and then use the error messages to fix each line
 
-# This line has a SyntaxError
-print(hello world)
+   # This line has a SyntaxError
+   print(hello world)
 
-# This line has a NameError
-printf("Hello World!")
+   # This line has a NameError
+   printf("Hello World!")
 
-# The following lines cause a TypeError
-int1 = 100
-str1 = "10"
-print(int1 / str1)
-``` 
+   # The following lines cause a TypeError
+   int1 = 100
+   str1 = "10"
+   print(int1 / str1)
+   ```
 
-3. You will see a ```SyntaxError``` on line 5 because of some missing ```""``` around the string.
-   
-```python
-print(hello world)
-```
-Fix this so that it prints out ``hello world``.
+2. You will see a `SyntaxError` on line 5 because the string is missing quotation marks.
 
-2. Once you have completed this run the code. You will see a ``NameError`` on line 8 because ```printf``` is not a valid name.
+   ```python
+   print(hello world)
+   ```
 
-```python
-printf("Hello World!")
-```
-Fix this so that it prints out ``Hello World``.
+   Fix this so that it prints `hello world`.
 
-3. Once you have completed this run the code. You will see a ``TypeError`` on line 13 because we are tring to divide ```/``` an ```int``` by a ```string```.
-```python
-int1 = 100
-int2 = "10"
-print(int1 / int2)
-```
-Fix this so that it prints out `10.0`.
+3. Run the code again. You will see a `NameError` on line 8 because `printf` is not a valid name.
+
+   ```python
+   printf("Hello World!")
+   ```
+
+   Fix this so that it prints `Hello World!`.
+
+4. Run the code again. You will see a `TypeError` on line 13 because we are trying to divide an `int` by a `str`.
+
+   ```python
+   int1 = 100
+   str1 = "10"
+   print(int1 / str1)
+   ```
+
+   Fix this and run the code one more time. The last line of output should be `10.0`.
 
 # References
 
