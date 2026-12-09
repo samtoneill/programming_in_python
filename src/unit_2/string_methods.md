@@ -8,9 +8,9 @@ You can see a comprehensive list via the link in the **References**.
 
 A method is something you can call on an object that does something with that object. This will make more sense when we get to object-orientation later in the course.
 
-For now, if we have a string we can call a method using the ``.`` notation and we will get back a new string.
+Use the `.` notation to call a method on a string. Transformation methods such as `upper()` return a string. Other methods can return different types. For example, `count()` returns an integer.
 
-For example, type the following into the terminal,
+For example, enter the following at the Python prompt (`>>>`):
 
 ```python
 "hello world".upper()
@@ -24,7 +24,7 @@ Here we called the ``upper()`` method on the ``str`` object ``"hello world"`` an
 
 ### 1.1 Be Careful
 
-String methods return new strings, consider the following code:
+Calling `upper()` leaves the original string unchanged. Consider the following code:
 
 ```python
 a = "hello world"    # (assign "hello world" to variable a)

@@ -2,13 +2,13 @@
 
   It is very common that you will need to convert one data type to another.
 
-  Type the following into the terminal:
+  Try the following at the Python prompt (`>>>`):
 
   ```python
   print("The meaning of life is " + 42)
   ```
 
-  You will the following ``TypeError``:
+  You will see the following ``TypeError``:
 
   ``TypeError: can only concatenate str (not "int") to str``
 
@@ -22,14 +22,14 @@
 
   If you try this you will see that it works. 
   
-  Type ``str(42)`` into the terminal on its own and you will see that it returns the ``str`` ``'42'`` (note it uses single quotes, but that is the same as double quotes in Python!).
+  Enter `str(42)` on its own at the Python prompt. Python displays the resulting string as `'42'`.
 
 Note that we could have done the following:
 
 ```python
 print(f"The meaning of life is {42}")
 ```
-This is because the python f-string knows how to convert the number 42 to play nicely with the string. Try it in the terminal.
+The f-string inserts the number `42` as text. Try it at the Python prompt.
 
 ## 1. How to Cast 
 
@@ -44,7 +44,7 @@ Casting in python is therefore done using constructor functions:
 
 ### 1.1 Examples
 
-Try these in the terminal:
+Try these at the Python prompt:
 
 ```python
 int(1)           # Creates an int with value 1

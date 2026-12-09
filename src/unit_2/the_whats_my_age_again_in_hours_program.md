@@ -4,7 +4,7 @@ The following program is named after the pop-punk classic by **Blink 182 - What'
 
 The program asks the user for the hour, day, month, and year of their birth. 
 
-It then outputs the person's age in hours.
+It then estimates the person's age, rounded to the nearest hour. The program assumes a valid birth date and uses the start of the hour entered.
 
 Here is a plan for our program.
 

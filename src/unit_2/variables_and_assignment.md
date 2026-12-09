@@ -59,11 +59,11 @@ Image reproduced from Chapter 2: Introduction to Computation and Programming Usi
 
 ## 3. Objects in Memory
 
-Python stores objects in memory and when you assign a variable it binds that variable to the location of the object in memory. 
+Assignment binds a variable name to an object.
 
-You can find the unique id of an object by using the ```id()``` function. This refers to the object's memory address and will be different each time you run the program. 
+The `id()` function returns an integer that identifies an object for as long as it exists. In CPython, that integer is the object's memory address. Its value can differ between runs.
 
-Input the following two lines into the terminal, remember to press enter after each line:
+Enter the following two lines at the Python prompt (`>>>`), pressing Enter after each line:
 
 ```python
 pi = 3.14

@@ -11,5 +11,6 @@ The lessons in this unit are:
 * Numbers
 * Strings
 * Casting
-* String Indexing and Slicing
+* The What's My Age Again (in Hours)? Program
 * String Methods
+* String Indexing and Slicing

@@ -6,7 +6,7 @@ We will give a basic definition of the two, however, the real story is much more
   
 ## 1. Statements
 
-**Statements** instruct Python to do something, that is the Python interpreter can execute the **statement**. To date, you have seen two types of **statements**: print and assignment.
+**Statements** instruct Python to do something. You have already seen two examples: an expression statement that calls `print()` and an assignment statement.
 
 For example,
 
@@ -23,7 +23,7 @@ is a **statement** that instructs Python to assign ``1`` to the variable ``int1`
 
 ## 2. Expressions
 
-**Expressions** differ from **statements** in that they evaluate to an object. They are a combination of objects and operators.
+**Expressions** evaluate to a value. A literal such as `3`, a variable name, and a function call are all expressions. Operators such as `+` let you combine expressions.
 
 For example,
 

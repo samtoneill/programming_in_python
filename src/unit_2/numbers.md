@@ -15,13 +15,13 @@ The following table provides a summary of ``int`` and ``float``.
 | Data Type | Description |
 | --- | --- |
 | ``int`` | An integer. There is no upper or lower limit to how high or low it can be (Python 3). |
-| ```float``` | A decimal number. A double-precision floating-point number, equivalent to double in many other programming languages. |
+| `float` | A double-precision floating-point number, such as `3.14`. Some decimal values are stored approximately. |
 
 ### 1.1 int 
 
 An ``int`` (integer) is simply a whole number such as ``5`` or ``-100``. If you assign a whole number to a variable, python will automatically know that the type of object is an ``int``. 
 
-Type the following two lines in the terminal:
+Start Python in the terminal. At the Python prompt (`>>>`), enter these two lines:
 
 ```python
 a = 10
@@ -32,9 +32,9 @@ You will see that the output confirms that ``a`` is of type ``int``.
 
 ### 1.2 float 
 
-An ``float`` (floating point number) is a number containing one or more decimals, such as ``5.3`` or ``-100.43``. If you assign a decimal number to a variable, python will automatically know that the type of object is an ``float``. 
+A `float` is a floating-point number. Writing a number with a decimal point, such as `5.3`, `-100.43`, or `5.0`, produces a `float`.
 
-Type the following two lines in the terminal:
+Enter these two lines at the Python prompt:
 
 ```python
 a = 10.6
@@ -43,7 +43,7 @@ type(a)
 
 You will see that the output confirms that ``a`` is of type ``float``.
 
-You can find out the minimum and maximum float using
+You can use `sys.float_info` to find the limits of floats on your system:
 
 ```python
 import sys
@@ -51,16 +51,15 @@ print(sys.float_info.min)
 print(sys.float_info.max)
 ```
 
-On the Repl.it systems it is 
-``-2.2250738585072014e+308`` to ``1.7976931348623157e+308``. Which is approximately ``-2.23*(10**308)`` to ``1.80*(10**308)``
+On a typical system, `sys.float_info.min` is `2.2250738585072014e-308`, the smallest positive normal float. `sys.float_info.max` is `1.7976931348623157e+308`, the largest finite float. The most negative finite float is `-sys.float_info.max`.
 
-That is astronomically big!
+That maximum is astronomically big!
 
-### 1.3 Dynamic Typing
+### 1.3 Mixing Integers and Floats
 
 You can combine an ``int`` and a ``float``. Python will internally understand to convert the ``int`` to a ``float`` so that you can combine two floats.
 
-For example, type the following into the terminal,
+For example, enter the following at the Python prompt:
 
 ```python
 a = 1 + 3.3
@@ -89,7 +88,7 @@ All of ``+``, ``-``, ``*`` and ``/`` will be familiar to you. However, ``%``, ``
 The modulus operator is very useful for testing if a whole number is divisible by another whole number. It is an implementation of modulo (clock) arithmetic in mathematics. 
 
 
-If a number is divisible by another the output of ``x % y`` will be ``0`` (``x`` and ``y`` can be positive or negative).
+If an integer `x` is divisible by a nonzero integer `y`, then `x % y` is `0`. This also works when either integer is negative.
 ```python
 10 % 3 # output is 1 (not divisible)
 10 % 2 # output is 0 (divisible)
@@ -100,26 +99,16 @@ If a number is divisible by another the output of ``x % y`` will be ``0`` (``x``
 You will see this in computational mathematics, for more info look at 
 [Modulus Operator - Real Python](https://realpython.com/python-modulo-operator/)
 
-It can also be used to find the remainder, but be careful, this doesn't work in all circumstances. I would always use ``math.remainder()``.
+For positive integers, `%` gives the usual remainder. With negative integers, a nonzero result has the same sign as the divisor (the right-hand operand):
 
 ```python
-import math # imports extra maths stuff
-print(math.remainder(10, 3)) # remainder of 10/3 is 1
-print(10 % 3) # output is 1. (% WORKS)
-
-print(math.remainder(-10, 3)) # remainder of 10/3 is 1
-print(-10 % 3) # output is 2. (% DOES NOT WORK)
-
-print(math.remainder(10, -3)) # remainder of 10/3 is -1
-print(10 % -3) # output is -2. (% DOES NOT WORK)
-
-print(math.remainder(-10, -3)) # remainder of 10/3 is -1
-print(-10 % -3) # output is -1. (% WORKS)
+print(10 % 3)    # prints 1
+print(-10 % 3)   # prints 2
+print(10 % -3)   # prints -2
+print(-10 % -3)  # prints -1
 ```
 
-So it works when both numbers are positive or both numbers are negative. 
-
-My advice is don't use it for the remainder. 
+In Python, `%` goes with floor division (`//`), which rounds the quotient down. `math.remainder()` uses the nearest integer quotient, so it can give a different result even for positive inputs. For example, `5 % 3` gives `2`, while `math.remainder(5, 3)` gives `-1.0`. Use `%` when testing integer divisibility.
 
 ####  2.0.2 Exponentiation (``**``)
 
@@ -164,7 +153,7 @@ For example,
 3 + 5 * 2
 ```
 
-is ``16`` right? If you enter this into the terminal you will get ``13``. Well done if you spotted this.
+is ``16`` right? If you enter this at the Python prompt you will get ``13``. Well done if you spotted this.
 
 This is because the multiplication ``*`` operator has higher precedence than the addition ``+`` operator. Python is doing the following
 
@@ -181,7 +170,7 @@ If you want to force the ``3 + 5`` to be evaluated first, then you need to use p
 ```python
 (3 + 5) * 2
 ```
-This now evaluates to ``16``. Try it in the terminal.
+This now evaluates to ``16``. Try it at the Python prompt.
 
 The following table gives the arithmetic operator precedence. Higher entries have higher precedence.
 
@@ -192,9 +181,9 @@ The following table gives the arithmetic operator precedence. Higher entries hav
 | ``*``, ``/``, ``%``, ``//`` | Multiplication, Division, Modulus, Floor Division | 
 | ``+``, ``-`` | Addition, Subtraction | 
 
-### 2.2 Left-to-right Evaluation
+### 2.2 Grouping Operators with the Same Precedence
 
-You will notice from the table that some operators have the same precedence as each.
+Notice that addition and subtraction share the same precedence.
 
 What happens then with the following:
 
@@ -202,9 +191,9 @@ What happens then with the following:
 5 - 2 + 1
 ```
 
-If you try this in the terminal you will get the answer ``4``. However, this could have been read as either ``3 + 1`` or ``5 - 3`` depending on whether you evaluated the ``-`` or ``+`` first.
+If you try this at the Python prompt, you will get `4`. The two ways to group the expression are `(5 - 2) + 1` and `5 - (2 + 1)`, and they give different answers.
 
-Python follows the left-to-right convention. That is, if two operators are of the same precedence, then Python will evaluate the leftmost first. Hence:
+Addition and subtraction group from left to right, so Python treats the expression as `(5 - 2) + 1`:
 
 ```
 # This is not code, we are manually evaluating to see how Python works with this expression
@@ -213,6 +202,8 @@ Python follows the left-to-right convention. That is, if two operators are of th
 3 + 1         # (Evaluate 3 + 1)
 4             # (Final Object)
 ```
+
+Exponentiation groups from right to left. Python treats `2 ** 3 ** 2` as `2 ** (3 ** 2)`, which gives `512`.
 
 ## 3. Comparison Operators
 

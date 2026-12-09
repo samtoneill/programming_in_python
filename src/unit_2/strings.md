@@ -17,7 +17,7 @@ print("hello world!")
 
 Prints ```hello world!``` to the terminal. 
 
-Whatever is contained between the brackets will be printed out to the terminal using double quotes ```""```.
+The double quotes mark the start and end of the string in your code. `print()` displays the contents between the quotes.
 
 ## 2. Quotes
 
@@ -39,15 +39,15 @@ Also prints ```hello world!``` to the terminal as per section 1.
 My first program was "Hello World!" in Python
 ```
 
-Try the following in the **terminal**.
+Try the following at the Python prompt (`>>>`).
 
 ```python
 print("My first program was "Hello World!" in Python")
 ```
 
-You will see a ```SyntaxError: invalid syntax```, this is the Python interpreter telling you that it does not understand the code you have entered. If you look closely you will see that it is pointing to the ```H```, the character after the second ```""```. This is because it is illegal to put a double quote character ```"``` within a string.
+This raises a `SyntaxError`. The unescaped double quote before `Hello World!` matches the opening quote, so Python treats it as the end of the string. A double quote inside a single-quoted string is part of the text.
 
-To fix this we need to use an **escape character**, in Python, this is the ```\``` (backslash) followed by a particular character. 
+To keep the double quotes around the string and include double quotes in its text, put a backslash (`\`) before each inner quote to form the escape sequence `\"`.
 
 Amend the previous line of code to include backslashes for the quotes in the string.
 
@@ -64,8 +64,8 @@ There are a number of special escape characters in Python, you can look them up.
 | tab | `\t` |
 | new line | `\n`|
 | backslash | `\\` |
-| single quotation mark | `\'` (You only need to use this when the string in enclosed is single quotation marks.) |
-| double quotation mark | `\"` (You only need to use this when the string in enclosed is double quotation marks.) |
+| single quotation mark | `\'` (Needed inside a single-quoted string.) |
+| double quotation mark | `\"` (Needed inside a double-quoted string.) |
 
 For example,
 
@@ -95,13 +95,14 @@ numbers = '''3
 print(numbers)
 ```
 
-The above will print out the following to the terminal.
+This prints the following. The string ends with a newline after `7`, and `print()` adds another, leaving a blank line at the end.
 
 ```
 3
 5
 6
 7
+
 ```
 
 If you have an escape character in your multiline string and you want this to appear in the terminal you should escape it with another ```\```. 
@@ -119,12 +120,10 @@ will result in the output:
 ```
 This is a multiline string.
 
-print('''This is a multiline string.
+The tab escape character in python is 	.
 
-The tab escape character in python is   .
-''')
 ```
-i.e. it will put a tab into the output. To get ```\t``` to show up you need to escape it with another ```\``` as follows:
+There is a tab before the final full stop. To display the literal text `\t`, escape the backslash as follows:
 
 ```python
 print('''This is a multiline string.
@@ -219,7 +218,7 @@ We can achieve the previous output by doing the following:
 ```python
 str1 = "string 1"
 str2 = "string 2"
-print(f"Hello {str1} and hello {st2}.\nBye {str1} and bye {str2}.")
+print(f"Hello {str1} and hello {str2}.\nBye {str1} and bye {str2}.")
 ```
 which again results in the output:
 
