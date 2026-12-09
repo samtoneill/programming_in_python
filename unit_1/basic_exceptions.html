@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-3cda19ab.js";
+            window.path_to_searchindex_js = "../searchindex-430940b4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-185b0dbc.js"></script>
@@ -220,8 +220,8 @@ TypeError: unsupported operand type(s) for /: 'int' and 'str'
 <hr>
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <ol>
-<li>Copy the following code into a new Python file.</li>
-</ol>
+<li>
+<p>Copy the following code into a new Python file and run it.</p>
 <pre><code class="language-python"># You need to fix the following lines
 # Run the code and then use the error messages to fix each line
 
@@ -236,26 +236,28 @@ int1 = 100
 str1 = "10"
 print(int1 / str1)
 </code></pre>
-<ol start="3">
-<li>You will see a <code>SyntaxError</code> on line 5 because of some missing <code>""</code> around the string.</li>
-</ol>
+</li>
+<li>
+<p>You will see a <code>SyntaxError</code> on line 5 because the string is missing quotation marks.</p>
 <pre><code class="language-python">print(hello world)
 </code></pre>
-<p>Fix this so that it prints out <code>hello world</code>.</p>
-<ol start="2">
-<li>Once you have completed this run the code. You will see a <code>NameError</code> on line 8 because <code>printf</code> is not a valid name.</li>
-</ol>
+<p>Fix this so that it prints <code>hello world</code>.</p>
+</li>
+<li>
+<p>Run the code again. You will see a <code>NameError</code> on line 8 because <code>printf</code> is not a valid name.</p>
 <pre><code class="language-python">printf("Hello World!")
 </code></pre>
-<p>Fix this so that it prints out <code>Hello World</code>.</p>
-<ol start="3">
-<li>Once you have completed this run the code. You will see a <code>TypeError</code> on line 13 because we are tring to divide <code>/</code> an <code>int</code> by a <code>string</code>.</li>
-</ol>
+<p>Fix this so that it prints <code>Hello World!</code>.</p>
+</li>
+<li>
+<p>Run the code again. You will see a <code>TypeError</code> on line 13 because we are trying to divide an <code>int</code> by a <code>str</code>.</p>
 <pre><code class="language-python">int1 = 100
-int2 = "10"
-print(int1 / int2)
+str1 = "10"
+print(int1 / str1)
 </code></pre>
-<p>Fix this so that it prints out <code>10.0</code>.</p>
+<p>Fix this and run the code one more time. The last line of output should be <code>10.0</code>.</p>
+</li>
+</ol>
 <h1 id="references"><a class="header" href="#references">References</a></h1>
 <p><a href="https://docs.python.org/3/library/exceptions.html">Python Exceptions</a></p>
 

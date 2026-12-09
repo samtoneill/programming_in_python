@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-3cda19ab.js";
+            window.path_to_searchindex_js = "../searchindex-430940b4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-185b0dbc.js"></script>
@@ -187,7 +187,7 @@
 </thead>
 <tbody>
 <tr><td><code>int</code></td><td>An integer. This is a whole number, it can be positive, negative or zero. e.g. <code>5</code></td></tr>
-<tr><td><code>float</code></td><td>A decimal number. e.g. <code>3.14</code></td></tr>
+<tr><td><code>float</code></td><td>A floating-point number, such as <code>3.14</code>. Some decimal values are stored approximately.</td></tr>
 <tr><td><code>str</code></td><td>Text.  It consists of individual characters. Strings are enclosed in single quotation marks <code>'</code> or double quotation marks <code>"</code>. e.g. <code>"Hello World"</code></td></tr>
 <tr><td><code>bool</code></td><td>The values <code>True</code> or <code>False</code>. Used to make decisions, more in Unit 3</td></tr>
 </tbody>
@@ -197,7 +197,7 @@
 <pre><code class="language-python">x = type(10)
 print(x)
 </code></pre>
-<p>Here we are assigning the result of <code>type(10)</code> to the variable <code>x</code>. Basically this stores the result in memory in a name called <code>x</code>. We can then print out what is stored in <code>x</code>.</p>
+<p>The assignment gives the result of <code>type(10)</code> the name <code>x</code>. We can then use that name to print the result.</p>
 <p>You could do this in one line like so.</p>
 <pre><code class="language-python">print(type(10))
 </code></pre>
@@ -219,30 +219,29 @@ print(type(x))
 print(x)
 print(type(x))
 </code></pre>
-<p>This first gets the type of the object, here a <code>str</code> and then passes that to the <code>print()</code> function.</p>
+<p>Each example prints the value first and then its type. The last example prints <code>True</code> followed by <code>&lt;class 'bool'&gt;</code>.</p>
 <h2 id="2-operators-and-expressions"><a class="header" href="#2-operators-and-expressions">2. Operators and Expressions</a></h2>
-<p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a new <strong>object</strong>.</p>
+<p>We can combine <strong>objects</strong> with <strong>operators</strong> to form <strong>expressions</strong>. When evaluated, these <strong>expressions</strong> produce a value.</p>
 <p>For example, we can combine the <strong>objects</strong> <code>10</code> and <code>5</code> with the <code>+</code> <strong>operator</strong>,</p>
-<pre><code class="language-python">x = 10 + 5              # new object 15 assigned to x
+<pre><code class="language-python">x = 10 + 5              # assign the result, 15, to x
 print(x)                # prints out 15
 print(type(x))          # prints out &lt;class 'int'&gt;
 </code></pre>
-<p>to create a new object <code>15</code> of type <code>int</code>.</p>
+<p>to get the result <code>15</code> of type <code>int</code>.</p>
 <p>All built-in <strong>data types</strong> have <strong>operators</strong> that we can use to form <strong>expressions</strong>.</p>
 <p>For example, we can test if two <strong>expressions</strong> are equal with the <code>==</code> comparison <strong>operator</strong>.</p>
 <pre><code class="language-python">x = 10 + 5 == 3 * 5     # assign the result of comparing 10 + 5 and 3 * 5. 
 print(x)                # prints out True
 print(type(x))          # prints out &lt;class 'bool'&gt;
 </code></pre>
-<p>This will return <code>True</code>. Python knows how to test whether two numbers are equal and returns you a new <strong>object</strong> of type <code>bool</code>.</p>
-<p>We will cover operators for numbers, strings, and bools in their respective lessons in this unit.</p>
+<p>The comparison evaluates to <code>True</code>, a value of type <code>bool</code>.</p>
+<p>We will cover operators for numbers and strings in Unit 2 and Boolean operators in Unit 3.</p>
 <h2 id="3-help-function"><a class="header" href="#3-help-function">3. Help Function</a></h2>
-<p>The <code>help()</code> function gets information about an object (it can also be used for other things.)</p>
-<p>Try typing the following into the terminal or a Python file:</p>
+<p>The <code>help()</code> function shows information about an object. To try it, type <code>python</code> (or <code>python3</code>, depending on your installation) into the terminal to start the <a href="https://docs.python.org/3/tutorial/interpreter.html#interactive-mode">Python interactive shell</a>.</p>
+<p>When you see the <code>&gt;&gt;&gt;</code> prompt, type this line and press Enter:</p>
 <pre><code class="language-python">help(str)
 </code></pre>
-<p>You will need to click in the terminal and press <code>Ctrl + c</code> to exit this.</p>
-<p>You can also type <strong>python</strong> into the terminal to enter the <a href="https://www.python.org/shell/">Python Interative Shell</a> and then type <code>help(str)</code> and press Enter. You can open this by typing <code>python</code> into a terminal.</p>
+<p>If the help viewer pauses for you to scroll, follow its on-screen instructions to close it. Back at the <code>&gt;&gt;&gt;</code> prompt, enter <code>quit()</code> to return to the terminal.</p>
 <hr>
 <h1 id="-task-"><a class="header" href="#-task-">=== TASK ===</a></h1>
 <p>Create a new Python file.</p>
